@@ -1,0 +1,907 @@
+{
+  "schemaVersion": 1,
+  "generator": "FreeCAD 1.1.3 / OCCT",
+  "projection": {
+    "axis": "XY",
+    "rotation": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        -1,
+        0
+      ]
+    ],
+    "scalePtPerMm": 2.5,
+    "offsetPt": [
+      90,
+      384
+    ]
+  },
+  "fixtures": [
+    {
+      "id": "DI-01",
+      "name": "Rectangular plate / four holes",
+      "partNumber": "DI-01",
+      "cadRevision": "C",
+      "drawingRevision": "C",
+      "standard": "ASME Y14.5-2018",
+      "process": "cnc",
+      "volumeMm3": 67989.38070170254,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max": [
+          100.0,
+          70.0,
+          10.0
+        ]
+      },
+      "features": [
+        {
+          "id": "F-H1",
+          "label": "Hole 1",
+          "type": "through-hole",
+          "faceBounds": [
+            {
+              "min": [
+                14.0,
+                13.0,
+                0.0
+              ],
+              "max": [
+                22.0,
+                21.0,
+                10.0
+              ]
+            }
+          ],
+          "sizeMm": 8,
+          "depthMm": 10,
+          "centerMm": [
+            18,
+            17,
+            5
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "access": "top",
+          "note": "Synthetic analytic face reference"
+        },
+        {
+          "id": "F-H2",
+          "label": "Hole 2",
+          "type": "through-hole",
+          "faceBounds": [
+            {
+              "min": [
+                78.0,
+                13.0,
+                0.0
+              ],
+              "max": [
+                86.0,
+                21.0,
+                10.0
+              ]
+            }
+          ],
+          "sizeMm": 8,
+          "depthMm": 10,
+          "centerMm": [
+            82,
+            17,
+            5
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "access": "top",
+          "note": "Synthetic analytic face reference"
+        },
+        {
+          "id": "F-H3",
+          "label": "Hole 3",
+          "type": "through-hole",
+          "faceBounds": [
+            {
+              "min": [
+                14.0,
+                49.0,
+                0.0
+              ],
+              "max": [
+                22.0,
+                57.0,
+                10.0
+              ]
+            }
+          ],
+          "sizeMm": 8,
+          "depthMm": 10,
+          "centerMm": [
+            18,
+            53,
+            5
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "access": "top",
+          "note": "Synthetic analytic face reference"
+        },
+        {
+          "id": "F-H4",
+          "label": "Hole 4",
+          "type": "through-hole",
+          "faceBounds": [
+            {
+              "min": [
+                78.0,
+                49.0,
+                0.0
+              ],
+              "max": [
+                86.0,
+                57.0,
+                10.0
+              ]
+            }
+          ],
+          "sizeMm": 8,
+          "depthMm": 10,
+          "centerMm": [
+            82,
+            53,
+            5
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "access": "top",
+          "note": "Synthetic analytic face reference"
+        },
+        {
+          "id": "F-A",
+          "label": "Planar datum A candidate",
+          "type": "datum-candidate",
+          "faceBounds": [
+            {
+              "min": [
+                0.0,
+                0.0,
+                10.0
+              ],
+              "max": [
+                100.0,
+                70.0,
+                10.0
+              ]
+            }
+          ],
+          "sizeMm": null,
+          "depthMm": null,
+          "centerMm": null,
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "access": "top",
+          "note": "Synthetic analytic face reference"
+        }
+      ],
+      "requirements": [
+        {
+          "id": "REQ-01",
+          "kind": "diameter",
+          "featureIds": [
+            "F-H1",
+            "F-H2",
+            "F-H3",
+            "F-H4"
+          ],
+          "description": "4X DIA 8.00 +/-0.05",
+          "nominal": 8,
+          "minus": -0.05,
+          "plus": 0.05,
+          "tolerance": null,
+          "datumRefs": [],
+          "unit": "mm",
+          "raw": "REQ-01 4X DIA 8.00 +/-0.05"
+        },
+        {
+          "id": "REQ-02",
+          "kind": "position",
+          "featureIds": [
+            "F-H1",
+            "F-H2",
+            "F-H3",
+            "F-H4"
+          ],
+          "description": "POSITION DIA 0.10 DATUM A",
+          "nominal": null,
+          "minus": null,
+          "plus": null,
+          "tolerance": 0.1,
+          "datumRefs": [
+            "A"
+          ],
+          "unit": "mm",
+          "raw": "REQ-02 POSITION DIA 0.10 DATUM A"
+        }
+      ],
+      "hashes": {
+        "DI-01.step": "55aafe14be44b5df62c48e5fa43e276743c161fe132a4b150a04214001c58b54",
+        "DI-01.pdf": "422058db1c72e5221e8f771d96026dffd3ef4926d3b9ad9b39a973c00179374a"
+      }
+    },
+    {
+      "id": "DI-03",
+      "name": "Stepped shaft",
+      "partNumber": "DI-03",
+      "cadRevision": "C",
+      "drawingRevision": "C",
+      "standard": "ASME Y14.5-2018",
+      "process": "cnc",
+      "volumeMm3": 40840.704496667306,
+      "bounds": {
+        "min": [
+          -15.0,
+          -15.0,
+          0.0
+        ],
+        "max": [
+          15.0,
+          15.0,
+          80.0
+        ]
+      },
+      "features": [
+        {
+          "id": "F-D20",
+          "label": "Reduced outer diameter",
+          "type": "shaft-od",
+          "faceBounds": [
+            {
+              "min": [
+                -10.0,
+                -10.0,
+                40.0
+              ],
+              "max": [
+                10.0,
+                10.0,
+                80.0
+              ]
+            }
+          ],
+          "sizeMm": 20,
+          "depthMm": 40,
+          "centerMm": [
+            0,
+            0,
+            60
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "access": "unverified",
+          "note": "Synthetic analytic face reference"
+        },
+        {
+          "id": "F-D30",
+          "label": "Large outer diameter datum candidate",
+          "type": "shaft-od",
+          "faceBounds": [
+            {
+              "min": [
+                -15.0,
+                -15.0,
+                0.0
+              ],
+              "max": [
+                15.0,
+                15.0,
+                40.0
+              ]
+            }
+          ],
+          "sizeMm": 30,
+          "depthMm": 40,
+          "centerMm": [
+            0,
+            0,
+            20
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "access": "unverified",
+          "note": "Synthetic analytic face reference"
+        }
+      ],
+      "requirements": [
+        {
+          "id": "REQ-01",
+          "kind": "diameter",
+          "featureIds": [
+            "F-D20"
+          ],
+          "description": "SHAFT DIA 20.000 +0.021/0",
+          "nominal": 20,
+          "minus": 0,
+          "plus": 0.021,
+          "tolerance": null,
+          "datumRefs": [],
+          "unit": "mm",
+          "raw": "REQ-01 SHAFT DIA 20.000 +0.021/0"
+        },
+        {
+          "id": "REQ-02",
+          "kind": "runout",
+          "featureIds": [
+            "F-D20"
+          ],
+          "description": "RUNOUT 0.04 RELATIVE TO DATUM A",
+          "nominal": null,
+          "minus": null,
+          "plus": null,
+          "tolerance": 0.04,
+          "datumRefs": [
+            "A"
+          ],
+          "unit": "mm",
+          "raw": "REQ-02 RUNOUT 0.04 RELATIVE TO DATUM A"
+        }
+      ],
+      "hashes": {
+        "DI-03.step": "294989c27422b953d3eda229ffeafe8d16f486739a7e2496db4c9f7e31a34ab2",
+        "DI-03.pdf": "3a9c87cffe09851f25cf0fb55a6eac14abf9e679318a8cbdb107c534f7faf43d"
+      }
+    },
+    {
+      "id": "DI-12",
+      "name": "Pocket block",
+      "partNumber": "DI-12",
+      "cadRevision": "C",
+      "drawingRevision": "C",
+      "standard": "ASME Y14.5-2018",
+      "process": "cnc",
+      "volumeMm3": 180000,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max": [
+          100.0,
+          80.0,
+          25.0
+        ]
+      },
+      "features": [
+        {
+          "id": "F-P",
+          "label": "Pocket floor / 50 x 40",
+          "type": "pocket",
+          "faceBounds": [
+            {
+              "min": [
+                25.0,
+                20.0,
+                15.0
+              ],
+              "max": [
+                75.0,
+                60.0,
+                15.0
+              ]
+            }
+          ],
+          "sizeMm": 40,
+          "depthMm": 10,
+          "centerMm": [
+            50,
+            40,
+            15
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "access": "top",
+          "note": "Synthetic analytic face reference"
+        },
+        {
+          "id": "F-A",
+          "label": "Top datum candidate",
+          "type": "datum-candidate",
+          "faceBounds": [
+            {
+              "min": [
+                0.0,
+                0.0,
+                25.0
+              ],
+              "max": [
+                100.0,
+                80.0,
+                25.0
+              ]
+            }
+          ],
+          "sizeMm": null,
+          "depthMm": null,
+          "centerMm": null,
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "access": "top",
+          "note": "Synthetic analytic face reference"
+        }
+      ],
+      "requirements": [
+        {
+          "id": "REQ-01",
+          "kind": "width",
+          "featureIds": [
+            "F-P"
+          ],
+          "description": "POCKET WIDTH 40.00 +/-0.10",
+          "nominal": 40,
+          "minus": -0.1,
+          "plus": 0.1,
+          "tolerance": null,
+          "datumRefs": [],
+          "unit": "mm",
+          "raw": "REQ-01 POCKET WIDTH 40.00 +/-0.10"
+        },
+        {
+          "id": "REQ-02",
+          "kind": "depth",
+          "featureIds": [
+            "F-P"
+          ],
+          "description": "POCKET DEPTH 10.00 +/-0.10",
+          "nominal": 10,
+          "minus": -0.1,
+          "plus": 0.1,
+          "tolerance": null,
+          "datumRefs": [],
+          "unit": "mm",
+          "raw": "REQ-02 POCKET DEPTH 10.00 +/-0.10"
+        },
+        {
+          "id": "REQ-03",
+          "kind": "flatness",
+          "featureIds": [
+            "F-P"
+          ],
+          "description": "POCKET FLOOR FLATNESS 0.05",
+          "nominal": null,
+          "minus": null,
+          "plus": null,
+          "tolerance": 0.05,
+          "datumRefs": [],
+          "unit": "mm",
+          "raw": "REQ-03 POCKET FLOOR FLATNESS 0.05"
+        }
+      ],
+      "hashes": {
+        "DI-12.step": "316ba7d504976a14360d7a3ed6b3211de93d6441453b373a4228ddaf0f8286e5",
+        "DI-12.pdf": "2911fccd2a96188ef7eff967cb7452e11f82c74cd5c978f1c2579abd89aa6a42"
+      }
+    },
+    {
+      "id": "DI-22",
+      "name": "Tapered cavity",
+      "partNumber": "DI-22",
+      "cadRevision": "C",
+      "drawingRevision": "C",
+      "standard": "ASME Y14.5-2018",
+      "process": "cnc",
+      "volumeMm3": 348124.08636857726,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max": [
+          120.0,
+          90.0,
+          35.0
+        ]
+      },
+      "features": [
+        {
+          "id": "F-T",
+          "label": "Drafted walls / floor",
+          "type": "tapered-cavity",
+          "faceBounds": [
+            {
+              "min": [
+                31.473414730834854,
+                24.473414730834854,
+                23.0
+              ],
+              "max": [
+                88.52658526916514,
+                65.52658526916514,
+                23.0
+              ]
+            },
+            {
+              "min": [
+                30.0,
+                23.0,
+                23.0
+              ],
+              "max": [
+                90.0,
+                24.473414730834854,
+                35.0
+              ]
+            },
+            {
+              "min": [
+                88.52658526916514,
+                23.0,
+                23.0
+              ],
+              "max": [
+                90.0,
+                67.0,
+                35.0
+              ]
+            },
+            {
+              "min": [
+                30.0,
+                65.52658526916514,
+                23.0
+              ],
+              "max": [
+                90.0,
+                67.0,
+                35.0
+              ]
+            },
+            {
+              "min": [
+                30.0,
+                23.0,
+                23.0
+              ],
+              "max": [
+                31.473414730834854,
+                67.0,
+                35.0
+              ]
+            }
+          ],
+          "sizeMm": 7,
+          "depthMm": 12,
+          "centerMm": [
+            60,
+            45,
+            23
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "access": "unverified",
+          "note": "Synthetic analytic face reference"
+        }
+      ],
+      "requirements": [
+        {
+          "id": "REQ-01",
+          "kind": "angle",
+          "featureIds": [
+            "F-T"
+          ],
+          "description": "DRAFT 7.00 DEG +/-0.20",
+          "nominal": 7,
+          "minus": -0.2,
+          "plus": 0.2,
+          "tolerance": null,
+          "datumRefs": [],
+          "unit": "deg",
+          "raw": "REQ-01 DRAFT 7.00 DEG +/-0.20"
+        },
+        {
+          "id": "REQ-02",
+          "kind": "depth",
+          "featureIds": [
+            "F-T"
+          ],
+          "description": "CAVITY DEPTH 12.00 +/-0.10",
+          "nominal": 12,
+          "minus": -0.1,
+          "plus": 0.1,
+          "tolerance": null,
+          "datumRefs": [],
+          "unit": "mm",
+          "raw": "REQ-02 CAVITY DEPTH 12.00 +/-0.10"
+        }
+      ],
+      "hashes": {
+        "DI-22.step": "ba5269f8abb907be90a7a7ce12587697c16eb25afb357ee10f69ebff7d163f98",
+        "DI-22.pdf": "fe786b72bdcc278371653e4a629716fe3ff43faba3c116f605eb38be5444c478"
+      }
+    },
+    {
+      "id": "DI-32",
+      "name": "Welded T-joint plates",
+      "partNumber": "DI-32",
+      "cadRevision": "C",
+      "drawingRevision": "C",
+      "standard": "ASME Y14.5-2018",
+      "process": "weld",
+      "volumeMm3": 46000,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max": [
+          100.0,
+          60.0,
+          45.0
+        ]
+      },
+      "features": [
+        {
+          "id": "F-W",
+          "label": "Arrow-side seam / 80 mm",
+          "type": "weld-seam",
+          "faceBounds": [
+            {
+              "min": [
+                10.0,
+                27.5,
+                5.0
+              ],
+              "max": [
+                90.0,
+                27.5,
+                45.0
+              ]
+            }
+          ],
+          "sizeMm": 80,
+          "depthMm": null,
+          "centerMm": [
+            50,
+            27.5,
+            5
+          ],
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "access": "unverified",
+          "note": "Explicit seam reference; approved WPS not provided",
+          "seamMm": [
+            [
+              90.0,
+              27.5,
+              5.0
+            ],
+            [
+              10.0,
+              27.5,
+              5.0
+            ]
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "id": "REQ-01",
+          "kind": "weld",
+          "featureIds": [
+            "F-W"
+          ],
+          "description": "ARROW-SIDE FILLET 5 MM / LENGTH 80 / WPS NOT SUPPLIED",
+          "nominal": null,
+          "minus": null,
+          "plus": null,
+          "tolerance": null,
+          "datumRefs": [],
+          "unit": "mm",
+          "raw": "REQ-01 ARROW-SIDE FILLET 5 MM / LENGTH 80 / WPS NOT SUPPLIED"
+        }
+      ],
+      "hashes": {
+        "DI-32.step": "940b930c50cf05aeb2a5ee037a6c22915a186a93977bc9f8445f51e84fad112c",
+        "DI-32.pdf": "9a8beb37cfb149d76aa2c436ad3b8d18e5e95df7daaf4bf1a49414d6f0531406"
+      }
+    },
+    {
+      "id": "DI-15",
+      "name": "Bearing housing",
+      "partNumber": "DI-15",
+      "cadRevision": "C",
+      "drawingRevision": "C",
+      "standard": "ASME Y14.5-2018",
+      "process": "cnc",
+      "volumeMm3": 307433.62938564084,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max": [
+          100.0,
+          80.0,
+          40.0
+        ]
+      },
+      "features": [
+        {
+          "id": "F-B",
+          "label": "Through bore",
+          "type": "through-hole",
+          "faceBounds": [
+            {
+              "min": [
+                40.0,
+                30.0,
+                0.0
+              ],
+              "max": [
+                60.0,
+                50.0,
+                40.0
+              ]
+            }
+          ],
+          "sizeMm": 20,
+          "depthMm": 40,
+          "centerMm": [
+            50,
+            40,
+            20
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "access": "top",
+          "note": "Synthetic analytic face reference"
+        }
+      ],
+      "requirements": [
+        {
+          "id": "REQ-01",
+          "kind": "diameter",
+          "featureIds": [
+            "F-B"
+          ],
+          "description": "BORE DIA 20.000 +0.021/0",
+          "nominal": 20,
+          "minus": 0,
+          "plus": 0.021,
+          "tolerance": null,
+          "datumRefs": [],
+          "unit": "mm",
+          "raw": "REQ-01 BORE DIA 20.000 +0.021/0"
+        }
+      ],
+      "hashes": {
+        "DI-15.step": "9ab690af9fd8e35f6995defd6bbba4b289bfa1937290a7e140fdf8b63bf9102f",
+        "DI-15.pdf": "2513e36a4cc08230ca0c11dc9cb1d7599ba49410ec976d813573a537e5dc162c"
+      }
+    },
+    {
+      "id": "DI-48",
+      "name": "Bearing drawing nominal conflict",
+      "partNumber": "DI-15",
+      "cadRevision": "C",
+      "drawingRevision": "C",
+      "standard": "ASME Y14.5-2018",
+      "process": "cnc",
+      "volumeMm3": 307433.62938564084,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max": [
+          100.0,
+          80.0,
+          40.0
+        ]
+      },
+      "features": [
+        {
+          "id": "F-B",
+          "label": "Through bore",
+          "type": "through-hole",
+          "faceBounds": [
+            {
+              "min": [
+                40.0,
+                30.0,
+                0.0
+              ],
+              "max": [
+                60.0,
+                50.0,
+                40.0
+              ]
+            }
+          ],
+          "sizeMm": 20,
+          "depthMm": 40,
+          "centerMm": [
+            50,
+            40,
+            20
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "access": "top",
+          "note": "Synthetic analytic face reference"
+        }
+      ],
+      "requirements": [
+        {
+          "id": "REQ-01",
+          "kind": "diameter",
+          "featureIds": [
+            "F-B"
+          ],
+          "description": "BORE DIA 25.000 +0.021/0",
+          "nominal": 25,
+          "minus": 0,
+          "plus": 0.021,
+          "tolerance": null,
+          "datumRefs": [],
+          "unit": "mm",
+          "raw": "REQ-01 BORE DIA 25.000 +0.021/0"
+        }
+      ],
+      "hashes": {
+        "DI-48.step": "df3fbd0dbd04f5be0896ca43dd6ddd51969f4cecd8390d4fa987f971d28523a4",
+        "DI-48.pdf": "51bb90002d4c6eb3521e2d8f40cace20b80d1035053295e7b6b1c92e1e01ed59"
+      }
+    }
+  ]
+}

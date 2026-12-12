@@ -1,0 +1,625 @@
+{
+  "modelId": "nist-silhouette-logistic-v1",
+  "sourceManifestSha256": "a38c223181d267b617d292423df7ee88a66a5c1d02f8b0b4e10199f3f259d7a8",
+  "runtime": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "pillow": "13.0.0",
+    "poppler": "pdftoppm version 26.11.0",
+    "node": "v24.12.0",
+    "occtImportJs": "0.0.23"
+  },
+  "fit": {
+    "algorithm": "class-balanced L2 logistic regression",
+    "iterations": 500,
+    "learningRate": 0.2,
+    "l2": 0.1
+  },
+  "splits": {
+    "train": {
+      "cases": [
+        "CTC-02",
+        "CTC-04",
+        "FTC-07",
+        "FTC-08",
+        "FTC-09",
+        "FTC-10"
+      ],
+      "positivePairs": 6,
+      "negativePairs": 30,
+      "model": {
+        "correctTop1": 6,
+        "top1": 1.0,
+        "mrr": 1.0,
+        "queries": [
+          {
+            "drawingCase": "CTC-02",
+            "correctRank": 1,
+            "ranking": [
+              {
+                "cadCase": "CTC-02",
+                "score": 0.85361455
+              },
+              {
+                "cadCase": "FTC-07",
+                "score": 0.45180739
+              },
+              {
+                "cadCase": "CTC-04",
+                "score": 0.0876784
+              },
+              {
+                "cadCase": "FTC-10",
+                "score": 0.08474722
+              },
+              {
+                "cadCase": "FTC-09",
+                "score": 0.02134442
+              },
+              {
+                "cadCase": "FTC-08",
+                "score": 0.00200116
+              }
+            ]
+          },
+          {
+            "drawingCase": "CTC-04",
+            "correctRank": 1,
+            "ranking": [
+              {
+                "cadCase": "CTC-04",
+                "score": 0.88164023
+              },
+              {
+                "cadCase": "FTC-10",
+                "score": 0.4869862
+              },
+              {
+                "cadCase": "FTC-09",
+                "score": 0.12453226
+              },
+              {
+                "cadCase": "CTC-02",
+                "score": 0.08103488
+              },
+              {
+                "cadCase": "FTC-07",
+                "score": 0.05047961
+              },
+              {
+                "cadCase": "FTC-08",
+                "score": 0.02358691
+              }
+            ]
+          },
+          {
+            "drawingCase": "FTC-07",
+            "correctRank": 1,
+            "ranking": [
+              {
+                "cadCase": "FTC-07",
+                "score": 0.90330427
+              },
+              {
+                "cadCase": "CTC-02",
+                "score": 0.55697928
+              },
+              {
+                "cadCase": "FTC-10",
+                "score": 0.17075233
+              },
+              {
+                "cadCase": "CTC-04",
+                "score": 0.0620536
+              },
+              {
+                "cadCase": "FTC-09",
+                "score": 0.02440725
+              },
+              {
+                "cadCase": "FTC-08",
+                "score": 0.00526674
+              }
+            ]
+          },
+          {
+            "drawingCase": "FTC-08",
+            "correctRank": 1,
+            "ranking": [
+              {
+                "cadCase": "FTC-08",
+                "score": 0.85886383
+              },
+              {
+                "cadCase": "FTC-09",
+                "score": 0.09117094
+              },
+              {
+                "cadCase": "FTC-10",
+                "score": 0.01681383
+              },
+              {
+                "cadCase": "CTC-04",
+                "score": 0.01621566
+              },
+              {
+                "cadCase": "FTC-07",
+                "score": 0.01143854
+              },
+              {
+                "cadCase": "CTC-02",
+                "score": 0.00778448
+              }
+            ]
+          },
+          {
+            "drawingCase": "FTC-09",
+            "correctRank": 1,
+            "ranking": [
+              {
+                "cadCase": "FTC-09",
+                "score": 0.87235871
+              },
+              {
+                "cadCase": "FTC-08",
+                "score": 0.21776426
+              },
+              {
+                "cadCase": "CTC-04",
+                "score": 0.16337054
+              },
+              {
+                "cadCase": "FTC-10",
+                "score": 0.07306339
+              },
+              {
+                "cadCase": "CTC-02",
+                "score": 0.02519276
+              },
+              {
+                "cadCase": "FTC-07",
+                "score": 0.01614792
+              }
+            ]
+          },
+          {
+            "drawingCase": "FTC-10",
+            "correctRank": 1,
+            "ranking": [
+              {
+                "cadCase": "FTC-10",
+                "score": 0.87096788
+              },
+              {
+                "cadCase": "CTC-04",
+                "score": 0.42082846
+              },
+              {
+                "cadCase": "FTC-09",
+                "score": 0.22230662
+              },
+              {
+                "cadCase": "CTC-02",
+                "score": 0.13882326
+              },
+              {
+                "cadCase": "FTC-07",
+                "score": 0.12721707
+              },
+              {
+                "cadCase": "FTC-08",
+                "score": 0.05466809
+              }
+            ]
+          }
+        ],
+        "pairRocAuc": 1.0,
+        "pairBalancedAccuracyAt0_5": 0.9833333333333334
+      },
+      "bestSilhouetteIoU": {
+        "correctTop1": 6,
+        "top1": 1.0,
+        "mrr": 1.0,
+        "queries": [
+          {
+            "drawingCase": "CTC-02",
+            "correctRank": 1,
+            "ranking": [
+              {
+                "cadCase": "CTC-02",
+                "score": 0.94650561
+              },
+              {
+                "cadCase": "FTC-07",
+                "score": 0.84667164
+              },
+              {
+                "cadCase": "FTC-10",
+                "score": 0.77554178
+              },
+              {
+                "cadCase": "CTC-04",
+                "score": 0.77452534
+              },
+              {
+                "cadCase": "FTC-09",
+                "score": 0.69962823
+              },
+              {
+                "cadCase": "FTC-08",
+                "score": 0.61197704
+              }
+            ]
+          },
+          {
+            "drawingCase": "CTC-04",
+            "correctRank": 1,
+            "ranking": [
+              {
+                "cadCase": "CTC-04",
+                "score": 0.96687698
+              },
+              {
+                "cadCase": "FTC-10",
+                "score": 0.84915704
+              },
+              {
+                "cadCase": "FTC-09",
+                "score": 0.76696545
+              },
+              {
+                "cadCase": "CTC-02",
+                "score": 0.75589621
+              },
+              {
+                "cadCase": "FTC-07",
+                "score": 0.72991854
+              },
+              {
+                "cadCase": "FTC-08",
+                "score": 0.66666669
+              }
+            ]
+          },
+          {
+            "drawingCase": "FTC-07",
+            "correctRank": 1,
+            "ranking": [
+              {
+                "cadCase": "FTC-07",
+                "score": 0.98853397
+              },
+              {
+                "cadCase": "CTC-02",
+                "score": 0.85477179
+              },
+              {
+                "cadCase": "FTC-10",
+                "score": 0.8308081
+              },
+              {
+                "cadCase": "CTC-04",
+                "score": 0.77204657
+              },
+              {
+                "cadCase": "FTC-09",
+                "score": 0.72619927
+              },
+              {
+                "cadCase": "FTC-08",
+                "score": 0.64755481
+              }
+            ]
+          },
+          {
+            "drawingCase": "FTC-08",
+            "correctRank": 1,
+            "ranking": [
+              {
+                "cadCase": "FTC-08",
+                "score": 0.94942904
+              },
+              {
+                "cadCase": "FTC-09",
+                "score": 0.71878791
+              },
+              {
+                "cadCase": "FTC-07",
+                "score": 0.67511886
+              },
+              {
+                "cadCase": "FTC-10",
+                "score": 0.67400509
+              },
+              {
+                "cadCase": "CTC-02",
+                "score": 0.65277779
+              },
+              {
+                "cadCase": "CTC-04",
+                "score": 0.65211457
+              }
+            ]
+          },
+          {
+            "drawingCase": "FTC-09",
+            "correctRank": 1,
+            "ranking": [
+              {
+                "cadCase": "FTC-09",
+                "score": 0.97777778
+              },
+              {
+                "cadCase": "FTC-08",
+                "score": 0.7694484
+              },
+              {
+                "cadCase": "CTC-04",
+                "score": 0.75728154
+              },
+              {
+                "cadCase": "FTC-10",
+                "score": 0.74777776
+              },
+              {
+                "cadCase": "CTC-02",
+                "score": 0.69848663
+              },
+              {
+                "cadCase": "FTC-07",
+                "score": 0.69335467
+              }
+            ]
+          },
+          {
+            "drawingCase": "FTC-10",
+            "correctRank": 1,
+            "ranking": [
+              {
+                "cadCase": "FTC-10",
+                "score": 0.95909488
+              },
+              {
+                "cadCase": "CTC-04",
+                "score": 0.81705642
+              },
+              {
+                "cadCase": "FTC-09",
+                "score": 0.79923761
+              },
+              {
+                "cadCase": "FTC-07",
+                "score": 0.79676676
+              },
+              {
+                "cadCase": "CTC-02",
+                "score": 0.78545886
+              },
+              {
+                "cadCase": "FTC-08",
+                "score": 0.70457518
+              }
+            ]
+          }
+        ]
+      },
+      "uniformRandomExpectedTop1": 0.16666666666666666
+    },
+    "val": {
+      "cases": [
+        "CTC-01",
+        "FTC-06"
+      ],
+      "positivePairs": 2,
+      "negativePairs": 2,
+      "model": {
+        "correctTop1": 2,
+        "top1": 1.0,
+        "mrr": 1.0,
+        "queries": [
+          {
+            "drawingCase": "CTC-01",
+            "correctRank": 1,
+            "ranking": [
+              {
+                "cadCase": "CTC-01",
+                "score": 0.88009517
+              },
+              {
+                "cadCase": "FTC-06",
+                "score": 0.01681536
+              }
+            ]
+          },
+          {
+            "drawingCase": "FTC-06",
+            "correctRank": 1,
+            "ranking": [
+              {
+                "cadCase": "FTC-06",
+                "score": 0.8880012
+              },
+              {
+                "cadCase": "CTC-01",
+                "score": 0.00048437
+              }
+            ]
+          }
+        ],
+        "pairRocAuc": 1.0,
+        "pairBalancedAccuracyAt0_5": 1.0
+      },
+      "bestSilhouetteIoU": {
+        "correctTop1": 2,
+        "top1": 1.0,
+        "mrr": 1.0,
+        "queries": [
+          {
+            "drawingCase": "CTC-01",
+            "correctRank": 1,
+            "ranking": [
+              {
+                "cadCase": "CTC-01",
+                "score": 0.96660811
+              },
+              {
+                "cadCase": "FTC-06",
+                "score": 0.65008295
+              }
+            ]
+          },
+          {
+            "drawingCase": "FTC-06",
+            "correctRank": 1,
+            "ranking": [
+              {
+                "cadCase": "FTC-06",
+                "score": 0.97337276
+              },
+              {
+                "cadCase": "CTC-01",
+                "score": 0.56303835
+              }
+            ]
+          }
+        ]
+      },
+      "uniformRandomExpectedTop1": 0.5
+    },
+    "test": {
+      "cases": [
+        "CTC-03",
+        "CTC-05",
+        "FTC-11"
+      ],
+      "positivePairs": 3,
+      "negativePairs": 6,
+      "model": {
+        "correctTop1": 3,
+        "top1": 1.0,
+        "mrr": 1.0,
+        "queries": [
+          {
+            "drawingCase": "CTC-03",
+            "correctRank": 1,
+            "ranking": [
+              {
+                "cadCase": "CTC-03",
+                "score": 0.79851684
+              },
+              {
+                "cadCase": "CTC-05",
+                "score": 0.00303378
+              },
+              {
+                "cadCase": "FTC-11",
+                "score": 0.00035442
+              }
+            ]
+          },
+          {
+            "drawingCase": "CTC-05",
+            "correctRank": 1,
+            "ranking": [
+              {
+                "cadCase": "CTC-05",
+                "score": 0.89207184
+              },
+              {
+                "cadCase": "CTC-03",
+                "score": 0.01273914
+              },
+              {
+                "cadCase": "FTC-11",
+                "score": 0.00033685
+              }
+            ]
+          },
+          {
+            "drawingCase": "FTC-11",
+            "correctRank": 1,
+            "ranking": [
+              {
+                "cadCase": "FTC-11",
+                "score": 0.87794255
+              },
+              {
+                "cadCase": "CTC-03",
+                "score": 0.00734428
+              },
+              {
+                "cadCase": "CTC-05",
+                "score": 0.00032759
+              }
+            ]
+          }
+        ],
+        "pairRocAuc": 1.0,
+        "pairBalancedAccuracyAt0_5": 1.0
+      },
+      "bestSilhouetteIoU": {
+        "correctTop1": 3,
+        "top1": 1.0,
+        "mrr": 1.0,
+        "queries": [
+          {
+            "drawingCase": "CTC-03",
+            "correctRank": 1,
+            "ranking": [
+              {
+                "cadCase": "CTC-03",
+                "score": 0.91631204
+              },
+              {
+                "cadCase": "CTC-05",
+                "score": 0.61503416
+              },
+              {
+                "cadCase": "FTC-11",
+                "score": 0.49101231
+              }
+            ]
+          },
+          {
+            "drawingCase": "CTC-05",
+            "correctRank": 1,
+            "ranking": [
+              {
+                "cadCase": "CTC-05",
+                "score": 0.97740114
+              },
+              {
+                "cadCase": "CTC-03",
+                "score": 0.703677
+              },
+              {
+                "cadCase": "FTC-11",
+                "score": 0.5402047
+              }
+            ]
+          },
+          {
+            "drawingCase": "FTC-11",
+            "correctRank": 1,
+            "ranking": [
+              {
+                "cadCase": "FTC-11",
+                "score": 0.96414852
+              },
+              {
+                "cadCase": "CTC-03",
+                "score": 0.60110801
+              },
+              {
+                "cadCase": "CTC-05",
+                "score": 0.55878788
+              }
+            ]
+          }
+        ]
+      },
+      "uniformRandomExpectedTop1": 0.3333333333333333
+    }
+  },
+  "modelSha256": "53a56e0b0e5f07241de3963130144d018dd74248e5c4d80f9aeb5d3c64179a56"
+}

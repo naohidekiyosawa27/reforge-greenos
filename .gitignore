@@ -1,0 +1,17 @@
+/node_modules/
+/dist/
+/Buka-GreenOS.html
+/.netlify/
+/.openai/
+/.env
+/.env.*
+!/.env.example
+*.local
+*.log
+*.blend[0-9]
+__pycache__/
+.pytest_cache/
+.venv/
+/ml/**/work/
+/ml/**/cache/
+/ml/**/downloads/

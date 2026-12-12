@@ -1,0 +1,1319 @@
+{
+  "repository": "cadsy/cad-technical-drawings",
+  "revision": "01a38048c5eaf09b777d7929df8e3c8a03e36965",
+  "license": "Apache-2.0",
+  "files": {
+    "LICENSE": {
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "README.md": {
+      "bytes": 3713,
+      "sha256": "9bc5edfd7cc435d562b1c4781a79ccbb5858706e2c18d613ba010bae5ce21889"
+    },
+    "metadata.jsonl": {
+      "bytes": 21247,
+      "sha256": "9315a21557a3a4d029e7c992ee9069b75762403aa4c67dccf6ebee6e05d2b7ed"
+    },
+    "samples/part_0001/asme.png": {
+      "bytes": 212541,
+      "sha256": "695030335f827e462e498b03289d7bd4fa17ed89104468647621cd68898e1f6f"
+    },
+    "samples/part_0001/asme_labels.json": {
+      "bytes": 13607,
+      "sha256": "58ffaf32e054ea3a43028c7ac2c618472c12d2b1bbba6f5cbf9afdd992ca8096"
+    },
+    "samples/part_0001/iso.png": {
+      "bytes": 183853,
+      "sha256": "07d13f3ea8fe6c79599a67e63c18d403c422cb4bed458c354a21ed01166c8ba0"
+    },
+    "samples/part_0001/iso_labels.json": {
+      "bytes": 13199,
+      "sha256": "9e5a828bc0fad9e367fd496e368abbbcb97509a1309774478a208c4b73ee0153"
+    },
+    "samples/part_0001/model.step": {
+      "bytes": 178575,
+      "sha256": "7d974fc37d9991a296c939ae97b71d1425fcd458da17ad5e0e79bba5bc84b54e"
+    },
+    "samples/part_0002/asme.png": {
+      "bytes": 118889,
+      "sha256": "dcf6383460d2c352c7f7f5d125efb01e8bd2586d407eaa03662c4a8d3c5bae84"
+    },
+    "samples/part_0002/asme_labels.json": {
+      "bytes": 12217,
+      "sha256": "abe1454ba3352cb2f27f03cafdcb91bf4f53c6a38d796c68a368b2f963f6d7e0"
+    },
+    "samples/part_0002/iso.png": {
+      "bytes": 113296,
+      "sha256": "5ff82766fafabc23215be06e30c123999bb3de2d03d34a5b8ba56720d178933c"
+    },
+    "samples/part_0002/iso_labels.json": {
+      "bytes": 11584,
+      "sha256": "1042cd6fc7c2aad5361fdb69a2dbea3e9497caf5867a4ea13023380f3036227d"
+    },
+    "samples/part_0002/model.step": {
+      "bytes": 62297,
+      "sha256": "c20f418e7b1d9069ea917e80ee8e21bada7e9ea06dd47fdf0a6f6c2ec58c85c6"
+    },
+    "samples/part_0003/asme.png": {
+      "bytes": 130014,
+      "sha256": "488fda564ccce320d78d460fee276a431aaeb89a769dc9b248706358e42125a5"
+    },
+    "samples/part_0003/asme_labels.json": {
+      "bytes": 12209,
+      "sha256": "9700557419c712b444a0b8579f56fdcd46e8deb01ca82408fdcb2a22401afad9"
+    },
+    "samples/part_0003/iso.png": {
+      "bytes": 124175,
+      "sha256": "927e1105ea99ddf2ce7143a7cb208156865b9fecd43b9dfa4cd77270cc7b356a"
+    },
+    "samples/part_0003/iso_labels.json": {
+      "bytes": 11586,
+      "sha256": "380d2d3f19a7de6459c3aec88087ef3db5ccd6c803283d378939aa1b0483ecec"
+    },
+    "samples/part_0003/model.step": {
+      "bytes": 91485,
+      "sha256": "d2a12d3716661ed79918d6663b36eab3ea2451728999a65d5cec4726faaddb5f"
+    },
+    "samples/part_0004/asme.png": {
+      "bytes": 158986,
+      "sha256": "8bcba7cabedc7801ddd9247ad9470fe95fd19c385df3bbe19cf5149698adb17e"
+    },
+    "samples/part_0004/asme_labels.json": {
+      "bytes": 12938,
+      "sha256": "e36d20358eb95a7448a1cad613c29fce51469c49c800a60b7920c82d4ce57e38"
+    },
+    "samples/part_0004/iso.png": {
+      "bytes": 154601,
+      "sha256": "46d07fabc87063803c29b025fe2d671d4bc4d155d7562dd5d347a03406db508f"
+    },
+    "samples/part_0004/iso_labels.json": {
+      "bytes": 12131,
+      "sha256": "b7df7fcdba1f71e5f9a68d68caef63c11da0df06b46dc716deee33cf5d65470e"
+    },
+    "samples/part_0004/model.step": {
+      "bytes": 44341,
+      "sha256": "7458e6ff5a535b4323ce61e758f50242cebac3b878a0385668b2594218211663"
+    },
+    "samples/part_0005/asme.png": {
+      "bytes": 166602,
+      "sha256": "f7e63e851ca03f179b2a36be8fe015f39a003857a4b8ba12917f64b20140ec12"
+    },
+    "samples/part_0005/asme_labels.json": {
+      "bytes": 13249,
+      "sha256": "ca39e9dcaab797b7f44ca1459a1d47cae23a4896e34d6cf4423ae7a8a9d58b55"
+    },
+    "samples/part_0005/iso.png": {
+      "bytes": 128783,
+      "sha256": "31d12ae625d5cef7507f1e690d361270df62a71177f16e01fc9b5a2f91b92a2b"
+    },
+    "samples/part_0005/iso_labels.json": {
+      "bytes": 12445,
+      "sha256": "9e1cd4e0b2926cab39242198a8d1833650da231b0ae94aec34a4a7bd05372694"
+    },
+    "samples/part_0005/model.step": {
+      "bytes": 91896,
+      "sha256": "2320257773d107b28dc4d2b63bca6545b3b2813102db8206a3ae3e3508e9628c"
+    },
+    "samples/part_0006/asme.png": {
+      "bytes": 181699,
+      "sha256": "07332a2e6a7fd9a2880408ba4d946c7cdf35b2de9362a499896e5070c1345658"
+    },
+    "samples/part_0006/asme_labels.json": {
+      "bytes": 12046,
+      "sha256": "218958f1bd08d5be87c51df75fb682af6e9f64ddf89aee57158b5d31abe3c80b"
+    },
+    "samples/part_0006/iso.png": {
+      "bytes": 179027,
+      "sha256": "14cc1f1a77d696275a5fdb4260c5cae3206d0c30f757fc21b6608255e68afbcd"
+    },
+    "samples/part_0006/iso_labels.json": {
+      "bytes": 11419,
+      "sha256": "fa13fc0d381f68aec53af37ff03d5c447074d0533da6873a4d7367d14897afb2"
+    },
+    "samples/part_0006/model.step": {
+      "bytes": 23593,
+      "sha256": "9579f408945316c24afbc1764d006f0d00c72af9b07b95d6e4fb2bf62ba4dafa"
+    },
+    "samples/part_0007/asme.png": {
+      "bytes": 146567,
+      "sha256": "cf1e730707b7ac920330220f40350c9df36f1a4b7e59baf662431eba1df0ca26"
+    },
+    "samples/part_0007/asme_labels.json": {
+      "bytes": 12432,
+      "sha256": "81139d16d9648b9fb54f1fdb8d7bfa1e0da3e82ae6fea73bf8a4aea9be707969"
+    },
+    "samples/part_0007/iso.png": {
+      "bytes": 117548,
+      "sha256": "96e6f7494bddb3e7698929c505c683b1fea5140330b792a38fa7f28f5d920992"
+    },
+    "samples/part_0007/iso_labels.json": {
+      "bytes": 11389,
+      "sha256": "64ab8fa23c157895a5bfb9b51da14cf05c61a5d36f441118b729df8491658128"
+    },
+    "samples/part_0007/model.step": {
+      "bytes": 50454,
+      "sha256": "bf1009b8387e5d7b7882021fc1b22f1e925e6ae2e677caaf3f6559cec61af243"
+    },
+    "samples/part_0008/asme.png": {
+      "bytes": 170997,
+      "sha256": "fa9aa48e4a60a9f4671a3ef719fed8a3db0ede93d2c7df6299e816908d1f6e95"
+    },
+    "samples/part_0008/asme_labels.json": {
+      "bytes": 12680,
+      "sha256": "899964bd31012be05885e182c7e730c104fe142d4d368b3d9419ab24ac32b8ca"
+    },
+    "samples/part_0008/iso.png": {
+      "bytes": 171659,
+      "sha256": "0cfa7f14780eadb2413f14b2fa5bfe7b6e9903b37ed5f9488a41109b61f238a3"
+    },
+    "samples/part_0008/iso_labels.json": {
+      "bytes": 12052,
+      "sha256": "3924f0a5fa0b28f9c70ebc7d2c6fbdddcca765e7465962dd11ab27c7294e36b4"
+    },
+    "samples/part_0008/model.step": {
+      "bytes": 55149,
+      "sha256": "cc3e860893982fe5956d7046cb1314295c521241d1eff2a8df15ba9e68a38882"
+    },
+    "samples/part_0009/asme.png": {
+      "bytes": 149478,
+      "sha256": "c889382a382225d47068b7f4b975c83055023cad4464f316dea79f4ab632c411"
+    },
+    "samples/part_0009/asme_labels.json": {
+      "bytes": 13684,
+      "sha256": "cd07b853fb1851c6a9948352e6275f1e4b8c6fe3b9db12b00c2be59328b08082"
+    },
+    "samples/part_0009/iso.png": {
+      "bytes": 150388,
+      "sha256": "564f605d039dbd35cc95fdea4a216dc1401ffcd84845674b8012cd474757f7aa"
+    },
+    "samples/part_0009/iso_labels.json": {
+      "bytes": 13066,
+      "sha256": "2c85dd6e6a4072e0d599acf033ec03def6a3d165e4040aa26414547f15bef6f1"
+    },
+    "samples/part_0009/model.step": {
+      "bytes": 45025,
+      "sha256": "729ef5165bb4a8c77e7b1b4523754b920bb2a6b5daabfd6e46b88f4223f4abac"
+    },
+    "samples/part_0010/asme.png": {
+      "bytes": 166824,
+      "sha256": "599584bc0e7463639b477e499be46b1a30d9f01ed7804344593262dabe0dd8e5"
+    },
+    "samples/part_0010/asme_labels.json": {
+      "bytes": 12895,
+      "sha256": "7363e4871b470855f0397ce7f77c2dde2f481075d72bec41e6445d7645bf322e"
+    },
+    "samples/part_0010/iso.png": {
+      "bytes": 164530,
+      "sha256": "26bb0a1b83cb7c31b3f182744364ebd94eca4a2e159f81c38f4f2091da13d967"
+    },
+    "samples/part_0010/iso_labels.json": {
+      "bytes": 12280,
+      "sha256": "3b8c860ca6180b3d3d7a3bc7eeb363e32556c64c93c71c4ed83d80b0843ce982"
+    },
+    "samples/part_0010/model.step": {
+      "bytes": 32344,
+      "sha256": "16d4eb22d57979cde02427e22ef7710d48691928a501ec2efb6a0074aeb18897"
+    },
+    "samples/part_0011/asme.png": {
+      "bytes": 178441,
+      "sha256": "6d300fb680fe88a29bd31478e22ea7c53275f0b92e2a8444aaade694e40c992f"
+    },
+    "samples/part_0011/asme_labels.json": {
+      "bytes": 11877,
+      "sha256": "5e0eb32e02c7cd09b019a16c8cab2e3edff163d9fa0d0008db725bea4cec8387"
+    },
+    "samples/part_0011/iso.png": {
+      "bytes": 173178,
+      "sha256": "a622cde3f59c2e8b54fc0a38f3b86a337f0e5e4fd9fa9054eeb556ff5ac7043d"
+    },
+    "samples/part_0011/iso_labels.json": {
+      "bytes": 11251,
+      "sha256": "f86e58dec476a989d730667e7a1daa6db15d0bf2345ee7d5a841207626cba6f6"
+    },
+    "samples/part_0011/model.step": {
+      "bytes": 60437,
+      "sha256": "9499411b3b4d9f7c8d351f5f746094a7be88924c2f50b920bb591e13f3c6c69e"
+    },
+    "samples/part_0012/asme.png": {
+      "bytes": 132905,
+      "sha256": "2cc2656e4539dd7c2a8f4b54747659cdbd5ac04e4bf5ff2651c32c40ad4fb678"
+    },
+    "samples/part_0012/asme_labels.json": {
+      "bytes": 11451,
+      "sha256": "260a1125dc1bf30c00327f42c52edf918b172d598e79482b414133f4dce212a2"
+    },
+    "samples/part_0012/iso.png": {
+      "bytes": 113468,
+      "sha256": "fab878c8f62d44d50006cec103f973c6ed2880ec21a22f5d0a326149752947ce"
+    },
+    "samples/part_0012/iso_labels.json": {
+      "bytes": 11067,
+      "sha256": "051500e2e761b585bb334192551811862e0d38aac5063fd3fb7f921cde2f09f2"
+    },
+    "samples/part_0012/model.step": {
+      "bytes": 65409,
+      "sha256": "b84b28cdd08cd711d7a4474c6ea2665745a536d2caeea3e3dfad3a9aed6217a8"
+    },
+    "samples/part_0013/asme.png": {
+      "bytes": 123356,
+      "sha256": "26c581533db2a7efdae507b50572b602ce2e409bebee884a9176e26f4722e225"
+    },
+    "samples/part_0013/asme_labels.json": {
+      "bytes": 13235,
+      "sha256": "98617ec2df310213f077b5b79d00ef05a7a2683130ac2586306a8793e021a401"
+    },
+    "samples/part_0013/iso.png": {
+      "bytes": 109285,
+      "sha256": "3961c636827b226880a39e4903d87f47632b68d6fc3e47f80b691026f98954c9"
+    },
+    "samples/part_0013/iso_labels.json": {
+      "bytes": 12614,
+      "sha256": "0c22089c98d422cef3f2fcc29ac8c7a73455cb1f9de6eb0407c36c49c50ad6df"
+    },
+    "samples/part_0013/model.step": {
+      "bytes": 58893,
+      "sha256": "565b7c894d5242e7a7e4ac6f4d250c645c3172598752e9d0629e1d3db1c17f10"
+    },
+    "samples/part_0014/asme.png": {
+      "bytes": 85931,
+      "sha256": "7fd4f2e2a16b0ba59fff7baede063f294cf040784d9397c770222a41c9ee3a40"
+    },
+    "samples/part_0014/asme_labels.json": {
+      "bytes": 13614,
+      "sha256": "7358ceff97fe0d1722d2a080b10ec058542ae15c88a3f55fd2f1598fea9898b0"
+    },
+    "samples/part_0014/iso.png": {
+      "bytes": 82148,
+      "sha256": "a299101783e418e781959ada1e69499cfd8922cfa875f95a109941ad9961ee9b"
+    },
+    "samples/part_0014/iso_labels.json": {
+      "bytes": 12993,
+      "sha256": "5bd84d766ff2e9579763cc0769adb3d940b1127546132ac97d17e01343875d0e"
+    },
+    "samples/part_0014/model.step": {
+      "bytes": 95149,
+      "sha256": "05d558ec6ba51dfed05fb43117733ef59485990a9d4269c7822a0b4e786708e8"
+    },
+    "samples/part_0015/asme.png": {
+      "bytes": 134878,
+      "sha256": "ebe4f6a1e741a15d956903f1f2ac46e0b83215196a546b7dcc9eed525d246fdb"
+    },
+    "samples/part_0015/asme_labels.json": {
+      "bytes": 12809,
+      "sha256": "323ce9be4a8585af640e98e022ac46fc07fd7e99dc04ef879138cca30238e206"
+    },
+    "samples/part_0015/iso.png": {
+      "bytes": 131406,
+      "sha256": "571055a6ff06837c8b422d931f0ab71316e9da930f1c85e2048d39654998418f"
+    },
+    "samples/part_0015/iso_labels.json": {
+      "bytes": 12182,
+      "sha256": "1416d7ae8de0b5c19f1acfa0ef8870e056bd1232b4b3c20b4e5f8bd9638b5587"
+    },
+    "samples/part_0015/model.step": {
+      "bytes": 16863,
+      "sha256": "d6639dfac1a057d755ed1e88fbced508ea50f88ee7ddfa24fad26acfcb4c577f"
+    },
+    "samples/part_0016/asme.png": {
+      "bytes": 109383,
+      "sha256": "9415a06357887b26f5256e95112dde31bc433fe6e043ddeafb3e2baf463ba6e7"
+    },
+    "samples/part_0016/asme_labels.json": {
+      "bytes": 11428,
+      "sha256": "65bf57eb9709319f9fc14ae79c148d5bc60a3eb4984817f6b5833503e9d19f52"
+    },
+    "samples/part_0016/iso.png": {
+      "bytes": 73032,
+      "sha256": "ba71d81a2e3bd79d6b9332c22ccf68248a6727d759a778828b37162b9d7ad4fc"
+    },
+    "samples/part_0016/iso_labels.json": {
+      "bytes": 11233,
+      "sha256": "05b9584fee8dcfb259d20c631fb3108ca88806e1137c8488862929affcb0d532"
+    },
+    "samples/part_0016/model.step": {
+      "bytes": 41404,
+      "sha256": "53fcae8f5d53b85cad02dac3dcdbd40e8791508672ed11b3956d0cfbc34c23b8"
+    },
+    "samples/part_0017/asme.png": {
+      "bytes": 160362,
+      "sha256": "4fadf2d667cfe3fb0464d329ad985a58025de21d826c9ed530d482ec3b198e40"
+    },
+    "samples/part_0017/asme_labels.json": {
+      "bytes": 11895,
+      "sha256": "d0332be41848e9d444e937117dd5807a8ba3b580356a974fb5be980b27379487"
+    },
+    "samples/part_0017/iso.png": {
+      "bytes": 159521,
+      "sha256": "bbac9a0b28c9c78a5186e56087e5992c332797f94ce16a1e0e6fcdaf9b550db1"
+    },
+    "samples/part_0017/iso_labels.json": {
+      "bytes": 11279,
+      "sha256": "0c375dbe4cbb63c111f3ba7363f9c618819c250eeb5028d4762bcd620df27e93"
+    },
+    "samples/part_0017/model.step": {
+      "bytes": 169005,
+      "sha256": "31cc043f082c36352017e0130b8822fb218c76693ef689e63a0c2530f159f910"
+    },
+    "samples/part_0018/asme.png": {
+      "bytes": 185275,
+      "sha256": "c3c86c20023a036ef56852156898c1cbcc5705c09ea4e953b358a021b6a5e37c"
+    },
+    "samples/part_0018/asme_labels.json": {
+      "bytes": 15482,
+      "sha256": "7ab7fb0a7a9075373d98f8300a9299950d0b886bf3548176ee102c2e79691700"
+    },
+    "samples/part_0018/iso.png": {
+      "bytes": 185584,
+      "sha256": "fe43ac915e518d63d7e138465478e607746c3ce0fdef3ab1045dfae56fdc7880"
+    },
+    "samples/part_0018/iso_labels.json": {
+      "bytes": 14863,
+      "sha256": "1ea6e85eb2f468ba6611480048ab60ba1c29c38d5d16584fac00e82f90436476"
+    },
+    "samples/part_0018/model.step": {
+      "bytes": 196506,
+      "sha256": "f4ed4d93014da2ee5610cf0e892d42fbc832340c0e612ad4bd5d56fd16ad6d5e"
+    },
+    "samples/part_0019/asme.png": {
+      "bytes": 124384,
+      "sha256": "97f06d8bcb997101ede1bf91211316cd38ae418c7cafb026054962d7bdb48091"
+    },
+    "samples/part_0019/asme_labels.json": {
+      "bytes": 11033,
+      "sha256": "2c39b3da91bb55615163f58c59d30e72d1722e0ccf67779d808279eb737e715d"
+    },
+    "samples/part_0019/iso.png": {
+      "bytes": 113402,
+      "sha256": "6418174b04b2871507c912938236b7ccfd443493402087996c9a10f64fd8d564"
+    },
+    "samples/part_0019/iso_labels.json": {
+      "bytes": 10414,
+      "sha256": "98216b155756e2ee3fde8ede87447b0f96235daab11fe3b58ccab5c7b5a43d4d"
+    },
+    "samples/part_0019/model.step": {
+      "bytes": 50335,
+      "sha256": "02599194564b46a948fe4fc17793530cdb2254dfce2ece9498b12f82ac7ef4d2"
+    },
+    "samples/part_0020/asme.png": {
+      "bytes": 153272,
+      "sha256": "af71ac04a5b7356f771922da05401f1ad64c33a6efb859d041bc42f6c47853d5"
+    },
+    "samples/part_0020/asme_labels.json": {
+      "bytes": 12098,
+      "sha256": "396733e4d89bb291b7af652f363412b51c669a55f1a19baf293b12ed9aa8ebd1"
+    },
+    "samples/part_0020/iso.png": {
+      "bytes": 154216,
+      "sha256": "740d2cf009bd4c5c2f2ee83984146405a7dec5128552fc578b57419357ab247f"
+    },
+    "samples/part_0020/iso_labels.json": {
+      "bytes": 11483,
+      "sha256": "f04a5b680c77968deff776cbd00805155999ecc283ba450f4293c0d4bf7e983d"
+    },
+    "samples/part_0020/model.step": {
+      "bytes": 41979,
+      "sha256": "c4059c1466b88659c1b79bb68f702fb4a2be8571cb8d034d8eaf2bd3fcd6d790"
+    },
+    "samples/part_0021/asme.png": {
+      "bytes": 142564,
+      "sha256": "52ffe642290cf4d2d904f5bcafe368cf7fe7d0f2a445f620d249fcc74cf8a8d5"
+    },
+    "samples/part_0021/asme_labels.json": {
+      "bytes": 12004,
+      "sha256": "ccc0cf3efc8ccaf56dc1fbc0ffdb77e3fb8904e5930c4df5c94e0c21a69ce45a"
+    },
+    "samples/part_0021/iso.png": {
+      "bytes": 174478,
+      "sha256": "d8ae6ae497ddfdb08633f51a24579b468f0154a11d235a554433794805410c70"
+    },
+    "samples/part_0021/iso_labels.json": {
+      "bytes": 11383,
+      "sha256": "26fe92ba8668f7faf1d3bb1ecad2bec683c41528d6209d7445e1beca18aa3a3a"
+    },
+    "samples/part_0021/model.step": {
+      "bytes": 344316,
+      "sha256": "80629959fbd407a2580f4c296e7b3319b0551aaec0e45424f92c010b61d5fee4"
+    },
+    "samples/part_0022/asme.png": {
+      "bytes": 127149,
+      "sha256": "3646dc6a8b23b11ce05a571ef6ac08b153ea087b74c25685efa4cf040f62ec12"
+    },
+    "samples/part_0022/asme_labels.json": {
+      "bytes": 12069,
+      "sha256": "5a42e5a37b8cb74bdd2912496a9ae32d2770aebc3d550bb5fc4f1088d7ad549e"
+    },
+    "samples/part_0022/iso.png": {
+      "bytes": 129111,
+      "sha256": "6a61356eb5544fc9d2dbb9b7ca98848fd16368d89276620fcdf68ba7c6dfa917"
+    },
+    "samples/part_0022/iso_labels.json": {
+      "bytes": 11458,
+      "sha256": "797844800fce8152581f358ca0c57bd7946dc2c1410f961b096d892b5e7bccbf"
+    },
+    "samples/part_0022/model.step": {
+      "bytes": 30956,
+      "sha256": "ac8279bbb71691001f03d79915edb2e135c516216e6853b5b6843bbfe17e5d35"
+    },
+    "samples/part_0023/asme.png": {
+      "bytes": 192840,
+      "sha256": "423c76b41dbdb3d9a0fc29cb30ced548b65faf07a725d089b2b87b846f80f68d"
+    },
+    "samples/part_0023/asme_labels.json": {
+      "bytes": 12426,
+      "sha256": "33650d3c16daf1649db37b0c069b951e9bc06b435fd3c67001f44426ec2e2db5"
+    },
+    "samples/part_0023/iso.png": {
+      "bytes": 161016,
+      "sha256": "68d10dc299d638a517cad08c14711117b02df710d4fed6358531b56861297271"
+    },
+    "samples/part_0023/iso_labels.json": {
+      "bytes": 11810,
+      "sha256": "1fcbb4c36c7ea4c4028057e6646f4dc22d0082f2ee721151e4e593b0042b03b1"
+    },
+    "samples/part_0023/model.step": {
+      "bytes": 253129,
+      "sha256": "1d7a0f269bc1fade092e3653111662006c69e868fd5528ce5e0f0ca7a0da26c9"
+    },
+    "samples/part_0024/asme.png": {
+      "bytes": 132563,
+      "sha256": "333b57d245b5a336403651bb92962fc867b46e290cabe8d8ae3de12ef05d2b3d"
+    },
+    "samples/part_0024/asme_labels.json": {
+      "bytes": 11060,
+      "sha256": "a2e6723b8c749860a06d66d676e8c52dfadb84ad6b494b610156b330d8a4bece"
+    },
+    "samples/part_0024/iso.png": {
+      "bytes": 131545,
+      "sha256": "d2ba02aefd97b6b451f42fd7fb968090a5be00096138f327e39c830effaf4549"
+    },
+    "samples/part_0024/iso_labels.json": {
+      "bytes": 10447,
+      "sha256": "55f9f1efa26d583f7a81bffcaa93530ba7b4d1955f6b26279237aa9bc2e77ecb"
+    },
+    "samples/part_0024/model.step": {
+      "bytes": 39569,
+      "sha256": "72a8311958fb36b62b807da9a246912c227089f968cdf480940543eccb6f9bb6"
+    },
+    "samples/part_0025/asme.png": {
+      "bytes": 129671,
+      "sha256": "2a350b630d846a8ffa74b0ba4ea68fdf0602055b13fac02f06a400fef59e2448"
+    },
+    "samples/part_0025/asme_labels.json": {
+      "bytes": 12941,
+      "sha256": "fc0c76d983bfee350361b803a22fbe2caf361c85c28d9c0b7276b45c0583234e"
+    },
+    "samples/part_0025/iso.png": {
+      "bytes": 112827,
+      "sha256": "7668dc18b3396645d8ce5b184c2a07b3bd0dba3e5cd8fd1ae29ffffec379aa80"
+    },
+    "samples/part_0025/iso_labels.json": {
+      "bytes": 12327,
+      "sha256": "2735c65e8516966023cc4867b2313bff8dac154d45ef8958d8216a7ebc82efe2"
+    },
+    "samples/part_0025/model.step": {
+      "bytes": 54079,
+      "sha256": "6ab8af2f7b64fca4929f4cd2a9eb79fb416dd9b7065404c33145e12a78199fb6"
+    },
+    "samples/part_0026/asme.png": {
+      "bytes": 169860,
+      "sha256": "7b6280fe58d6b6068e45df89519670f72323370337dd4a681d29c104b589ca3d"
+    },
+    "samples/part_0026/asme_labels.json": {
+      "bytes": 15076,
+      "sha256": "51c22aa060c66a4b4b316a930ed1bf30eb560dca6e15988c6f8982398f3762e2"
+    },
+    "samples/part_0026/iso.png": {
+      "bytes": 149413,
+      "sha256": "cbf09d3a6e3c285cbb99029e82e27707af806f9eb5210b253aa748b1945d7af2"
+    },
+    "samples/part_0026/iso_labels.json": {
+      "bytes": 14446,
+      "sha256": "c089b1e17ab9b7342c96862210909bed970210c0094a4c5d79a44a68e2c2fc44"
+    },
+    "samples/part_0026/model.step": {
+      "bytes": 157553,
+      "sha256": "176b2a20aa2b8dc4cc78d34f451f7389fc881997428084732d4caf120223729f"
+    },
+    "samples/part_0027/asme.png": {
+      "bytes": 172830,
+      "sha256": "afc9850fa26a7c2a76cff1e4b8c8ad4d6f9f7fd5d61353b16df5650788e33372"
+    },
+    "samples/part_0027/asme_labels.json": {
+      "bytes": 12442,
+      "sha256": "2493f2565fabcb559a8d36fe4881a5cbbea4ddecd884f2b509420c6ef177d281"
+    },
+    "samples/part_0027/iso.png": {
+      "bytes": 172426,
+      "sha256": "139457c2f148018d3869c5d10803e653ba6a8b85162dc6c2e9cd5dcf134193ac"
+    },
+    "samples/part_0027/iso_labels.json": {
+      "bytes": 11833,
+      "sha256": "8230d98a55c2c954a29bcdd6134b3a4b3450a86265670fe28832e9b37211e2c8"
+    },
+    "samples/part_0027/model.step": {
+      "bytes": 43419,
+      "sha256": "320521330e3951844d554b2ec576c36039950a9bcb67616627fdf750d83d147b"
+    },
+    "samples/part_0028/asme.png": {
+      "bytes": 138447,
+      "sha256": "e393552687f0e2965391e0c001fcc37b2bcec9f66b61c49a6472834beb9c57fc"
+    },
+    "samples/part_0028/asme_labels.json": {
+      "bytes": 12680,
+      "sha256": "8234f3cd127447c8353e4f5cf1d1bce8293e01c9dd2c8d861fac200190191fcc"
+    },
+    "samples/part_0028/iso.png": {
+      "bytes": 137423,
+      "sha256": "9b97ce43be8a01ed9dad3426cba67db4622702727a96634122906bd67f382796"
+    },
+    "samples/part_0028/iso_labels.json": {
+      "bytes": 11863,
+      "sha256": "4f5686e3562c160de5c544f0dabee5876be2663584dc0efdb117cf2d459a73fa"
+    },
+    "samples/part_0028/model.step": {
+      "bytes": 56567,
+      "sha256": "3e6938d0056514b936969dc809bf2f6e1be94a36894b4c20d3d1568f3b4a594a"
+    },
+    "samples/part_0029/asme.png": {
+      "bytes": 133412,
+      "sha256": "3f4214afe4ca08c95f160bb961aa7d27daa38896f9f8bf604527a0d7d8a27ce5"
+    },
+    "samples/part_0029/asme_labels.json": {
+      "bytes": 12227,
+      "sha256": "6c84a6b975e492bbad984d96b871e12a544ab7d7f7d21e868118c69b9d4b7b01"
+    },
+    "samples/part_0029/iso.png": {
+      "bytes": 117013,
+      "sha256": "1828a3ce228ee2d053db15ab943799c5143d5290c247b0ae563d40f839d8461d"
+    },
+    "samples/part_0029/iso_labels.json": {
+      "bytes": 11162,
+      "sha256": "8bd3a0c60e7f4d5cd0d8d6387bf22f3cd1ba151abcf798136796efcefb46fd4a"
+    },
+    "samples/part_0029/model.step": {
+      "bytes": 101573,
+      "sha256": "a73afbd8a84aa3c16ef1c3c584ceec246f81a2712154bf0cb76c42ebe32e33b9"
+    },
+    "samples/part_0030/asme.png": {
+      "bytes": 200935,
+      "sha256": "fdc1d28aaa210928ade8c4fccc5d98685c9f839e28abc2cc405b7d4c1ee9f087"
+    },
+    "samples/part_0030/asme_labels.json": {
+      "bytes": 16493,
+      "sha256": "f8f93d9e6bb7d77611960c3f1b15d7b077e5eec9a0ed179d77fc9728cc7d8ccf"
+    },
+    "samples/part_0030/iso.png": {
+      "bytes": 196217,
+      "sha256": "48f4a58613601717d5e3d4c73015856019218e91b9d2cbc9ec950a4a8c8d6a8b"
+    },
+    "samples/part_0030/iso_labels.json": {
+      "bytes": 15877,
+      "sha256": "fc4737cd525fccd93ecdc992407145d7f58356310021e9105b5c2e043d780418"
+    },
+    "samples/part_0030/model.step": {
+      "bytes": 199030,
+      "sha256": "a106e40f3c419024d26a4e90b999783aa5583482afa17645ce60c4826f115c17"
+    },
+    "samples/part_0031/asme.png": {
+      "bytes": 115767,
+      "sha256": "c1e1df1eebdb10c68197887a2f4f8ad738638788090f74c629ef21c370f4e5dc"
+    },
+    "samples/part_0031/asme_labels.json": {
+      "bytes": 12014,
+      "sha256": "ce6ab974ed5fc3eea1a5d80f71abb77fba6da8a14863e8341a5758fb1f1b2890"
+    },
+    "samples/part_0031/iso.png": {
+      "bytes": 116116,
+      "sha256": "0e7311803e145d9ba530789fa7a29487265354b1c1f08db7d53829cc0fc8631e"
+    },
+    "samples/part_0031/iso_labels.json": {
+      "bytes": 11396,
+      "sha256": "73fd6523ea3f96cf933e6c7361a193bb515469cebeb57ba7ccb2ee7bb57eec44"
+    },
+    "samples/part_0031/model.step": {
+      "bytes": 144152,
+      "sha256": "9daafb5f0e0664097334f627422f12744786b72c5d3fc9b4bc9327b0c344ded7"
+    },
+    "samples/part_0032/asme.png": {
+      "bytes": 185520,
+      "sha256": "4e88f5571ac84c22de7af7c37ada5854c1109697f4206e11eb6313d748525fca"
+    },
+    "samples/part_0032/asme_labels.json": {
+      "bytes": 12452,
+      "sha256": "e00488ab2798c96a058fc7f94fae057b4d8b49804a6172af1804047aa9929a6a"
+    },
+    "samples/part_0032/iso.png": {
+      "bytes": 171578,
+      "sha256": "9751a1fcabf5d8139c7b40cee8c54743b48344ed089fc73550102541d23f138a"
+    },
+    "samples/part_0032/iso_labels.json": {
+      "bytes": 11833,
+      "sha256": "4496b7bf3a56ac64870c0dc61722aa47776f5c630a18157ab984726a376e16dd"
+    },
+    "samples/part_0032/model.step": {
+      "bytes": 96111,
+      "sha256": "d002577d497c44501134a0d2902ff6527cb59f169ffcac6ae9b14dc3bb9dbc30"
+    },
+    "samples/part_0033/asme.png": {
+      "bytes": 241898,
+      "sha256": "7a4b91130de3467bbd98d4312b3c76e1d149d36c6f26e4ab5832a90f960a4ee0"
+    },
+    "samples/part_0033/asme_labels.json": {
+      "bytes": 14316,
+      "sha256": "14b71a86d4a6b8f04e1af2bfcf05add723938528e14c1568060d5a0a4ba1c895"
+    },
+    "samples/part_0033/iso.png": {
+      "bytes": 148691,
+      "sha256": "599132be2e142e67add76904ffd07e2f685e8c113b11081bdb574d321eeeec74"
+    },
+    "samples/part_0033/iso_labels.json": {
+      "bytes": 13696,
+      "sha256": "c9e2c92f035c9a8a82d3067fe5f863fa35724d852e4eafc812b59caa443abd13"
+    },
+    "samples/part_0033/model.step": {
+      "bytes": 101073,
+      "sha256": "022b29810794a320ad9c3944c0b7d873f4d098122b03aea5484c39fbbb36a3f9"
+    },
+    "samples/part_0034/asme.png": {
+      "bytes": 170797,
+      "sha256": "d15b1f702d821de46ef9f35093131139a686d99c442693027b455fedc006011e"
+    },
+    "samples/part_0034/asme_labels.json": {
+      "bytes": 13859,
+      "sha256": "0d65c65639d30ee06f0d930f6fed74d73962d522fb6e71eb41117cd392b568cd"
+    },
+    "samples/part_0034/iso.png": {
+      "bytes": 171697,
+      "sha256": "6672a80d20a6b919f27a5f67cbceda9e20e6b0a3b38d9d444b27a5076e61b3f8"
+    },
+    "samples/part_0034/iso_labels.json": {
+      "bytes": 13242,
+      "sha256": "36aed92f3f2a9a1a9b5d20ef927d4c074fd69a479578f68273a2f375072099ed"
+    },
+    "samples/part_0034/model.step": {
+      "bytes": 98475,
+      "sha256": "be7ca4cc38d37470ee52db0c1e804330a6a5c4d013d8d23bf49db8da35af888e"
+    },
+    "samples/part_0035/asme.png": {
+      "bytes": 181306,
+      "sha256": "b27ae23586f048b1b619993ddc7b7424ad2b6534898ce3559a53c32aa79cac09"
+    },
+    "samples/part_0035/asme_labels.json": {
+      "bytes": 14631,
+      "sha256": "5a7c901ab04909f7b0af93cd91ce3ded64ddd43bd449dd0e55e5c495c1fd59d1"
+    },
+    "samples/part_0035/iso.png": {
+      "bytes": 183540,
+      "sha256": "9b1ed6bcc9391bd8ce58576a4f8930358e990733b6a30824288bed6151117bd0"
+    },
+    "samples/part_0035/iso_labels.json": {
+      "bytes": 14014,
+      "sha256": "12c5a78cfb26f0c2789cab9353a3ccdfc386cd2292d4b956100da1a5210af7d1"
+    },
+    "samples/part_0035/model.step": {
+      "bytes": 143664,
+      "sha256": "457a58993181c2bc342feecae8d1b1287c750ddc63778d66abc6f7b684243b27"
+    },
+    "samples/part_0036/asme.png": {
+      "bytes": 162424,
+      "sha256": "e81155e696d14012fccccfc94e6e560af95d876da9a817131b486e8889406a2d"
+    },
+    "samples/part_0036/asme_labels.json": {
+      "bytes": 12681,
+      "sha256": "d89f0b1594fdd68a89fae21b6bcd94f6da51c2960a68ea3791149e493acae08e"
+    },
+    "samples/part_0036/iso.png": {
+      "bytes": 160435,
+      "sha256": "f734a3cb1e853ddeeed66cbd07ebc5e3fdd48248bbcc71703f33ffbb8f39a6b2"
+    },
+    "samples/part_0036/iso_labels.json": {
+      "bytes": 11871,
+      "sha256": "46bb4875314d1a170f74f7ee6851c5a4f99167a1419b3b214215a678b04cf701"
+    },
+    "samples/part_0036/model.step": {
+      "bytes": 61834,
+      "sha256": "73c705430b7b9122d17686865290a3ff46f4cc399fb0815bf9a97c2580a969f9"
+    },
+    "samples/part_0037/asme.png": {
+      "bytes": 156464,
+      "sha256": "af325a81ef740e6e62630985da369fe822697d020bba234610ceaab3c5244924"
+    },
+    "samples/part_0037/asme_labels.json": {
+      "bytes": 13117,
+      "sha256": "5e060bea115d24a1de7e5c82e0b2560a012fd6bf460c67dcc0529eb41f10c63f"
+    },
+    "samples/part_0037/iso.png": {
+      "bytes": 150333,
+      "sha256": "f0a05a355c2994dc95b6a004a1b617d9635e5dd9d5ff47e95749bc50c183a875"
+    },
+    "samples/part_0037/iso_labels.json": {
+      "bytes": 12308,
+      "sha256": "21739f79e66675bd494e37035eb298b3f983bf251e9b4c76d82362f61966ab97"
+    },
+    "samples/part_0037/model.step": {
+      "bytes": 106376,
+      "sha256": "6a8957d9a0224c4ed8405225cf61657b979ef96c57234bb30c52308889e9b9ad"
+    },
+    "samples/part_0038/asme.png": {
+      "bytes": 171296,
+      "sha256": "220f5c07eba2320532f644f636fda6b07d769f376f84298ac6cde0c98869cf76"
+    },
+    "samples/part_0038/asme_labels.json": {
+      "bytes": 13456,
+      "sha256": "19e8e740d7ae833dd6dbd99cb6977d5edd0b230ddeae9d9da7aa9bb3d8be3b0d"
+    },
+    "samples/part_0038/iso.png": {
+      "bytes": 164018,
+      "sha256": "56bece924c52ca28a6195564487ce56b691646acf46a51286216a6a382374ea2"
+    },
+    "samples/part_0038/iso_labels.json": {
+      "bytes": 12837,
+      "sha256": "61a89eb4da6020d2fbe058d783f1b2355c16d7c216af2a5c5898e0ef0211dade"
+    },
+    "samples/part_0038/model.step": {
+      "bytes": 22940,
+      "sha256": "cccf705131bf97b4feb663f1f097391cdcf5594e393979b4e02c4300c98648d8"
+    },
+    "samples/part_0039/asme.png": {
+      "bytes": 146985,
+      "sha256": "09e6513ab47b4c3801beb9e47468350d14b0f1a2128c7e3ff64e63174d9380ca"
+    },
+    "samples/part_0039/asme_labels.json": {
+      "bytes": 12463,
+      "sha256": "08ae366a1a040ffaf60830fc2514429817867dccfd374f2cef52e92e8842d099"
+    },
+    "samples/part_0039/iso.png": {
+      "bytes": 144572,
+      "sha256": "6f97b8e41b0e3bca7a76ddd08a1314daed9f20f904073dd10e8167327f9f306d"
+    },
+    "samples/part_0039/iso_labels.json": {
+      "bytes": 11659,
+      "sha256": "52b8986fbb7685a837379345e8e32c2d4e7092257f2f58563b21932a3c09de97"
+    },
+    "samples/part_0039/model.step": {
+      "bytes": 61248,
+      "sha256": "d86c005cb2c3feed91968b43ffcd00ae6ee57c1390cd45ae0dc4e2f2936282ec"
+    },
+    "samples/part_0040/asme.png": {
+      "bytes": 128844,
+      "sha256": "ee8d36b9eebe935dd4913237b6878dcf2a7567da38c5dbf349b3d7948fd1f60b"
+    },
+    "samples/part_0040/asme_labels.json": {
+      "bytes": 12849,
+      "sha256": "33d826a27a3ab288e366d4eff78f06eecb95a4d6dad399a562f0dac73d6578c1"
+    },
+    "samples/part_0040/iso.png": {
+      "bytes": 124386,
+      "sha256": "231dd12c10587bb5d0a39e8cfbaf2158913b6fce2a2a81c750e67fe0fab49cfd"
+    },
+    "samples/part_0040/iso_labels.json": {
+      "bytes": 12030,
+      "sha256": "064e6ffe98ae0af3652cf858de38437eb66c1c3e92dce63d32c7756cae7bf1f4"
+    },
+    "samples/part_0040/model.step": {
+      "bytes": 18701,
+      "sha256": "a6a7397a526e645ba7b6aeeae547563245b1cfa58fc64ee066ad1ebd4948210f"
+    },
+    "samples/part_0041/asme.png": {
+      "bytes": 113656,
+      "sha256": "74eca8152709100737dd1666da06d459600bc90b609b3edad55199e46ab28a01"
+    },
+    "samples/part_0041/asme_labels.json": {
+      "bytes": 13328,
+      "sha256": "d51bda3748645cd42e79ca69bb23fe06187d922d55a7ef5048cf5a45eea16ba7"
+    },
+    "samples/part_0041/iso.png": {
+      "bytes": 111331,
+      "sha256": "afb765c4412b81ece142718ee08ca0b6bf0897dea8586f20865c8eb18af50cd9"
+    },
+    "samples/part_0041/iso_labels.json": {
+      "bytes": 12701,
+      "sha256": "374d9ee44ccc4ce2d1641ec830192005e5e4a9ac1cc0f14a4da544bb4669a91d"
+    },
+    "samples/part_0041/model.step": {
+      "bytes": 37388,
+      "sha256": "8ab6d6a8d9bf5a5cc307e817cddecdc59528db218fc6eba11b300597d963df6f"
+    },
+    "samples/part_0042/asme.png": {
+      "bytes": 208668,
+      "sha256": "10ec2e923e6d30a7d19978cfeb234985dbfc483e5c6a54fa5b7ead9cc4392bcd"
+    },
+    "samples/part_0042/asme_labels.json": {
+      "bytes": 15380,
+      "sha256": "97cffa4eec52b1f55b99aff5f55033456bbf5c58936264beddd209504d250fab"
+    },
+    "samples/part_0042/iso.png": {
+      "bytes": 200830,
+      "sha256": "c895e1cf1b93015c4af763e4aed08ea605a05eb6bde979783cac868f6e0b3001"
+    },
+    "samples/part_0042/iso_labels.json": {
+      "bytes": 14402,
+      "sha256": "b1e50dc31af37918aa62d25e459e3d30c068d715474955a3f53ad46b8629475d"
+    },
+    "samples/part_0042/model.step": {
+      "bytes": 76478,
+      "sha256": "5c1abf63a05bbd924eaa21e90445bb67150d5dbafb779a76504fb3fee6dd8931"
+    },
+    "samples/part_0043/asme.png": {
+      "bytes": 162463,
+      "sha256": "cf474144397a9525d7825fb7ab47c04aad21b862e50d8be56a5713e228bba018"
+    },
+    "samples/part_0043/asme_labels.json": {
+      "bytes": 13275,
+      "sha256": "19d3cc04ee1b6ede9ee40b06a95f98c00a673722d2326ccb0979f06546cfa2b5"
+    },
+    "samples/part_0043/iso.png": {
+      "bytes": 156605,
+      "sha256": "d6dc54b6acdf63c48a8349e268a953d2b322ce21df98c66c9879fda8d8c208ee"
+    },
+    "samples/part_0043/iso_labels.json": {
+      "bytes": 12663,
+      "sha256": "65dc3796c328eec0b4bb5c50e8db8c6ae2004e71766aaf31168e848ef1bb6c1a"
+    },
+    "samples/part_0043/model.step": {
+      "bytes": 90976,
+      "sha256": "b263fe9b22cc97c3fce3ed76a5a7faabb5e00e0c71f714a1e38c08f6ad740cc6"
+    },
+    "samples/part_0044/asme.png": {
+      "bytes": 128091,
+      "sha256": "98342c41ad5a8e40f642c4a6864df3ff9d4663f59ebd518762b0dcf6e7a9575d"
+    },
+    "samples/part_0044/asme_labels.json": {
+      "bytes": 13425,
+      "sha256": "b8811a4f9acad489a46d3cad99703bcbf35e37dd204e298fc21db8b604c09881"
+    },
+    "samples/part_0044/iso.png": {
+      "bytes": 129232,
+      "sha256": "d3ede3d21da23ada0edfd52361786b54df354cf99b49496c3739755cf2289cf0"
+    },
+    "samples/part_0044/iso_labels.json": {
+      "bytes": 12807,
+      "sha256": "fafb9482ebe6407951bb673582723c88322212d02daa6e7eb12778f4a837a77d"
+    },
+    "samples/part_0044/model.step": {
+      "bytes": 81101,
+      "sha256": "e58e719226283a7f1ff8da35093260f69bb3fff606c3af9173496de65a6fc06a"
+    },
+    "samples/part_0045/asme.png": {
+      "bytes": 88246,
+      "sha256": "e35c4bfdc4edda06e8adbe93bf15a673c1442e466be1f5c42743d8afb28fef08"
+    },
+    "samples/part_0045/asme_labels.json": {
+      "bytes": 10420,
+      "sha256": "3d705d3e95fcb448cede6da14d46ecc0c439c6692a2e0b3698fb1ffbde7a40ff"
+    },
+    "samples/part_0045/iso.png": {
+      "bytes": 86587,
+      "sha256": "6db5e1a0d3e00094fc1aeda44f0f1926de8e58dca5dfdec7a2145d2b738831c0"
+    },
+    "samples/part_0045/iso_labels.json": {
+      "bytes": 9804,
+      "sha256": "bf7df5d6875c19540c35193a1918c4aa052862426087f14621f28110e404975d"
+    },
+    "samples/part_0045/model.step": {
+      "bytes": 32865,
+      "sha256": "f3968a958f958ee864aa3c762c463be000da54688aeeae1adb26e01a942087a7"
+    },
+    "samples/part_0046/asme.png": {
+      "bytes": 113201,
+      "sha256": "1ff8e1d4533a7697e046d705496a999e31af453373d0a9bec625f5fedc3d112a"
+    },
+    "samples/part_0046/asme_labels.json": {
+      "bytes": 12233,
+      "sha256": "78df82554bbe6d5cd0c2e77157b44523ff9c7794224b3c2ff0282730b114131e"
+    },
+    "samples/part_0046/iso.png": {
+      "bytes": 108248,
+      "sha256": "c333761e839d89c32abefb1213033dd348f7de939cc92191545fc080a67a6ed0"
+    },
+    "samples/part_0046/iso_labels.json": {
+      "bytes": 11796,
+      "sha256": "cdd7e896ebc4a350dbb668913d39448ef520a406d3048966785a4fd026a379c3"
+    },
+    "samples/part_0046/model.step": {
+      "bytes": 34157,
+      "sha256": "9696ca9b623cec149f41fa858698687d4391165c6dd87ffc546cedb4a9a0fedb"
+    },
+    "samples/part_0047/asme.png": {
+      "bytes": 101534,
+      "sha256": "ef108dcfd7c1c0cdf2f2e99dceb5ba851806c926ab40160aba6d1db980e7ec18"
+    },
+    "samples/part_0047/asme_labels.json": {
+      "bytes": 12247,
+      "sha256": "d9bd3609e7559efb34862b3eeb58a8b702862a1098fa6749abba8192456641da"
+    },
+    "samples/part_0047/iso.png": {
+      "bytes": 99504,
+      "sha256": "79232bd0098ace7e338084177e339c6238cdf89785e1f30087a91833dc2a0670"
+    },
+    "samples/part_0047/iso_labels.json": {
+      "bytes": 11631,
+      "sha256": "1fa14f70dd9d20e6bed0113431d5963c7f8ec7633ba52ca0aeac884cf13a9114"
+    },
+    "samples/part_0047/model.step": {
+      "bytes": 20803,
+      "sha256": "4a3c697838dacbd7218a0f869c61a47f2a401b5bd87ef11d0b6511947c30c75a"
+    },
+    "samples/part_0048/asme.png": {
+      "bytes": 189578,
+      "sha256": "d6a810539ca125cbd6d377f7b1e7b0ea56c5a3ae149e051d29071e9f5614197c"
+    },
+    "samples/part_0048/asme_labels.json": {
+      "bytes": 11840,
+      "sha256": "ee0d00cdbd294b7f53edbcc12ef6160d71de6605d8d9d8cf20cb5937fcc55f95"
+    },
+    "samples/part_0048/iso.png": {
+      "bytes": 188000,
+      "sha256": "4940d0a36d0ebb19c1be69067d76c893a9c1b81c1f5b607794ff84e5ca199856"
+    },
+    "samples/part_0048/iso_labels.json": {
+      "bytes": 11216,
+      "sha256": "e9b72547564371a1ee8f34d81d7eeaa49af602a2bf7eb233665d37316698eb14"
+    },
+    "samples/part_0048/model.step": {
+      "bytes": 43625,
+      "sha256": "891125252dea365bf08a35f3d48c97a307f80f5cbce1047330e743f1834364ee"
+    },
+    "samples/part_0049/asme.png": {
+      "bytes": 140465,
+      "sha256": "f5dc1b928b2a47888b7304fd5561522b1ac3da29fda52659db102c413e6e332f"
+    },
+    "samples/part_0049/asme_labels.json": {
+      "bytes": 16166,
+      "sha256": "7576c4579c6110dbbccaaec676b55d3bd2b02552c0d0ae46ea7b97ce9c2456f3"
+    },
+    "samples/part_0049/iso.png": {
+      "bytes": 138540,
+      "sha256": "3d0eec840a0c5f03be201c33152cafd3fe241020377b19ab2f6a485c92ae0120"
+    },
+    "samples/part_0049/iso_labels.json": {
+      "bytes": 15537,
+      "sha256": "7e82cd5078b9e0383b0e6c1ff9c7e0eadc79a164dd7e8f38f2cbaab1b151b100"
+    },
+    "samples/part_0049/model.step": {
+      "bytes": 90664,
+      "sha256": "f5b53db277dcd67d8a0e4af9e1e602a5a3d0cbd06b0a3784d6149ec846a4d4c6"
+    },
+    "samples/part_0050/asme.png": {
+      "bytes": 144525,
+      "sha256": "6d41002d2cdd03d1f4daa3fcc7287b8a1d996e9c62024465ff5d1c2079a465c9"
+    },
+    "samples/part_0050/asme_labels.json": {
+      "bytes": 12401,
+      "sha256": "3542cb71464057d075eeeabdac694a8c9be7155b08ade7bc8ae15c8ed1a860f9"
+    },
+    "samples/part_0050/iso.png": {
+      "bytes": 143942,
+      "sha256": "8934806f95c20c51db6f8f2fc552a2b48757428c7fa5da58e981994921e05668"
+    },
+    "samples/part_0050/iso_labels.json": {
+      "bytes": 11779,
+      "sha256": "04d9d6035f5848e12e171e0323445ca45e590fae73977eba05051b26d8f26887"
+    },
+    "samples/part_0050/model.step": {
+      "bytes": 56324,
+      "sha256": "09ffcd87f710b49482ec099cfe8c15fd0ecec9aebe45e1c245e4ec5e70a8376e"
+    },
+    "samples/part_0051/asme.png": {
+      "bytes": 150381,
+      "sha256": "3a90ed438214a92e4867c29127c5f88b6d0abe196f363281fe79ea8e7df68676"
+    },
+    "samples/part_0051/asme_labels.json": {
+      "bytes": 13012,
+      "sha256": "38620699f2dcd4ef218cee752da5490ca2c9c2b70689bfe5c481d8e725123a81"
+    },
+    "samples/part_0051/iso.png": {
+      "bytes": 146727,
+      "sha256": "b41776d4f92f8c484a10b612996b85a381b526b68a8b3572e6fb8ddd0adf8fde"
+    },
+    "samples/part_0051/iso_labels.json": {
+      "bytes": 12384,
+      "sha256": "6a0a686fa7b850f8bf77632eba46d80151afc9d32da6288b37dea10243a12393"
+    },
+    "samples/part_0051/model.step": {
+      "bytes": 36216,
+      "sha256": "4c89751ec74d422c2c14c693645b95264b962a7135eed1efb2f9fbbda2ff4e22"
+    },
+    "samples/part_0052/asme.png": {
+      "bytes": 137255,
+      "sha256": "2e06cc28c2d896113cb8fd3486441bb0a6afb318b8b0da519e0cb2d70578d9e7"
+    },
+    "samples/part_0052/asme_labels.json": {
+      "bytes": 12218,
+      "sha256": "bba6f8836b871eff0e352e3c2f1583021b9e6da8bb13298c020440cc5aef4e51"
+    },
+    "samples/part_0052/iso.png": {
+      "bytes": 136661,
+      "sha256": "1b1739f8c7c91b6465474c8803a3eca63f0a54de53a36cf697576d89beac05bb"
+    },
+    "samples/part_0052/iso_labels.json": {
+      "bytes": 11602,
+      "sha256": "cfdf02b6cbed49aa9a298b3a3e465a2ec33eed3e326c57ae45d5a6105a94ae45"
+    },
+    "samples/part_0052/model.step": {
+      "bytes": 104836,
+      "sha256": "7c006af0722f8f4f79d250916fb2397fbcc817fe8fb2bac265037c0645089677"
+    },
+    "samples/part_0053/asme.png": {
+      "bytes": 145333,
+      "sha256": "0afd832256bd3b6e599e0f28a2c79a30031be2d02488fda1d34a02d6dc8d032c"
+    },
+    "samples/part_0053/asme_labels.json": {
+      "bytes": 14993,
+      "sha256": "ad15d3ad435e835266ac58d9675246da9cb2c782b47bfe8733256cc6758f47d2"
+    },
+    "samples/part_0053/iso.png": {
+      "bytes": 143491,
+      "sha256": "63fc54d2006d6649a38679fdab7437fd2425b3d3bcf93aee029e39b2caf1c8bb"
+    },
+    "samples/part_0053/iso_labels.json": {
+      "bytes": 14370,
+      "sha256": "94582aa401b23be6cef689c16efbfb542ffd3b1a9a310a2ae3bfda3de56742a9"
+    },
+    "samples/part_0053/model.step": {
+      "bytes": 269612,
+      "sha256": "8c422b101544d298e9803d5ecd1d377c4453ba5e0b1225b7ccd70449c8d9bf8b"
+    },
+    "samples/part_0054/asme.png": {
+      "bytes": 101734,
+      "sha256": "4707a8b5148fa65624577023500c8b6f2ce2b976dc37cdb9d2e46dd20c15cb2e"
+    },
+    "samples/part_0054/asme_labels.json": {
+      "bytes": 12460,
+      "sha256": "33ca31f581a8657e4e339f78ee818709df018d7665513f4c78639c4c20a67cae"
+    },
+    "samples/part_0054/iso.png": {
+      "bytes": 96331,
+      "sha256": "d4774c92e1a114eaf981ab6464119f8ffb42461a25fc23b91bc6cae734d8d6d0"
+    },
+    "samples/part_0054/iso_labels.json": {
+      "bytes": 11417,
+      "sha256": "4d0ea69fe6fc66a097c0efc43aba13b7924bc57ccfa633f0eaf9f2205c1a12cc"
+    },
+    "samples/part_0054/model.step": {
+      "bytes": 65941,
+      "sha256": "3c34c500757aafe1824b5abf80f6b8e9c0a738a332a6b4767852f503e6a4d142"
+    },
+    "samples/part_0055/asme.png": {
+      "bytes": 134311,
+      "sha256": "de129786d20675cf393c46c87a05f81242bb6fb73643681d6d898db9df09d8ec"
+    },
+    "samples/part_0055/asme_labels.json": {
+      "bytes": 12796,
+      "sha256": "aa2f3606ae6d868175c7d34ca634249dd70ff7f65db5d03bbb485f4d6d3dace0"
+    },
+    "samples/part_0055/iso.png": {
+      "bytes": 117073,
+      "sha256": "a21971821335230516331da5ceb193d806ec0dce72d9c947439db46f782d9d85"
+    },
+    "samples/part_0055/iso_labels.json": {
+      "bytes": 12182,
+      "sha256": "8437ec3ccfa1e1464f1ac52c496681a2aeef2f7d9afabe944785c5dba67df3e3"
+    },
+    "samples/part_0055/model.step": {
+      "bytes": 60845,
+      "sha256": "26f227e148594b7454f580e8ef29773d7c51381e3343d1f48ab5878f876cb447"
+    },
+    "samples/part_0056/asme.png": {
+      "bytes": 95230,
+      "sha256": "f1dbfd1f552b7b1e1580d8fa0287e493a2e4647172258ecce970d65c6d6a8ceb"
+    },
+    "samples/part_0056/asme_labels.json": {
+      "bytes": 10801,
+      "sha256": "283bcc4397945c6c803aa8d3e7acac747c253f61b951a73ae3766454629a28b0"
+    },
+    "samples/part_0056/iso.png": {
+      "bytes": 84029,
+      "sha256": "2f92eaf12105735ba29590d9ab7d29ec652a230455e9dfab2a507d55fb0a1f56"
+    },
+    "samples/part_0056/iso_labels.json": {
+      "bytes": 10185,
+      "sha256": "49f129910586c9b6001754aaa1eda3a5aebfa7c467452756653d807e0582fb47"
+    },
+    "samples/part_0056/model.step": {
+      "bytes": 52835,
+      "sha256": "badfcb878026cd2403a89f10666ab372ee0e2df8c7cea0c6554165100136d0c3"
+    },
+    "samples/part_0057/asme.png": {
+      "bytes": 138178,
+      "sha256": "326660fda828aa368f665ad2f1b78929723c684673606e14dabf9714cbbe572d"
+    },
+    "samples/part_0057/asme_labels.json": {
+      "bytes": 11399,
+      "sha256": "7bf5f47c0c6aaca0336da8f9840eb918901427c15cb98253e49f3913b66e5dcd"
+    },
+    "samples/part_0057/iso.png": {
+      "bytes": 104989,
+      "sha256": "0458e481e4d096d886a55a32fbe79ea4e8bc097ea6b604ebf2961d4d2440da0a"
+    },
+    "samples/part_0057/iso_labels.json": {
+      "bytes": 10584,
+      "sha256": "2b04e77eb4fc9d9e2071af413c0c9a9123d0e6628cdb2dc8d43a48ab4575fc56"
+    },
+    "samples/part_0057/model.step": {
+      "bytes": 95149,
+      "sha256": "3529ef58c2e342157914389023631c537be4ed873e762e9b5a1c20da97c6671f"
+    },
+    "samples/part_0058/asme.png": {
+      "bytes": 84725,
+      "sha256": "09e03b40cab2309ce6c9383d415ae294052d6a5692584d772d45f06f75b6bff6"
+    },
+    "samples/part_0058/asme_labels.json": {
+      "bytes": 11434,
+      "sha256": "cbcfd5e94ed478e4ef9cca2eee0b7da4e5efcf2eb871acba25159c95516cf4b1"
+    },
+    "samples/part_0058/iso.png": {
+      "bytes": 94205,
+      "sha256": "2b10fdd08f5315a37f861e6ffb0f9439d8c332f2ab1a24944917bf1876d42e28"
+    },
+    "samples/part_0058/iso_labels.json": {
+      "bytes": 10403,
+      "sha256": "726d917a40b545dbed6c35c692476eed23a34296e89230acf1e91648878f6f97"
+    },
+    "samples/part_0058/model.step": {
+      "bytes": 51839,
+      "sha256": "64fe57c83511c76f3eddc4cd3c2431e176ae01405fda5fc6e898ca616317dd7a"
+    },
+    "samples/part_0059/asme.png": {
+      "bytes": 66705,
+      "sha256": "7781de25d4e1f8bb244e9b1288919126e88bb77e3a842fe2787ba32d3c30a844"
+    },
+    "samples/part_0059/asme_labels.json": {
+      "bytes": 11058,
+      "sha256": "4627fe6ad941ef3cfbc4b0847a086647b8028180e3f2c18e470cb13f1d0c2510"
+    },
+    "samples/part_0059/iso.png": {
+      "bytes": 63406,
+      "sha256": "6753442c1116905763891fba830a1ec6414980b039b1a93ad3bddbaeaa992e35"
+    },
+    "samples/part_0059/iso_labels.json": {
+      "bytes": 10009,
+      "sha256": "2d57a5bc1b2e208e63ffc177a0cc37a9d5acd5c221902764050da45de155b23c"
+    },
+    "samples/part_0059/model.step": {
+      "bytes": 58863,
+      "sha256": "53c46c2b0ab312a4e42ac80583e0662a3e1c1ec26182b29ceeac9d4d86dbae0c"
+    },
+    "samples/part_0060/asme.png": {
+      "bytes": 131452,
+      "sha256": "3ba5d508ce75324766ffe77db45044d14b4d204e0e5005fdaae6bb268eadb957"
+    },
+    "samples/part_0060/asme_labels.json": {
+      "bytes": 12182,
+      "sha256": "2ddbd83d8b7fa5be2f3006c7a39be373baac6a6288ca576c55b219047f2294f6"
+    },
+    "samples/part_0060/iso.png": {
+      "bytes": 114878,
+      "sha256": "ea35d9b0758e9038f541a466f5af3c93af10353f4f2ee7c0a6a54782a5ec5302"
+    },
+    "samples/part_0060/iso_labels.json": {
+      "bytes": 11559,
+      "sha256": "65e64ea3fb45cbd39cce8c6b98a46621542340f30df7d7c54b47127600d830ae"
+    },
+    "samples/part_0060/model.step": {
+      "bytes": 73031,
+      "sha256": "fc0c9a469ea7df215b0bd826d0709ebd3d721d2d3998a9bffd079d0fa2b25271"
+    },
+    "samples/part_0061/asme.png": {
+      "bytes": 105078,
+      "sha256": "d0c5f41a1b50906b9ed7a63a8b3d1ad67f23893f42a92e9d698cee5bd23cfdc5"
+    },
+    "samples/part_0061/asme_labels.json": {
+      "bytes": 13102,
+      "sha256": "1eee4ec4012df967f9aa32c58faf7c3f2cc894c7b6e8e8dbba103bedbb049d34"
+    },
+    "samples/part_0061/iso.png": {
+      "bytes": 102326,
+      "sha256": "a5e5455da467bf2166c7d129bf10ebd8707a52aec47e7ffd4b06473e1e8cca6f"
+    },
+    "samples/part_0061/iso_labels.json": {
+      "bytes": 12294,
+      "sha256": "e1cab7d13221c91908af0b76d75e1e1f258309a53a4afb97f00e5b7a5d2cf22d"
+    },
+    "samples/part_0061/model.step": {
+      "bytes": 80987,
+      "sha256": "68c7ffbc46c10c8e2533f6b8fcfe5b2eabac77907380c7d31ea708b2482079f1"
+    },
+    "samples/part_0062/asme.png": {
+      "bytes": 105979,
+      "sha256": "b09e3ffe6a1b1f1c2bf427546c2382244d8a7474bf50e555cac5bf0c76005f45"
+    },
+    "samples/part_0062/asme_labels.json": {
+      "bytes": 11571,
+      "sha256": "116d883a38e931047f410ddc51a744d9ee9479c8cd27657a5e5000700a02ea3b"
+    },
+    "samples/part_0062/iso.png": {
+      "bytes": 101751,
+      "sha256": "7974bf2ae12f8ce7975282ff24fa0f3b201dca6cfb10af2f1eb2e509893b542a"
+    },
+    "samples/part_0062/iso_labels.json": {
+      "bytes": 10948,
+      "sha256": "cd8b640b35d0e491cd55d5ceffe03dff423b2f00852974a41da6edd0dc3ad210"
+    },
+    "samples/part_0062/model.step": {
+      "bytes": 92611,
+      "sha256": "2b0d4e99c92d80f49f28ae5a48b7dde9c0d5ce4599557920c59a7f0d7633dc62"
+    },
+    "samples/part_0063/asme.png": {
+      "bytes": 162947,
+      "sha256": "848aa2b0e9b1ade9485065e71f7f6c821d95b17bc18297d58e82db10110befd3"
+    },
+    "samples/part_0063/asme_labels.json": {
+      "bytes": 14352,
+      "sha256": "bef4b7ffdf9934fac6aa64a6fb382d9bcb97ffb33c77ef64e5ee70a2bdea281f"
+    },
+    "samples/part_0063/iso.png": {
+      "bytes": 142361,
+      "sha256": "ce3c77eb7c8c134fc9895e47c3daae50bd72b8131f577aed8c60f1e3d5bd414d"
+    },
+    "samples/part_0063/iso_labels.json": {
+      "bytes": 13124,
+      "sha256": "05ed7a43e7c4f701d13dc304cccadd58ab18e09c88d6a6c8f97463b676345a05"
+    },
+    "samples/part_0063/model.step": {
+      "bytes": 201523,
+      "sha256": "caa59532b437d8f110c1b31dfa7baed5848910cde8c1718c4413323c643a4e88"
+    },
+    "samples/part_0064/asme.png": {
+      "bytes": 126095,
+      "sha256": "8de132d35630a479edc441fd298a9835f55b19573fa06963a667e9fb87330ac4"
+    },
+    "samples/part_0064/asme_labels.json": {
+      "bytes": 13500,
+      "sha256": "a535920b38c1cadf1590edc0f2fa25c8a1fece55a36fee6da04fdfe93b3f10ea"
+    },
+    "samples/part_0064/iso.png": {
+      "bytes": 111763,
+      "sha256": "84e21b5df66013707de7be655b248a4189404852291c57f5ce8a153ea1409765"
+    },
+    "samples/part_0064/iso_labels.json": {
+      "bytes": 12871,
+      "sha256": "9eea69a3c6bbf651f877ed4c65ecc6431be0f55690b0b80579078cf549235725"
+    },
+    "samples/part_0064/model.step": {
+      "bytes": 75332,
+      "sha256": "8b23f532373e5fba844553742afe7d4b379b0cf0d674816b36da964976b816d5"
+    },
+    "samples/part_0065/asme.png": {
+      "bytes": 111075,
+      "sha256": "9b8ca3ae1ad4fa7e90334a216eac07f02a4c77a9f66323caaa3c298daf47ef35"
+    },
+    "samples/part_0065/asme_labels.json": {
+      "bytes": 12185,
+      "sha256": "eb32bb389a2b71f3cde8d2e1b51ff8c37ff32f4fe549768108d58ae423fb6d28"
+    },
+    "samples/part_0065/iso.png": {
+      "bytes": 105272,
+      "sha256": "1f46f0cb945344d1f0040b99cf38cf5da13dbadf8187d4757784eb46c1dfbe65"
+    },
+    "samples/part_0065/iso_labels.json": {
+      "bytes": 11564,
+      "sha256": "70c7c10e8993707d97607e5cb203fe0cb3ca2932533d3af296df647ca17c9a66"
+    },
+    "samples/part_0065/model.step": {
+      "bytes": 118527,
+      "sha256": "6e8539c4d4db3052379b71399fc4fe33c56091950573646390feb80ed8a5d73e"
+    }
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "modelId": "reforge-mfcad-planar-v1",
+  "sourceSha256": "8f4746b8a5b1b7b06f2ff4735e379723654ef5087654da0e347f10f16b1c17a9",
+  "domain": "planar MFCAD-style CAD; uncalibrated ranking scores",
+  "faces": [
+    {
+      "stepEntity": 17,
+      "sourceFaceName": 1,
+      "label": "stock face",
+      "score": 0.9999920129776001
+    },
+    {
+      "stepEntity": 249,
+      "sourceFaceName": 2,
+      "label": "rectangular through slot",
+      "score": 0.9999715089797974
+    },
+    {
+      "stepEntity": 325,
+      "sourceFaceName": 4,
+      "label": "stock face",
+      "score": 0.9999943971633911
+    },
+    {
+      "stepEntity": 453,
+      "sourceFaceName": 12,
+      "label": "chamfer",
+      "score": 0.9999591112136841
+    },
+    {
+      "stepEntity": 502,
+      "sourceFaceName": 11,
+      "label": "chamfer",
+      "score": 0.9999957084655762
+    },
+    {
+      "stepEntity": 551,
+      "sourceFaceName": 6,
+      "label": "stock face",
+      "score": 0.999990701675415
+    },
+    {
+      "stepEntity": 622,
+      "sourceFaceName": 5,
+      "label": "rectangular through slot",
+      "score": 0.999869704246521
+    },
+    {
+      "stepEntity": 722,
+      "sourceFaceName": 0,
+      "label": "rectangular through slot",
+      "score": 0.9999198913574219
+    },
+    {
+      "stepEntity": 771,
+      "sourceFaceName": 3,
+      "label": "stock face",
+      "score": 0.9999948740005493
+    },
+    {
+      "stepEntity": 821,
+      "sourceFaceName": 7,
+      "label": "stock face",
+      "score": 0.9999901056289673
+    },
+    {
+      "stepEntity": 870,
+      "sourceFaceName": 9,
+      "label": "rectangular through slot",
+      "score": 0.9998421669006348
+    },
+    {
+      "stepEntity": 877,
+      "sourceFaceName": 10,
+      "label": "chamfer",
+      "score": 0.9999942779541016
+    },
+    {
+      "stepEntity": 884,
+      "sourceFaceName": 8,
+      "label": "stock face",
+      "score": 0.9999772310256958
+    }
+  ]
+}

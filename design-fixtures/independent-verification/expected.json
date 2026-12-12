@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "pdf": "DI-51-composite-position.pdf",
+  "basePdf": "../DI-51.pdf",
+  "step": "../DI-51.step",
+  "sourceSha256": {
+    "pdf": "d0e616e17d5fec4c790ec4015b844d65170f796c42c8194f92796324380f8b37",
+    "step": "26babad77ffa41b153240704809412d0f5a13075937d88c76b313ab000edb205"
+  },
+  "page": 3,
+  "unit": "mm",
+  "frame": {
+    "characteristic": "position",
+    "symbol": "⌖",
+    "zone": "diameter",
+    "zoneSymbol": "⌀",
+    "layout": "composite",
+    "boundsPt": [680, 364, 862, 448],
+    "mergedCharacteristicCellPt": [680, 364, 714, 448],
+    "rowsTopToBottom": [
+      {"tolerance": 0.24, "datumRefs": ["A", "C", "B"]},
+      {"tolerance": 0.12, "datumRefs": ["A", "C"]},
+      {"tolerance": 0.04, "datumRefs": []}
+    ]
+  },
+  "target": {
+    "type": "cylindrical-bore-pattern",
+    "nominalDiameterMm": 58,
+    "sizePlusMinusMm": 0.02,
+    "axisDirection": [0, 0, 1],
+    "trimmedZRangeMm": [38, 92],
+    "counterboreDiameterMm": 64,
+    "bores": [
+      {"centerXYMm": [58, 78], "stepFace": "#2786", "stepSurface": "#2798", "viewerFace": "M1-F94"},
+      {"centerXYMm": [126, 78], "stepFace": "#2803", "stepSurface": "#2815", "viewerFace": "M1-F95"},
+      {"centerXYMm": [194, 78], "stepFace": "#2820", "stepSurface": "#2832", "viewerFace": "M1-F96"},
+      {"centerXYMm": [262, 78], "stepFace": "#2837", "stepSurface": "#2849", "viewerFace": "M1-F97"}
+    ]
+  },
+  "plan": {
+    "originPt": [105, 170],
+    "pointsPerMm": 1.6,
+    "leaderTipMm": [285.2, 95.4, 92],
+    "leaderTipPt": [561.32, 322.64],
+    "leaderTipStepFace": "#2837"
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "inputs": {
+    "machine": {
+      "controller": null,
+      "axis_travel_mm": [
+        300,
+        200,
+        150
+      ],
+      "rapid_velocity_mm_min": 12000,
+      "axis_acceleration_mm_s2": 500,
+      "axis_jerk_mm_s3": null,
+      "spindle_speed_min_max_rpm": [
+        null,
+        8000
+      ],
+      "spindle_power_curve": null,
+      "spindle_torque_curve": null,
+      "tool_magazine_capacity": 12,
+      "tool_change_duration_s": 5,
+      "machine_idle_power_kw": 1.5,
+      "auxiliary_power_kw": 0.35,
+      "machine_coordinate_system": "Planning frame: stock origin, right-handed XYZ",
+      "fixture_envelope": null,
+      "source_url": null,
+      "machine_id": "demo-vmc",
+      "manufacturer": "REFORGE",
+      "model": "Generic 3-axis demonstrator",
+      "machine_type": "Vertical milling · 3-axis",
+      "axis_configuration": "XYZ",
+      "provenance": "Synthetic scenario assumptions",
+      "validation_status": "Simulation profile only"
+    },
+    "job": "Twin pocket plate",
+    "strategy": "Zig-zag",
+    "endMill": "T06",
+    "cuttingSpeed": 130,
+    "chipLoad": 0.045,
+    "specificForce": 700,
+    "efficiency": 0.8,
+    "stepping": 0.5
+  },
+  "geometry": {
+    "revision": 1,
+    "sourceKind": "SYNTHETIC",
+    "materialId": "AL-DEMO",
+    "datum": "stock minimum corner",
+    "toleranceMm": null,
+    "fixtureRef": null,
+    "machine": "vertical-3",
+    "id": "DEMO-01",
+    "name": "Twin pocket plate",
+    "stock": {
+      "width": 120,
+      "depth": 80,
+      "height": 18,
+      "cell": 2
+    },
+    "features": [
+      {
+        "id": "FACE",
+        "kind": "M01",
+        "rect": [
+          0,
+          0,
+          120,
+          80
+        ],
+        "depth": 1,
+        "after": []
+      },
+      {
+        "id": "POCKET-A",
+        "kind": "M03",
+        "rect": [
+          12,
+          14,
+          49,
+          42
+        ],
+        "depth": 6,
+        "after": [
+          "FACE"
+        ]
+      },
+      {
+        "id": "HOLE-A",
+        "kind": "H02",
+        "point": [
+          21,
+          64
+        ],
+        "depth": 12,
+        "after": [
+          "POCKET-A"
+        ]
+      },
+      {
+        "id": "POCKET-B",
+        "kind": "M03",
+        "rect": [
+          66,
+          30,
+          106,
+          63
+        ],
+        "depth": 6,
+        "after": [
+          "FACE"
+        ]
+      },
+      {
+        "id": "HOLE-B",
+        "kind": "H02",
+        "point": [
+          100,
+          13
+        ],
+        "depth": 12,
+        "after": [
+          "POCKET-B"
+        ]
+      }
+    ],
+    "status": "Implemented"
+  },
+  "solver": "cnc-rev-b-1",
+  "sourceKind": "SYNTHETIC",
+  "status": "INCOMPLETE",
+  "baseline": {
+    "durationS": 394.6694544092333,
+    "machineEnergyKWh": 0.20827430296030072,
+    "toolLoads": 5,
+    "toolChangeS": 25,
+    "removedMm3": 22456
+  },
+  "candidate": {
+    "durationS": 382.84204915494803,
+    "machineEnergyKWh": 0.20219633081573749,
+    "toolLoads": 3,
+    "toolChangeS": 15,
+    "removedMm3": 22456
+  }
+}

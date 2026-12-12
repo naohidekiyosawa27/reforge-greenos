@@ -1,0 +1,829 @@
+[
+  {
+    "cropId": "part_0004/asme/10",
+    "publishedFields": [
+      "perpendicularity",
+      "⌀0.2",
+      "B\ncylindricity",
+      "0.2"
+    ],
+    "predictedFields": null
+  },
+  {
+    "cropId": "part_0004/asme/19",
+    "publishedFields": [
+      "perpendicularity",
+      "⌀0.2",
+      "B\ncylindricity",
+      "0.2"
+    ],
+    "predictedFields": null
+  },
+  {
+    "cropId": "part_0004/asme/24",
+    "publishedFields": [
+      "cylindricity",
+      "0.5"
+    ],
+    "predictedFields": [
+      "cylindricity",
+      "0.5"
+    ]
+  },
+  {
+    "cropId": "part_0004/asme/31",
+    "publishedFields": [
+      "parallelism",
+      "0.2",
+      "B"
+    ],
+    "predictedFields": [
+      "parallelism",
+      "0.2",
+      "B"
+    ]
+  },
+  {
+    "cropId": "part_0004/iso/14",
+    "publishedFields": [
+      "parallelism",
+      "0,2",
+      "B"
+    ],
+    "predictedFields": [
+      "parallelism",
+      "0,2",
+      "B"
+    ]
+  },
+  {
+    "cropId": "part_0004/iso/19",
+    "publishedFields": [
+      "cylindricity",
+      "0,5"
+    ],
+    "predictedFields": [
+      "cylindricity",
+      "0,5"
+    ]
+  },
+  {
+    "cropId": "part_0004/iso/23",
+    "publishedFields": [
+      "perpendicularity",
+      "⌀0,2",
+      "B\ncylindricity",
+      "0,2"
+    ],
+    "predictedFields": null
+  },
+  {
+    "cropId": "part_0004/iso/25",
+    "publishedFields": [
+      "perpendicularity",
+      "⌀0,2",
+      "B\ncylindricity",
+      "0,2"
+    ],
+    "predictedFields": null
+  },
+  {
+    "cropId": "part_0008/asme/14",
+    "publishedFields": [
+      "cylindricity",
+      "0.2"
+    ],
+    "predictedFields": [
+      "cylindricity",
+      "0.2"
+    ]
+  },
+  {
+    "cropId": "part_0008/asme/20",
+    "publishedFields": [
+      "perpendicularity",
+      "⌀0.05",
+      "B\ncylindricity",
+      "0.05"
+    ],
+    "predictedFields": null
+  },
+  {
+    "cropId": "part_0008/asme/26",
+    "publishedFields": [
+      "parallelism",
+      "0.2",
+      "B"
+    ],
+    "predictedFields": [
+      "parallelism",
+      "0.2",
+      "B"
+    ]
+  },
+  {
+    "cropId": "part_0008/iso/13",
+    "publishedFields": [
+      "parallelism",
+      "0,2",
+      "B"
+    ],
+    "predictedFields": [
+      "parallelism",
+      "0,2",
+      "B"
+    ]
+  },
+  {
+    "cropId": "part_0008/iso/24",
+    "publishedFields": [
+      "cylindricity",
+      "0,2"
+    ],
+    "predictedFields": [
+      "cylindricity",
+      "0,2"
+    ]
+  },
+  {
+    "cropId": "part_0008/iso/29",
+    "publishedFields": [
+      "perpendicularity",
+      "⌀0,05",
+      "B\ncylindricity",
+      "0,05"
+    ],
+    "predictedFields": null
+  },
+  {
+    "cropId": "part_0009/asme/10",
+    "publishedFields": [
+      "perpendicularity",
+      "⌀0.2",
+      "B\ncylindricity",
+      "0.2"
+    ],
+    "predictedFields": null
+  },
+  {
+    "cropId": "part_0009/asme/15",
+    "publishedFields": [
+      "cylindricity",
+      "0.5"
+    ],
+    "predictedFields": [
+      "cylindricity",
+      "0.5"
+    ]
+  },
+  {
+    "cropId": "part_0009/asme/20",
+    "publishedFields": [
+      "perpendicularity",
+      "⌀0.2",
+      "B\ncylindricity",
+      "0.2"
+    ],
+    "predictedFields": null
+  },
+  {
+    "cropId": "part_0009/asme/34",
+    "publishedFields": [
+      "parallelism",
+      "0.2",
+      "B"
+    ],
+    "predictedFields": [
+      "parallelism",
+      "0.2",
+      "B"
+    ]
+  },
+  {
+    "cropId": "part_0009/iso/15",
+    "publishedFields": [
+      "parallelism",
+      "0,2",
+      "B"
+    ],
+    "predictedFields": [
+      "parallelism",
+      "0,2",
+      "B"
+    ]
+  },
+  {
+    "cropId": "part_0009/iso/22",
+    "publishedFields": [
+      "perpendicularity",
+      "⌀0,2",
+      "B\ncylindricity",
+      "0,2"
+    ],
+    "predictedFields": null
+  },
+  {
+    "cropId": "part_0009/iso/27",
+    "publishedFields": [
+      "cylindricity",
+      "0,5"
+    ],
+    "predictedFields": [
+      "cylindricity",
+      "0,5"
+    ]
+  },
+  {
+    "cropId": "part_0009/iso/32",
+    "publishedFields": [
+      "perpendicularity",
+      "⌀0,2",
+      "B\ncylindricity",
+      "0,2"
+    ],
+    "predictedFields": null
+  },
+  {
+    "cropId": "part_0015/asme/15",
+    "publishedFields": [
+      "cylindricity",
+      "0.5"
+    ],
+    "predictedFields": [
+      "cylindricity",
+      "0.5"
+    ]
+  },
+  {
+    "cropId": "part_0015/asme/29",
+    "publishedFields": [
+      "parallelism",
+      "0.2",
+      "B"
+    ],
+    "predictedFields": [
+      "parallelism",
+      "0.2",
+      "B"
+    ]
+  },
+  {
+    "cropId": "part_0015/iso/17",
+    "publishedFields": [
+      "parallelism",
+      "0,2",
+      "B"
+    ],
+    "predictedFields": [
+      "parallelism",
+      "0,2",
+      "B"
+    ]
+  },
+  {
+    "cropId": "part_0015/iso/27",
+    "publishedFields": [
+      "cylindricity",
+      "0,5"
+    ],
+    "predictedFields": [
+      "cylindricity",
+      "0,5"
+    ]
+  },
+  {
+    "cropId": "part_0016/asme/13",
+    "publishedFields": [
+      "cylindricity",
+      "0.05"
+    ],
+    "predictedFields": [
+      "cylindricity",
+      "0.05"
+    ]
+  },
+  {
+    "cropId": "part_0016/iso/15",
+    "publishedFields": [
+      "parallelism",
+      "0,05",
+      "A"
+    ],
+    "predictedFields": [
+      "parallelism",
+      "0,05",
+      "A"
+    ]
+  },
+  {
+    "cropId": "part_0016/iso/22",
+    "publishedFields": [
+      "cylindricity",
+      "0,05"
+    ],
+    "predictedFields": [
+      "cylindricity",
+      "0,05"
+    ]
+  },
+  {
+    "cropId": "part_0023/asme/8",
+    "publishedFields": [
+      "cylindricity",
+      "0.05"
+    ],
+    "predictedFields": [
+      "cylindricity",
+      "0.05"
+    ]
+  },
+  {
+    "cropId": "part_0023/asme/16",
+    "publishedFields": [
+      "cylindricity",
+      "0.1"
+    ],
+    "predictedFields": [
+      "cylindricity",
+      "0.1"
+    ]
+  },
+  {
+    "cropId": "part_0023/iso/19",
+    "publishedFields": [
+      "cylindricity",
+      "0,1"
+    ],
+    "predictedFields": [
+      "cylindricity",
+      "0,1"
+    ]
+  },
+  {
+    "cropId": "part_0023/iso/24",
+    "publishedFields": [
+      "cylindricity",
+      "0,05"
+    ],
+    "predictedFields": [
+      "cylindricity",
+      "0,05"
+    ]
+  },
+  {
+    "cropId": "part_0024/asme/13",
+    "publishedFields": [
+      "cylindricity",
+      "0.2"
+    ],
+    "predictedFields": [
+      "cylindricity",
+      "0.2"
+    ]
+  },
+  {
+    "cropId": "part_0024/iso/19",
+    "publishedFields": [
+      "cylindricity",
+      "0,2"
+    ],
+    "predictedFields": [
+      "cylindricity",
+      "0,2"
+    ]
+  },
+  {
+    "cropId": "part_0025/asme/15",
+    "publishedFields": [
+      "cylindricity",
+      "0.1"
+    ],
+    "predictedFields": [
+      "cylindricity",
+      "0.1"
+    ]
+  },
+  {
+    "cropId": "part_0025/iso/27",
+    "publishedFields": [
+      "cylindricity",
+      "0,1"
+    ],
+    "predictedFields": [
+      "cylindricity",
+      "0,1"
+    ]
+  },
+  {
+    "cropId": "part_0035/asme/10",
+    "publishedFields": [
+      "cylindricity",
+      "0.5"
+    ],
+    "predictedFields": [
+      "cylindricity",
+      "0.5"
+    ]
+  },
+  {
+    "cropId": "part_0035/asme/13",
+    "publishedFields": [
+      "cylindricity",
+      "0.1"
+    ],
+    "predictedFields": [
+      "cylindricity",
+      "0.1"
+    ]
+  },
+  {
+    "cropId": "part_0035/asme/17",
+    "publishedFields": [
+      "cylindricity",
+      "0.05"
+    ],
+    "predictedFields": [
+      "cylindricity",
+      "0.05"
+    ]
+  },
+  {
+    "cropId": "part_0035/asme/22",
+    "publishedFields": [
+      "perpendicularity",
+      "⌀0.2",
+      "B\ncylindricity",
+      "0.2"
+    ],
+    "predictedFields": null
+  },
+  {
+    "cropId": "part_0035/iso/23",
+    "publishedFields": [
+      "cylindricity",
+      "0,5"
+    ],
+    "predictedFields": [
+      "cylindricity",
+      "0,5"
+    ]
+  },
+  {
+    "cropId": "part_0035/iso/26",
+    "publishedFields": [
+      "cylindricity",
+      "0,1"
+    ],
+    "predictedFields": [
+      "cylindricity",
+      "0,1"
+    ]
+  },
+  {
+    "cropId": "part_0035/iso/30",
+    "publishedFields": [
+      "cylindricity",
+      "0,05"
+    ],
+    "predictedFields": [
+      "cylindricity",
+      "0,05"
+    ]
+  },
+  {
+    "cropId": "part_0035/iso/33",
+    "publishedFields": [
+      "perpendicularity",
+      "⌀0,2",
+      "B\ncylindricity",
+      "0,2"
+    ],
+    "predictedFields": null
+  },
+  {
+    "cropId": "part_0044/asme/12",
+    "publishedFields": [
+      "cylindricity",
+      "0.1"
+    ],
+    "predictedFields": [
+      "cylindricity",
+      "0.1"
+    ]
+  },
+  {
+    "cropId": "part_0044/asme/16",
+    "publishedFields": [
+      "cylindricity",
+      "0.5"
+    ],
+    "predictedFields": [
+      "cylindricity",
+      "0.5"
+    ]
+  },
+  {
+    "cropId": "part_0044/asme/17",
+    "publishedFields": [
+      "perpendicularity",
+      "⌀0.05",
+      "B"
+    ],
+    "predictedFields": [
+      "perpendicularity",
+      "⌀0,05",
+      "B"
+    ]
+  },
+  {
+    "cropId": "part_0044/asme/33",
+    "publishedFields": [
+      "parallelism",
+      "0.2",
+      "B"
+    ],
+    "predictedFields": [
+      "parallelism",
+      "0.2",
+      "B"
+    ]
+  },
+  {
+    "cropId": "part_0044/iso/14",
+    "publishedFields": [
+      "parallelism",
+      "0,2",
+      "B"
+    ],
+    "predictedFields": [
+      "parallelism",
+      "0,2",
+      "B"
+    ]
+  },
+  {
+    "cropId": "part_0044/iso/23",
+    "publishedFields": [
+      "cylindricity",
+      "0,5"
+    ],
+    "predictedFields": [
+      "cylindricity",
+      "0,5"
+    ]
+  },
+  {
+    "cropId": "part_0044/iso/29",
+    "publishedFields": [
+      "cylindricity",
+      "0,1"
+    ],
+    "predictedFields": [
+      "cylindricity",
+      "0,1"
+    ]
+  },
+  {
+    "cropId": "part_0044/iso/30",
+    "publishedFields": [
+      "perpendicularity",
+      "⌀0,05",
+      "B"
+    ],
+    "predictedFields": [
+      "perpendicularity",
+      "⌀0,05",
+      "B"
+    ]
+  },
+  {
+    "cropId": "part_0047/asme/12",
+    "publishedFields": [
+      "perpendicularity",
+      "⌀0.05",
+      "B"
+    ],
+    "predictedFields": [
+      "perpendicularity",
+      "⌀0,05",
+      "B"
+    ]
+  },
+  {
+    "cropId": "part_0047/asme/14",
+    "publishedFields": [
+      "cylindricity",
+      "0.5"
+    ],
+    "predictedFields": [
+      "cylindricity",
+      "0.5"
+    ]
+  },
+  {
+    "cropId": "part_0047/asme/21",
+    "publishedFields": [
+      "parallelism",
+      "0.5",
+      "B"
+    ],
+    "predictedFields": [
+      "parallelism",
+      "0.5",
+      "B"
+    ]
+  },
+  {
+    "cropId": "part_0047/iso/14",
+    "publishedFields": [
+      "parallelism",
+      "0,5",
+      "B"
+    ],
+    "predictedFields": [
+      "parallelism",
+      "0,5",
+      "B"
+    ]
+  },
+  {
+    "cropId": "part_0047/iso/25",
+    "publishedFields": [
+      "cylindricity",
+      "0,5"
+    ],
+    "predictedFields": [
+      "cylindricity",
+      "0,5"
+    ]
+  },
+  {
+    "cropId": "part_0047/iso/26",
+    "publishedFields": [
+      "perpendicularity",
+      "⌀0,05",
+      "B"
+    ],
+    "predictedFields": [
+      "perpendicularity",
+      "⌀0,05",
+      "B"
+    ]
+  },
+  {
+    "cropId": "part_0049/asme/16",
+    "publishedFields": [
+      "cylindricity",
+      "0.05"
+    ],
+    "predictedFields": [
+      "cylindricity",
+      "0.05"
+    ]
+  },
+  {
+    "cropId": "part_0049/asme/17",
+    "publishedFields": [
+      "perpendicularity",
+      "⌀0.2",
+      "B\ncylindricity",
+      "0.2"
+    ],
+    "predictedFields": null
+  },
+  {
+    "cropId": "part_0049/asme/23",
+    "publishedFields": [
+      "cylindricity",
+      "0.5"
+    ],
+    "predictedFields": [
+      "cylindricity",
+      "0.5"
+    ]
+  },
+  {
+    "cropId": "part_0049/asme/24",
+    "publishedFields": [
+      "cylindricity",
+      "0.5"
+    ],
+    "predictedFields": [
+      "cylindricity",
+      "0.5"
+    ]
+  },
+  {
+    "cropId": "part_0049/asme/30",
+    "publishedFields": [
+      "parallelism",
+      "0.2",
+      "B"
+    ],
+    "predictedFields": [
+      "parallelism",
+      "0.2",
+      "B"
+    ]
+  },
+  {
+    "cropId": "part_0049/iso/13",
+    "publishedFields": [
+      "parallelism",
+      "0,2",
+      "B"
+    ],
+    "predictedFields": [
+      "parallelism",
+      "0,2",
+      "B"
+    ]
+  },
+  {
+    "cropId": "part_0049/iso/39",
+    "publishedFields": [
+      "cylindricity",
+      "0,05"
+    ],
+    "predictedFields": [
+      "cylindricity",
+      "0,05"
+    ]
+  },
+  {
+    "cropId": "part_0049/iso/43",
+    "publishedFields": [
+      "cylindricity",
+      "0,5"
+    ],
+    "predictedFields": [
+      "cylindricity",
+      "0,5"
+    ]
+  },
+  {
+    "cropId": "part_0049/iso/44",
+    "publishedFields": [
+      "perpendicularity",
+      "⌀0,2",
+      "B\ncylindricity",
+      "0,2"
+    ],
+    "predictedFields": null
+  },
+  {
+    "cropId": "part_0049/iso/50",
+    "publishedFields": [
+      "cylindricity",
+      "0,5"
+    ],
+    "predictedFields": [
+      "cylindricity",
+      "0,5"
+    ]
+  },
+  {
+    "cropId": "part_0050/asme/11",
+    "publishedFields": [
+      "cylindricity",
+      "0.5"
+    ],
+    "predictedFields": [
+      "cylindricity",
+      "0.5"
+    ]
+  },
+  {
+    "cropId": "part_0050/asme/16",
+    "publishedFields": [
+      "cylindricity",
+      "0.1"
+    ],
+    "predictedFields": [
+      "cylindricity",
+      "0.1"
+    ]
+  },
+  {
+    "cropId": "part_0050/iso/23",
+    "publishedFields": [
+      "cylindricity",
+      "0,5"
+    ],
+    "predictedFields": [
+      "cylindricity",
+      "0,5"
+    ]
+  },
+  {
+    "cropId": "part_0050/iso/28",
+    "publishedFields": [
+      "cylindricity",
+      "0,1"
+    ],
+    "predictedFields": [
+      "cylindricity",
+      "0,1"
+    ]
+  }
+]

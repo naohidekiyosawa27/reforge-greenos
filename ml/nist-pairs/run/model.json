@@ -1,0 +1,33 @@
+{
+  "id": "nist-silhouette-logistic-v1",
+  "features": [
+    "silhouette_iou",
+    "coarse_dice",
+    "boundary_f1"
+  ],
+  "scalerMean": [
+    0.7788554115427865,
+    0.929116717643208,
+    0.8363085356023576
+  ],
+  "scalerScale": [
+    0.10230816751511033,
+    0.043034089186647584,
+    0.10915977972960238
+  ],
+  "weights": [
+    0.9754664435994475,
+    0.7512004479309143,
+    0.6070120509651007
+  ],
+  "intercept": -1.9045918218704276,
+  "trainingCases": [
+    "CTC-02",
+    "CTC-04",
+    "FTC-07",
+    "FTC-08",
+    "FTC-09",
+    "FTC-10"
+  ],
+  "sourceManifestSha256": "a38c223181d267b617d292423df7ee88a66a5c1d02f8b0b4e10199f3f259d7a8"
+}

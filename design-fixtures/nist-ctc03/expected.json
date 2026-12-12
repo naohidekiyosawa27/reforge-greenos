@@ -1,0 +1,618 @@
+{
+  "case": "NIST CTC-03",
+  "drawingRevision": "C",
+  "files": {
+    "originalPdf": {
+      "file": "CTC-03.pdf",
+      "bytes": 94974,
+      "sha256": "675698e729f756659fa99f04ceb065bc3f1445e1219f16841a2877b2499f5491",
+      "pages": 1,
+      "archiveEntry": "NIST-PMI-STEP-Files/PDF/nist_ctc_03_asme1_rc.pdf"
+    },
+    "step": {
+      "file": "CTC-03.step",
+      "bytes": 673846,
+      "sha256": "196b665776e759282f80fc8fb27d7bceb995df77cf78b7ce48347535a4d6cb5f",
+      "archiveEntry": "NIST-PMI-STEP-Files/nist_ctc_03_asme1_ap242-e2.stp"
+    },
+    "geometryOnlyStep": {
+      "file": "CTC-03-geometry-only.step",
+      "bytes": 252128,
+      "sha256": "95a775b1acdbc34de11319cb83b4cf6c6fdd7de8cbfc4af2d0afe5d3565cfdf8",
+      "archiveEntry": "NIST-PMI-STEP-Files/nist_ctc_03_asme1.stp",
+      "purpose": "AP203 geometry-only comparison for the same test case"
+    },
+    "rasterPdf": {
+      "file": "CTC-03-raster.pdf",
+      "bytes": 639057,
+      "sha256": "ed7c25ab5c951c2a553dffd17769065c1ebf4f6ecd945f3d7fbc1fe33458f187",
+      "pages": 1,
+      "sourcePageOneBased": 1,
+      "dpi": 300,
+      "pixelWidth": 3300,
+      "pixelHeight": 2550,
+      "colorSpace": "8-bit RGB",
+      "imageOnly": true,
+      "compression": "FlateDecode",
+      "decodedRgbSha256": "98e6edf220d026b7cd12e7b6d620f2db1a39ca4002b9e10a34785ab565069c7c"
+    }
+  },
+  "provenance": {
+    "publisher": "National Institute of Standards and Technology (NIST)",
+    "nistDownloadPage": "https://www.nist.gov/ctl/smart-connected-systems-division/smart-connected-manufacturing-systems-group/mbe-pmi-0",
+    "originalPdfDirectUrl": "https://www.nist.gov/system/files/documents/noindex/2022/04/06/nist_ctc_03_asme1_rc.pdf",
+    "nistStepArchive": {
+      "url": "https://www.nist.gov/system/files/documents/noindex/2024/06/19/NIST-PMI-STEP-Files.zip",
+      "bytes": 13976599,
+      "sha256": "8fa78429e6d8d9b0d7681d223b6aa9ec98c3772185c55b1a0e3679b21c181911",
+      "verification": "The fixture PDF matches both the direct NIST download and the ZIP member byte for byte. The fixture STEP matches the AP242 Edition 2 ZIP member byte for byte. SHA-256 was computed on the downloaded archive and unmodified member bytes."
+    },
+    "localCandidates": {
+      "originalPdf": "output/REFORGE-Contoh-GDT/NIST/CTC-03/CTC-03.pdf",
+      "step": "%TEMP%/reforge-datum-probe/ctc_03_asme1_ap242.stp",
+      "bothByteIdenticalToOfficialMembers": true
+    },
+    "nistAnnotationBrowser": {
+      "url": "https://pages.nist.gov/CAD-PMI-Testing/models.html",
+      "dataUrl": "https://pages.nist.gov/CAD-PMI-Testing/CTC-FTC-Test-Cases.csv",
+      "crossCheck": "CTC 03 lists A, B, C, D, E, and F as datum features."
+    },
+    "reuse": "NIST makes these test cases, CAD models, and STEP files available for unrestricted use and requests acknowledgement."
+  },
+  "step": {
+    "edition": "AP242 Edition 2",
+    "schema": "AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF { 1 0 10303 442 3 1 4 }",
+    "productDefinitionShapeEntityId": 5622,
+    "productShapeDefinitionRepresentationEntityId": 5620,
+    "productShapeRepresentationEntityId": 5618,
+    "productToBrepRepresentationRelationshipEntityId": 920,
+    "advancedBrepShapeRepresentationEntityId": 922,
+    "manifoldSolidBrepEntityId": 4544,
+    "closedShellEntityId": 4543,
+    "productRepresentationContextEntityId": 5888,
+    "lengthUnit": "millimetre",
+    "lengthUnitEntityId": 5917,
+    "scaleToMillimeters": 1,
+    "modelLengthUnitConversionMeasureEntityId": 5896,
+    "modelLengthUnitSiEntityId": 5894,
+    "modelUncertaintyEntityId": 5889,
+    "modelPointCoincidenceToleranceMillimeters": 0.01,
+    "annotationLengthUnit": {
+      "unit": "inch",
+      "unitEntityId": 5918,
+      "millimetersPerInch": 25.4,
+      "conversionMeasureEntityId": 5897,
+      "conversionBaseSiUnitEntityId": 5895,
+      "exampleDimensionRepresentationEntityId": 245,
+      "exampleExplicitInchMeasureEntityIds": [
+        217,
+        224,
+        225
+      ],
+      "exampleDrawingDiameterInches": 0.438
+    },
+    "solidCount": 1,
+    "advancedFaceCount": 120,
+    "verification": "Traced Part 21 relationships, face placements and shared edge curves. Independently imported one valid solid with 120 faces in FreeCAD 1.1.3 / Open CASCADE 7.8.1 and measured the trimmed faces. GreenOS uses occt-import-js 0.0.23. Its one mesh has 120 faces, and its six face positions, normals and tessellated areas agree with the CAD measurements.",
+    "faceKeys": "GreenOS face keys and one-based shell ordinals apply to these exact STEP bytes and checked import order. Face arrays preserve the order stored in each STEP usage. An association covers the whole set regardless of ordering."
+  },
+  "scan": {
+    "originalPageOneBased": 1,
+    "rasterPageOneBased": 1,
+    "originalMediaBoxPoints": [
+      0,
+      0,
+      612,
+      792
+    ],
+    "originalPageRotate": 270,
+    "rasterPageRotate": 0,
+    "displayPagePoints": [
+      792,
+      612
+    ],
+    "referenceRenderScale": 3,
+    "referenceRenderPixels": [
+      2376,
+      1836
+    ],
+    "coordinateConvention": "Coordinates use the full displayed landscape page, with top-left origin, x right and y down. Normalize x by 792 and y by 612 in display points. Boxes are [x0,y0,x1,y1]. Quads follow the glyph orientation from top-left clockwise. Corners lie on the centerline of the blue box stroke. Baseline angles follow the top edge in display space.",
+    "annotationMethod": "Located tags using GreenOS-v02/ml/gdt_nist_rois.json, traced their four original PDF vector path corners in displayed points, and visually checked the standalone boxed letters and their leaders. The same normalized quads apply to the raster page.",
+    "rasterVerification": "PDFium 153.0.7999.0 via pypdfium2 5.13.0 rendered the complete rotated source page to RGB at 300 dpi. The 792 by 612 pt derivative contains one losslessly compressed image. PDFium rerendered it at the same size with byte-identical RGB pixels."
+  },
+  "datums": {
+    "A": {
+      "expectedGreenOSFaceKeys": [
+        "M1-F89",
+        "M1-F96"
+      ],
+      "expectedStepFaceEntityIds": [
+        1419,
+        1426
+      ],
+      "definition": "Two disjoint, coplanar underside flange pads establish one primary datum plane.",
+      "drawingContext": "Boxed A descends from the upper-right profile .01 frame beside the 2 COPLANAR SURFACES annotation.",
+      "stepChain": {
+        "datumEntityId": 86,
+        "datumFeatureToDatumRelationshipEntityId": 332,
+        "datumFeatureEntityId": 94,
+        "itemIdentifiedRepresentationUsageEntityId": 83,
+        "representationItemSelect": "SET_REPRESENTATION_ITEM",
+        "advancedBrepShapeRepresentationEntityId": 922,
+        "draughtingModelItemAssociationEntityId": 120,
+        "draughtingCalloutEntityId": 820
+      },
+      "geometry": {
+        "type": "coplanarPlanes",
+        "datumGeometry": "common plane",
+        "planeEquation": "z = 0 mm",
+        "planeNormal": [
+          0,
+          0,
+          -1
+        ],
+        "outwardFaceNormal": [
+          0,
+          0,
+          -1
+        ],
+        "distinctFaceCount": 2,
+        "sharedEdgeCount": 0,
+        "faces": [
+          {
+            "stepFaceEntityId": 1419,
+            "greenOSFaceKey": "M1-F89",
+            "shellFaceOrdinalOneBased": 89,
+            "stepFaceName": "233|2716344091",
+            "faceBoundEntityIds": [
+              1539,
+              1222,
+              1223
+            ],
+            "supportSurfaceEntityId": 1272,
+            "surfacePlacementEntityId": 5430,
+            "surfaceOriginEntityId": 4824,
+            "advancedFaceSameSense": true,
+            "trimmedAreaSquareMillimeters": 6337.827420811,
+            "centroidMillimeters": [
+              -120.65,
+              458.545591332,
+              0
+            ],
+            "boundsMillimetersMinMax": [
+              [
+                -241.3,
+                440.9948,
+                0
+              ],
+              [
+                0,
+                485.4448,
+                0
+              ]
+            ]
+          },
+          {
+            "stepFaceEntityId": 1426,
+            "greenOSFaceKey": "M1-F96",
+            "shellFaceOrdinalOneBased": 96,
+            "stepFaceName": "233|4286262697",
+            "faceBoundEntityIds": [
+              1546,
+              1224,
+              1225
+            ],
+            "supportSurfaceEntityId": 1279,
+            "surfacePlacementEntityId": 5437,
+            "surfaceOriginEntityId": 4569,
+            "advancedFaceSameSense": true,
+            "trimmedAreaSquareMillimeters": 6121.005421922,
+            "centroidMillimeters": [
+              -120.65,
+              26.17440259,
+              0
+            ],
+            "boundsMillimetersMinMax": [
+              [
+                -241.3,
+                0,
+                0
+              ],
+              [
+                0,
+                43.47972,
+                0
+              ]
+            ]
+          }
+        ]
+      },
+      "scan": {
+        "tagBoxNormalizedXyxy": [
+          0.78,
+          0.426372549,
+          0.8049242424,
+          0.4449019608
+        ],
+        "tagQuadNormalizedTlTrBrBl": [
+          [
+            0.7926515152,
+            0.426372549
+          ],
+          [
+            0.8049242424,
+            0.4354901961
+          ],
+          [
+            0.7921969697,
+            0.4449019608
+          ],
+          [
+            0.78,
+            0.4357843137
+          ]
+        ],
+        "tagQuadPagePointsTlTrBrBl": [
+          [
+            627.78,
+            260.94
+          ],
+          [
+            637.5,
+            266.52
+          ],
+          [
+            627.42,
+            272.28
+          ],
+          [
+            617.76,
+            266.7
+          ]
+        ],
+        "tagQuadReferencePixelsTlTrBrBl": [
+          [
+            1883.34,
+            782.82
+          ],
+          [
+            1912.5,
+            799.56
+          ],
+          [
+            1882.26,
+            816.84
+          ],
+          [
+            1853.28,
+            800.1
+          ]
+        ],
+        "baselineDegreesClockwise": 29.859,
+        "deskewDegreesClockwise": -29.859
+      }
+    },
+    "B": {
+      "expectedGreenOSFaceKeys": [
+        "M1-F13",
+        "M1-F12"
+      ],
+      "expectedStepFaceEntityIds": [
+        1343,
+        1342
+      ],
+      "definition": "The higher-X bore on the high-Y pad establishes one secondary datum axis. Its wall has two cylindrical half-faces.",
+      "drawingContext": "Lower-right boxed B is attached to the diameter .438 ± .005 callout beside the perpendicularity diameter .01 frame referencing A.",
+      "stepChain": {
+        "datumEntityId": 85,
+        "datumFeatureToDatumRelationshipEntityId": 298,
+        "datumFeatureEntityId": 91,
+        "itemIdentifiedRepresentationUsageEntityId": 81,
+        "representationItemSelect": "SET_REPRESENTATION_ITEM",
+        "advancedBrepShapeRepresentationEntityId": 922,
+        "draughtingModelItemAssociationEntityId": 106,
+        "draughtingCalloutEntityId": 806
+      },
+      "geometry": {
+        "type": "cylindricalThroughBore",
+        "datumGeometry": "derived bore axis",
+        "axisPointMillimeters": [
+          -19.05,
+          466.3948,
+          1.90754
+        ],
+        "stepAxisDirection": [
+          0,
+          0,
+          -1
+        ],
+        "radiusMillimeters": 5.5626,
+        "diameterMillimeters": 11.1252,
+        "zExtentMillimeters": [
+          0,
+          1.90754
+        ],
+        "eachFaceAngularSpanDegrees": 180,
+        "unionAngularSpanDegrees": 360,
+        "sharedAxialEdgeCount": 2,
+        "openingOnDatumAStepFaceEntityId": 1419,
+        "faces": [
+          {
+            "stepFaceEntityId": 1343,
+            "greenOSFaceKey": "M1-F13",
+            "shellFaceOrdinalOneBased": 13,
+            "stepFaceName": "1260|753367913",
+            "faceBoundEntityIds": [
+              1463
+            ],
+            "supportSurfaceEntityId": 4493,
+            "surfacePlacementEntityId": 5262,
+            "surfaceOriginEntityId": 4589,
+            "advancedFaceSameSense": false,
+            "trimmedAreaSquareMillimeters": 33.335068952,
+            "centroidMillimeters": [
+              -20.747771032,
+              463.287050973,
+              0.95377
+            ],
+            "surfaceUIntervalDegrees": [
+              0,
+              180
+            ]
+          },
+          {
+            "stepFaceEntityId": 1342,
+            "greenOSFaceKey": "M1-F12",
+            "shellFaceOrdinalOneBased": 12,
+            "stepFaceName": "1260|753367913",
+            "faceBoundEntityIds": [
+              1462
+            ],
+            "supportSurfaceEntityId": 4492,
+            "surfacePlacementEntityId": 5259,
+            "surfaceOriginEntityId": 4589,
+            "advancedFaceSameSense": false,
+            "trimmedAreaSquareMillimeters": 33.335068952,
+            "centroidMillimeters": [
+              -17.352228968,
+              469.502549031,
+              0.95377
+            ],
+            "surfaceUIntervalDegrees": [
+              180,
+              360
+            ]
+          }
+        ]
+      },
+      "scan": {
+        "tagBoxNormalizedXyxy": [
+          0.7757575758,
+          0.7068627451,
+          0.7868939394,
+          0.7340196078
+        ],
+        "tagQuadNormalizedTlTrBrBl": [
+          [
+            0.7757575758,
+            0.7068627451
+          ],
+          [
+            0.7868939394,
+            0.7150980392
+          ],
+          [
+            0.7868939394,
+            0.7340196078
+          ],
+          [
+            0.7757575758,
+            0.7256862745
+          ]
+        ],
+        "tagQuadPagePointsTlTrBrBl": [
+          [
+            614.4,
+            432.6
+          ],
+          [
+            623.22,
+            437.64
+          ],
+          [
+            623.22,
+            449.22
+          ],
+          [
+            614.4,
+            444.12
+          ]
+        ],
+        "tagQuadReferencePixelsTlTrBrBl": [
+          [
+            1843.2,
+            1297.8
+          ],
+          [
+            1869.66,
+            1312.92
+          ],
+          [
+            1869.66,
+            1347.66
+          ],
+          [
+            1843.2,
+            1332.36
+          ]
+        ],
+        "baselineDegreesClockwise": 29.7449,
+        "deskewDegreesClockwise": -29.7449
+      }
+    },
+    "C": {
+      "expectedGreenOSFaceKeys": [
+        "M1-F11",
+        "M1-F10"
+      ],
+      "expectedStepFaceEntityIds": [
+        1341,
+        1340
+      ],
+      "definition": "The lower-X bore on the same high-Y pad establishes one tertiary datum axis. Its wall has two cylindrical half-faces.",
+      "drawingContext": "Middle-right boxed C is attached to the diameter .438 ± .005 callout beside the position diameter .02 frame referencing A and B.",
+      "stepChain": {
+        "datumEntityId": 87,
+        "datumFeatureToDatumRelationshipEntityId": 303,
+        "datumFeatureEntityId": 92,
+        "itemIdentifiedRepresentationUsageEntityId": 82,
+        "representationItemSelect": "SET_REPRESENTATION_ITEM",
+        "advancedBrepShapeRepresentationEntityId": 922,
+        "draughtingModelItemAssociationEntityId": 108,
+        "draughtingCalloutEntityId": 808
+      },
+      "geometry": {
+        "type": "cylindricalThroughBore",
+        "datumGeometry": "derived bore axis",
+        "axisPointMillimeters": [
+          -222.25,
+          466.3948,
+          1.90754
+        ],
+        "stepAxisDirection": [
+          0,
+          0,
+          -1
+        ],
+        "radiusMillimeters": 5.5626,
+        "diameterMillimeters": 11.1252,
+        "zExtentMillimeters": [
+          0,
+          1.90754
+        ],
+        "eachFaceAngularSpanDegrees": 180,
+        "unionAngularSpanDegrees": 360,
+        "sharedAxialEdgeCount": 2,
+        "openingOnDatumAStepFaceEntityId": 1419,
+        "faces": [
+          {
+            "stepFaceEntityId": 1341,
+            "greenOSFaceKey": "M1-F11",
+            "shellFaceOrdinalOneBased": 11,
+            "stepFaceName": "1260|1624899394",
+            "faceBoundEntityIds": [
+              1461
+            ],
+            "supportSurfaceEntityId": 4491,
+            "surfacePlacementEntityId": 5256,
+            "surfaceOriginEntityId": 4583,
+            "advancedFaceSameSense": false,
+            "trimmedAreaSquareMillimeters": 33.335068952,
+            "centroidMillimeters": [
+              -223.947771033,
+              463.287050973,
+              0.95377
+            ],
+            "surfaceUIntervalDegrees": [
+              0,
+              180
+            ]
+          },
+          {
+            "stepFaceEntityId": 1340,
+            "greenOSFaceKey": "M1-F10",
+            "shellFaceOrdinalOneBased": 10,
+            "stepFaceName": "1260|1624899394",
+            "faceBoundEntityIds": [
+              1460
+            ],
+            "supportSurfaceEntityId": 4490,
+            "surfacePlacementEntityId": 5253,
+            "surfaceOriginEntityId": 4583,
+            "advancedFaceSameSense": false,
+            "trimmedAreaSquareMillimeters": 33.335068952,
+            "centroidMillimeters": [
+              -220.552228969,
+              469.502549031,
+              0.95377
+            ],
+            "surfaceUIntervalDegrees": [
+              180,
+              360
+            ]
+          }
+        ]
+      },
+      "scan": {
+        "tagBoxNormalizedXyxy": [
+          0.7743939394,
+          0.517745098,
+          0.7862878788,
+          0.5455882353
+        ],
+        "tagQuadNormalizedTlTrBrBl": [
+          [
+            0.7743939394,
+            0.517745098
+          ],
+          [
+            0.7862878788,
+            0.5266666667
+          ],
+          [
+            0.7862878788,
+            0.5455882353
+          ],
+          [
+            0.7743939394,
+            0.5366666667
+          ]
+        ],
+        "tagQuadPagePointsTlTrBrBl": [
+          [
+            613.32,
+            316.86
+          ],
+          [
+            622.74,
+            322.32
+          ],
+          [
+            622.74,
+            333.9
+          ],
+          [
+            613.32,
+            328.44
+          ]
+        ],
+        "tagQuadReferencePixelsTlTrBrBl": [
+          [
+            1839.96,
+            950.58
+          ],
+          [
+            1868.22,
+            966.96
+          ],
+          [
+            1868.22,
+            1001.7
+          ],
+          [
+            1839.96,
+            985.32
+          ]
+        ],
+        "baselineDegreesClockwise": 30.0973,
+        "deskewDegreesClockwise": -30.0973
+      }
+    }
+  },
+  "notes": [
+    "The fixture covers the three datum definitions A, B, and C on the original drawing and their AP242 face sets.",
+    "B and C centers are 203.2 mm apart in X. Equal-radius bores on the other flange are at Y = 19.05 mm. Use the axes, positions and trimmed faces to disambiguate the associations.",
+    "The model unit belongs to the product geometry representation context. An annotation can reference the same context while assigning inch to its own measure, as in #245 referencing #217. The nominal 0.438 in diameter agrees with the 11.1252 mm B-rep diameter.",
+    "The quads label the standalone datum definition boxes. The surrounding drawing has additional letters in feature-control frames. The raster is a clean digital scan surrogate."
+  ]
+}

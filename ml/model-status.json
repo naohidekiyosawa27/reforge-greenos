@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "runtime": "physics-only",
+  "feature_recognition": {"status": "not trained", "source": "D02", "model": null, "metrics": null, "uncertainty": null},
+  "energy_residual": {"status": "not trained", "source": "D01", "externalBenchmark": "D06", "model": null, "metrics": null, "uncertainty": null},
+  "wear_and_rul": {"status": "not trained", "sources": ["D03", "D04", "D05"], "model": null, "metrics": null, "uncertainty": null},
+  "offline_benchmarks": {
+    "planar_step": {"status":"trained","source":"D09","model":"mfcad-run/model.ubj","metrics":"mfcad-run/metrics.json"},
+    "gdt_frame_crop": {"status":"trained","source":"design-cadsy-gdt","model":"gdt-run/model.json","metrics":"gdt-run/metrics.json"},
+    "gdt_fields": {"status":"trained","source":"design-cadsy-gdt","model":"gdt-run/fields/model.json","metrics":"gdt-run/fields/metrics.json"}
+  },
+  "reason": "The browser performs physics and deterministic review. Offline prototypes use published benchmark data. Measured Kiyometa data has not been received."
+}

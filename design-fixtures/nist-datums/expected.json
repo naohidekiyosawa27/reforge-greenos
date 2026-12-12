@@ -1,0 +1,402 @@
+{
+  "case": "NIST FTC-08",
+  "drawingRevision": "C",
+  "files": {
+    "originalPdf": {
+      "file": "FTC-08.pdf",
+      "pages": 4,
+      "archiveEntry": "NIST-PMI-STEP-Files/PDF/nist_ftc_08_asme1_rc.pdf",
+      "bytes": 240361,
+      "sha256": "db962fc2527457ef5226a1f9d0083b898e86f6622f63b91e9ffa42b1df6b30bf"
+    },
+    "step": {
+      "file": "FTC-08.step",
+      "archiveEntry": "NIST-PMI-STEP-Files/nist_ftc_08_asme1_ap242-e2.stp",
+      "bytes": 4722264,
+      "sha256": "7b9283b4288d152fd181d76c39285d7c79fbba34fda1e14a41ac4a983f6d68b3"
+    },
+    "rasterPdf": {
+      "file": "FTC-08-raster.pdf",
+      "pages": 1,
+      "sourcePageOneBased": 1,
+      "sourceView": "View A",
+      "dpi": 300,
+      "pixelWidth": 3300,
+      "pixelHeight": 2550,
+      "colorSpace": "RGB",
+      "imageOnly": true,
+      "bytes": 711224,
+      "sha256": "5956c10526eae6904ade72f85f923bd1b1c25581d4e475e666187e9a2124ed31"
+    }
+  },
+  "provenance": {
+    "nistDownloadPage": "https://www.nist.gov/ctl/smart-connected-systems-division/smart-connected-manufacturing-systems-group/mbe-pmi-0",
+    "nistStepArchive": {
+      "url": "https://www.nist.gov/system/files/documents/noindex/2024/06/19/NIST-PMI-STEP-Files.zip",
+      "bytes": 13976599,
+      "sha256": "8fa78429e6d8d9b0d7681d223b6aa9ec98c3772185c55b1a0e3679b21c181911"
+    },
+    "stepMirror": {
+      "url": "https://raw.githubusercontent.com/pzfreo/dw-examples/main/steps/nist/nist_ftc_08_asme1_ap242-e2.stp",
+      "byteIdenticalToOfficialArchiveEntry": true
+    },
+    "nistAnnotationBrowser": {
+      "url": "https://pages.nist.gov/CAD-PMI-Testing/models.html",
+      "dataUrl": "https://pages.nist.gov/CAD-PMI-Testing/CTC-FTC-Test-Cases.csv",
+      "crossCheck": "FTC 08 lists A, B, and C as datum features among 48 annotations."
+    },
+    "nistDefinitionArchive": {
+      "url": "https://www.nist.gov/system/files/documents/noindex/2022/07/19/NIST_MBE_PMI_FTC_Definitions.zip",
+      "entry": "NIST_MBE_PMI_FTC_Definitions/nist_ftc_08_asme1_rc1_fsi.pdf",
+      "crossCheck": "Feature and Specification Index Rev C.1, page 1 cross-checks F1/DF1, F2/DF2, and F3/DF3."
+    },
+    "nistReport3": {
+      "url": "https://nvlpubs.nist.gov/nistpubs/gcr/2015/NIST.GCR.15-999.pdf",
+      "crossCheck": "Figure 4 and Appendix A cross-check the FTC-08 drawing and PMI constructs. This 2015 report covers native CAD verification. The AP242 export dated 2019 was inspected directly."
+    }
+  },
+  "step": {
+    "edition": "AP242 Edition 2",
+    "schema": "AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF { 1 0 10303 442 3 1 4 }",
+    "productRepresentationContextEntityId": 10064,
+    "lengthUnit": "inch",
+    "lengthUnitEntityId": 10068,
+    "millimetersPerInch": 25.4,
+    "advancedBrepShapeRepresentationEntityId": 1711,
+    "manifoldSolidBrepEntityId": 6324,
+    "closedShellEntityId": 6102,
+    "verification": "Parsed Part 21 references and checked the face membership and order in the solid shell. Open CASCADE 8.0 independently imported one valid solid with 247 faces. The measured plane and bore positions, surface types, and face order agreed with the three STEP chains.",
+    "faceKeys": "GreenOS keys follow the checked shell face order for this file. STEP entity numbers are local to these exact bytes."
+  },
+  "scan": {
+    "originalPageOneBased": 1,
+    "rasterPageOneBased": 1,
+    "originalPageRotate": 270,
+    "rasterPageRotate": 0,
+    "displayPagePoints": [
+      792,
+      612
+    ],
+    "coordinateConvention": "Normalized x and y use the full displayed landscape page with top-left origin, x right, y down. Boxes are [x0,y0,x1,y1]. Quads are ordered top-left, top-right, bottom-right, bottom-left in glyph orientation. Angles are clockwise in image space.",
+    "rasterVerification": "PyMuPDF RGB render at 300 dpi, embedded with lossless compression as the sole page content. Re-rendered pixels are identical to the source page at 300 dpi.",
+    "ocrSmokeTest": "RapidOCR 1.4.4 read A, B, and C from the raster pixels after perspective-rectifying each tag quad to 128 x 128, cropping 17 px per edge to omit frame strokes, extracting the red channel, and padding 16 px in white. The evidence covers ROI-guided recognition. For layout detection, use the leader and standalone box to distinguish datum definitions from letters in feature-control-frame cells."
+  },
+  "datums": {
+    "A": {
+      "expectedGreenOSFaceKey": "M1-F4",
+      "expectedStepFaceEntityIds": [
+        5858
+      ],
+      "definition": "Planar seating flange. The full flange face establishes the primary datum plane.",
+      "drawingContext": "Upper-right boxed A below the .03 free-state and .015 flatness frames. The leader points to the rim surface.",
+      "nistFeatureSpecificationIndex": {
+        "feature": "F1",
+        "datumSymbol": "DF1"
+      },
+      "stepChain": {
+        "datumEntityId": 432,
+        "datumToDatumFeatureRelationshipEntityId": 253,
+        "datumFeatureEntityId": 109,
+        "datumFeatureToShapeAspectRelationshipEntityId": 254,
+        "shapeAspectEntityId": 981,
+        "geometricItemSpecificUsageEntityId": 769,
+        "advancedBrepShapeRepresentationEntityId": 1711,
+        "advancedFaceEntityId": 5858,
+        "supportSurfaceEntityId": 5725,
+        "supportSurfacePlacementEntityId": 6473
+      },
+      "geometry": {
+        "type": "plane",
+        "planePointInches": [
+          0,
+          0,
+          0
+        ],
+        "stepSurfaceNormal": [
+          0,
+          0,
+          1
+        ],
+        "outwardFaceNormal": [
+          0,
+          0,
+          -1
+        ],
+        "trimmedFaceAreaSquareMillimeters": 16310.649551
+      },
+      "scan": {
+        "tagBoxNormalizedXyxy": [
+          0.7493939,
+          0.334902,
+          0.7714394,
+          0.3778431
+        ],
+        "contextBoxNormalizedXyxy": [
+          0.7234848,
+          0.251634,
+          0.7891414,
+          0.3839869
+        ],
+        "tagQuadNormalizedTlTrBrBl": [
+          [
+            0.7531818,
+            0.3505882
+          ],
+          [
+            0.7676515,
+            0.3398039
+          ],
+          [
+            0.7676515,
+            0.3621569
+          ],
+          [
+            0.7531818,
+            0.3729412
+          ]
+        ],
+        "tagQuadPagePointsTlTrBrBl": [
+          [
+            596.52,
+            214.56
+          ],
+          [
+            607.98,
+            207.96
+          ],
+          [
+            607.98,
+            221.64
+          ],
+          [
+            596.52,
+            228.24
+          ]
+        ],
+        "baselineDegreesClockwise": -29.94,
+        "deskewDegreesClockwise": 29.94,
+        "ocrSmokeTest": {
+          "rectifiedConfidence": 0.9913,
+          "rawPaddedTagText": "A",
+          "rawPaddedTagConfidence": 0.6139
+        }
+      }
+    },
+    "B": {
+      "expectedGreenOSFaceKey": "M1-F18",
+      "expectedStepFaceEntityIds": [
+        5872
+      ],
+      "definition": "Bore at positive model X. Its axis establishes datum B.",
+      "drawingContext": "Lower-center boxed B under the near rim hole diameter callout and perpendicularity frame referencing A.",
+      "nistFeatureSpecificationIndex": {
+        "feature": "F2",
+        "datumSymbol": "DF2"
+      },
+      "stepChain": {
+        "datumEntityId": 433,
+        "datumToDatumFeatureRelationshipEntityId": 247,
+        "datumFeatureEntityId": 107,
+        "datumFeatureToShapeAspectRelationshipEntityId": 248,
+        "shapeAspectEntityId": 980,
+        "geometricItemSpecificUsageEntityId": 768,
+        "advancedBrepShapeRepresentationEntityId": 1711,
+        "advancedFaceEntityId": 5872,
+        "supportSurfaceEntityId": 1745,
+        "supportSurfacePlacementEntityId": 6515
+      },
+      "geometry": {
+        "type": "cylindrical through bore",
+        "datumGeometry": "derived bore axis",
+        "axisPointInches": [
+          5.625,
+          3.875,
+          0.4
+        ],
+        "axisPointMillimeters": [
+          142.875,
+          98.425,
+          10.16
+        ],
+        "stepAxisDirection": [
+          0,
+          0,
+          -1
+        ],
+        "radiusInches": 0.11875,
+        "diameterMillimeters": 6.0325,
+        "zExtentMillimeters": [
+          0,
+          10.16
+        ],
+        "angularCoverageDegrees": 360,
+        "trimmedFaceAreaSquareMillimeters": 192.548842
+      },
+      "scan": {
+        "tagBoxNormalizedXyxy": [
+          0.5534091,
+          0.8236275,
+          0.5890909,
+          0.8544118
+        ],
+        "contextBoxNormalizedXyxy": [
+          0.489899,
+          0.7418301,
+          0.6111111,
+          0.8578431
+        ],
+        "tagQuadNormalizedTlTrBrBl": [
+          [
+            0.557197,
+            0.8383333
+          ],
+          [
+            0.570303,
+            0.8285294
+          ],
+          [
+            0.585303,
+            0.8397059
+          ],
+          [
+            0.5721212,
+            0.8495098
+          ]
+        ],
+        "tagQuadPagePointsTlTrBrBl": [
+          [
+            441.3,
+            513.06
+          ],
+          [
+            451.68,
+            507.06
+          ],
+          [
+            463.56,
+            513.9
+          ],
+          [
+            453.12,
+            519.9
+          ]
+        ],
+        "baselineDegreesClockwise": -30.03,
+        "deskewDegreesClockwise": 30.03,
+        "ocrSmokeTest": {
+          "rectifiedConfidence": 0.9995,
+          "rawPaddedTagText": "##",
+          "rawPaddedTagConfidence": 0.4006
+        }
+      }
+    },
+    "C": {
+      "expectedGreenOSFaceKey": "M1-F17",
+      "expectedStepFaceEntityIds": [
+        5871
+      ],
+      "definition": "Bore at negative model X. Its axis establishes datum C.",
+      "drawingContext": "Lower-left boxed C under the opposite rim hole diameter callout and position frame referencing A and B.",
+      "nistFeatureSpecificationIndex": {
+        "feature": "F3",
+        "datumSymbol": "DF3"
+      },
+      "stepChain": {
+        "datumEntityId": 435,
+        "datumToDatumFeatureRelationshipEntityId": 251,
+        "datumFeatureEntityId": 108,
+        "datumFeatureToShapeAspectRelationshipEntityId": 252,
+        "shapeAspectEntityId": 984,
+        "geometricItemSpecificUsageEntityId": 772,
+        "advancedBrepShapeRepresentationEntityId": 1711,
+        "advancedFaceEntityId": 5871,
+        "supportSurfaceEntityId": 1744,
+        "supportSurfacePlacementEntityId": 6514
+      },
+      "geometry": {
+        "type": "cylindrical through bore",
+        "datumGeometry": "derived bore axis",
+        "axisPointInches": [
+          -5.625,
+          3.875,
+          0.4
+        ],
+        "axisPointMillimeters": [
+          -142.875,
+          98.425,
+          10.16
+        ],
+        "stepAxisDirection": [
+          0,
+          0,
+          -1
+        ],
+        "radiusInches": 0.11875,
+        "diameterMillimeters": 6.0325,
+        "zExtentMillimeters": [
+          0,
+          10.16
+        ],
+        "angularCoverageDegrees": 360,
+        "trimmedFaceAreaSquareMillimeters": 192.548842
+      },
+      "scan": {
+        "tagBoxNormalizedXyxy": [
+          0.3042424,
+          0.6379412,
+          0.3409091,
+          0.6694118
+        ],
+        "contextBoxNormalizedXyxy": [
+          0.2424242,
+          0.5539216,
+          0.3775253,
+          0.6764706
+        ],
+        "tagQuadNormalizedTlTrBrBl": [
+          [
+            0.3080303,
+            0.6533333
+          ],
+          [
+            0.3221212,
+            0.6428431
+          ],
+          [
+            0.3371212,
+            0.6540196
+          ],
+          [
+            0.3230303,
+            0.6645098
+          ]
+        ],
+        "tagQuadPagePointsTlTrBrBl": [
+          [
+            243.96,
+            399.84
+          ],
+          [
+            255.12,
+            393.42
+          ],
+          [
+            267.0,
+            400.26
+          ],
+          [
+            255.84,
+            406.68
+          ]
+        ],
+        "baselineDegreesClockwise": -29.91,
+        "deskewDegreesClockwise": 29.91,
+        "ocrSmokeTest": {
+          "rectifiedConfidence": 0.8862,
+          "rawPaddedTagText": "",
+          "rawPaddedTagConfidence": 0.0
+        }
+      }
+    }
+  }
+}

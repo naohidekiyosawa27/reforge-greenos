@@ -1,0 +1,62 @@
+.setup-studio {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+.setup-studio h1, .setup-studio h2, .setup-studio h3 { margin: 0; line-height: 1.15; }
+.setup-studio h1 { font: 700 clamp(36px, 4vw, 56px)/1 'Barlow Condensed', sans-serif; }
+.setup-studio h2 { font-size: 16px; }
+.setup-studio h3 { font-size: 13px; }
+.setup-studio p { margin: 0; color: var(--muted); font-size: 13px; }
+.su-kicker, .su-ref { font: 11px/1.5 ui-monospace, monospace; letter-spacing: .07em; }
+.su-kicker { color: var(--silver); }
+.su-ref { color: var(--muted); overflow-wrap: anywhere; }
+.su-heading, .su-bar, .su-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.su-heading, .su-bar { justify-content: space-between; }
+.su-card { border: 1px solid var(--border); border-radius: 8px; background: var(--surface); min-width: 0; overflow: hidden; }
+.su-pad, .su-inspector { padding: 16px; display: grid; gap: 12px; align-content: start; }
+.su-grid { display: grid; grid-template-columns: minmax(0, 2.1fr) minmax(245px, 1fr); gap: 14px; }
+.su-bar { padding: 12px 14px; border-bottom: 1px solid var(--border); }
+.su-card details { border-top: 1px solid var(--border); padding-top: 10px; }
+.su-card summary { color: var(--silver); font-size: 13px; cursor: pointer; }
+.su-card summary + * { margin-top: 10px; }
+.su-btn, .su-field select, .su-field input { background: #121315; color: inherit; border: 1px solid var(--border); border-radius: 5px; min-height: 34px; padding: 6px 10px; font-size: 13px; }
+.su-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.su-btn:not(:disabled):hover { border-color: #74787e; }
+.su-btn[aria-pressed="true"] { background: #292b2e; color: var(--silver); border-color: #74787e; }
+.su-btn.su-primary { background: var(--silver); border-color: var(--silver); color: #111214; font-weight: 600; }
+.su-field { display: grid; min-width: 0; gap: 4px; font-size: 12px; color: var(--muted); }
+.su-field select, .su-field input { width: 100%; min-width: 0; }
+.su-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr)); gap: 10px; }
+.su-axes { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 7px; }
+.su-stage { min-width: 0; background: #101112; }
+.su-table-wrap { overflow-x: auto; }
+.su-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.su-table th, .su-table td { padding: 8px 6px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+.su-table th { color: var(--muted); font-weight: 500; }
+.su-table td { font-variant-numeric: tabular-nums; }
+.su-status { font: 600 11px/1.4 ui-monospace, monospace; white-space: nowrap; }
+.su-status[data-status="PASS"] { color: #80e6ac; }
+.su-status[data-status="FAIL"] { color: #ffa5a0; }
+.su-status[data-status="UNKNOWN"], .su-notice { color: #f4ca83; }
+.su-notice { font-size: 13px; }
+.su-print-sheet { display: none; }
+@media(max-width: 1000px) { .su-grid { grid-template-columns: minmax(0,1fr); } }
+@media(max-width: 560px) {
+  .su-pad, .su-inspector, .su-bar { padding: 11px; }
+  .su-btn { min-height: 40px; }
+  .su-heading { align-items: flex-start; }
+}
+@media print {
+  body:has(> .su-print-sheet):not(:has([hidden] .setup-studio)) > :not(.su-print-sheet) { display: none !important; }
+  body:has(> .su-print-sheet):not(:has([hidden] .setup-studio)) { background: white; color: #111; }
+  body:has([hidden] .setup-studio) > .su-print-sheet { display: none; }
+  .su-print-sheet { display: block; background: white; color: #111; font: 10pt/1.4 Arial, sans-serif; overflow-wrap: anywhere; }
+  .su-print-sheet h1 { font-size: 18pt; }
+  .su-print-sheet h2 { margin-top: 12pt; font-size: 12pt; break-after: avoid; }
+  .su-print-sheet p { color: #222; }
+  .su-print-sheet table { width: 100%; border-collapse: collapse; }
+  .su-print-sheet td, .su-print-sheet th { text-align: left; padding: 4pt; border-bottom: 1px solid #aaa; }
+  .su-print-sheet tr { break-inside: avoid; }
+  .su-print-sheet strong:first-child { display: block; border: 2px solid #333; padding: 6pt; letter-spacing: .06em; }
+}

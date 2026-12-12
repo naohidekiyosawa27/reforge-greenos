@@ -1,0 +1,155 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.25cm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,tabularx,array,microtype,fancyhdr,xcolor,hyperref}
+\definecolor{ink}{HTML}{17252B}
+\definecolor{accent}{HTML}{24534A}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,pdftitle={REFORGE GreenOS -- Resource AI},pdfauthor={REFORGE}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\textbf{REFORGE GreenOS}}\fancyhead[R]{\small Technical Brief / Rev. 01}\fancyfoot[L]{\small Sustainable Industry Hack 2026 -- Track 4}\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}\renewcommand{\footrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.18}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\sect}[1]{\par\vspace{8pt}{\large\bfseries\color{ink}#1}\par\vspace{3pt}}
+\newcommand{\subsect}[1]{\par\vspace{5pt}{\bfseries #1}\par}
+\newcommand{\unit}[1]{\,\mathrm{#1}}
+\begin{document}
+{\small\color{accent}\textbf{ENGINEERING NOTE / GREEN MANUFACTURING / 03 DESEMBER 2026}}\par
+\vspace{6pt}
+{\Huge\bfseries\color{ink} REFORGE Resource AI}\par
+\vspace{3pt}
+{\Large Physics-Informed Consumable \& Tool Life Optimization}\par
+\vspace{6pt}
+{\small Integrasi REFORGE Universal, Path AI, dan Edge | Rencana validasi: Kiyometa KK}\par
+\vspace{5pt}\hrule\vspace{7pt}
+\sect{Ringkasan eksekutif}
+REFORGE GreenOS diperluas dari optimasi lintasan menjadi optimasi sumber daya manufaktur: listrik, gas, filler metal, umur elektroda tungsten, nozzle laser, protective window, serta cutting tool CNC. Model fisika memberikan estimasi awal; machine learning mengoreksi residual berdasarkan pengukuran industri. Optimizer memilih kandidat lintasan yang feasible dan ekonomis. Seluruh perubahan program tetap melalui validasi teknik dan persetujuan operator.\par
+\textbf{Prinsip utama:} lintasan non-cutting yang lebih pendek tidak otomatis mengurangi setiap consumable. Penghematan hanya diakui apabila variabel fisik yang menentukan konsumsi atau degradasinya berubah dan kualitas produk tetap setara.
+\sect{1. Audit MVP saat ini}
+\begin{tabularx}{\linewidth}{@{}Yrrr@{}}\toprule
+\textbf{Indikator / job}&\textbf{Original}&\textbf{Candidate}&\textbf{Reduksi}\\\midrule
+TIG argon (L)&29.082&26.479&8.95\%\\
+Filler (g)&10.752&10.752&0\%\\
+Tungsten (elektroda ekuivalen)&0.015&0.015&0\%\\
+Laser travel (mm)&700.8&483.1&31.06\%\\
+Laser cycle time (s)&75.3&69.1&8.23\%\\
+Laser energi (kWh/part)&0.1004&0.0953&5.08\%\\
+Laser assist gas&--&--&Belum dihitung\\\bottomrule
+\end{tabularx}\par\vspace{3pt}
+\textit{Sumber: screenshot MVP yang diberikan pengguna. Seluruh angka adalah simulasi, bukan pengukuran Kiyometa KK. Reduksi dihitung dari angka tampilan yang dibulatkan. Tanda titik pada tabel adalah pemisah desimal.}
+\sect{2. Cakupan pengembangan}
+\begin{tabularx}{\linewidth}{@{}p{3.3cm}YY@{}}\toprule
+\textbf{Proses}&\textbf{Resource intelligence}&\textbf{Keluaran yang ditargetkan}\\\midrule
+Robotic welding & Argon, filler, tungsten (TIG); wire electrode, contact tip (MIG/MAG)&L/job, g/job, RUL, biaya/job\\
+Laser cutting & O$_2$, N$_2$, udara tekan; nozzle dan protective window&Nm$^3$/job, RUL, biaya/job\\
+CNC machining & Cutting tool, coolant bila data tersedia, listrik & Wear, RUL, biaya/job\\\bottomrule
+\end{tabularx}\par\vspace{3pt}
+\newpage
+\sect{3. Robotic welding: model fisika consumable}
+\subsect{3.1. Tungsten electrode degradation (GTAW/TIG)}
+Tungsten adalah elektroda non-consumable, tetapi dapat mengalami erosi, oksidasi, kontaminasi, dan kehilangan panjang akibat pengasahan. Fronius menjelaskan bahwa post-flow melindungi elektroda serta sambungan, sementara arus dan diameter elektroda memengaruhi kebutuhan post-flow [1]. Model degradasi semi-empiris usulan:
+\begin{equation}
+\Delta D_W=k_1\int_0^{t_{\rm arc}}\left(\frac{I(t)}{I_{\rm ref}}\right)^n dt+k_2N_{\rm start}+k_3N_{\rm cont}.
+\end{equation}
+$D_W$ adalah indeks tak berdimensi; $k_1$ berdimensi s$^{-1}$, sedangkan $k_2,k_3$ adalah degradasi per kejadian; $I$ dalam ampere, waktu dalam sekon. Koefisien dan eksponen $n$ harus dikalibrasi menurut diameter, jenis elektroda, polaritas, kondisi gas, dan histori inspeksi. Untuk ambang degradasi yang dinormalisasi menjadi satu:
+\begin{equation}
+\mathrm{RUL}_{\rm jobs}=\frac{1-D_{W,\rm current}}{\mathbb E[\Delta D_{W,\rm job}]}.
+\end{equation}
+RUL (remaining useful life) hanya bermakna jika laju degradasi positif, model tervalidasi, serta kondisi kerja relatif sebanding. Catat pengasahan ulang secara terpisah: $l_{\rm rem}=l_0-\sum_j\Delta l_{\rm grind,j}-\Delta l_{\rm erosion}$. Batas panjang minimum dan kondisi ujung mengacu pada spesifikasi pabrikan; pengasahan dapat memulihkan geometri, bukan menambah panjang elektroda.\par
+\textbf{Implikasi:} resequencing dengan arus, arc-on time, jumlah start dan kondisi elektroda sama tidak memberikan dasar untuk mengklaim penghematan tungsten.
+\subsect{3.2. Filler metal: mass balance dan over-deposition}
+Untuk automatic wire feeding, massa kawat masuk adalah:
+\begin{equation}
+ m_f=\rho_f\frac{\pi d_f^2}{4}\int_0^{t_{\rm feed}}v_f(t)\,dt.
+\end{equation}
+Dengan $\rho_f$ (kg/m$^3$), $d_f$ (m), $v_f$ (m/s), dan waktu (s), hasil dalam kg. Estimasi berbasis geometri sambungan:
+\begin{equation}
+ m_{f,\rm input}=\frac{\rho_f A_{f}L_w}{\eta_{\rm dep}}+m_{\rm extra}.
+\end{equation}
+$A_f$ adalah luas ekuivalen volume filler terdeposisi (bukan seluruh penampang las); $L_w$ panjang las; $\eta_{\rm dep}$ efisiensi deposisi, dan $m_{\rm extra}$ limbah tambahan yang belum tercakup efisiensi tersebut. Untuk fillet ideal berkaki sama $z$, luas geometri $A_w\approx z^2/2$. Dilusi logam induk, reinforcement dan profil nyata harus dipertimbangkan. Penghematan dapat berasal dari rework atau over-deposition yang terukur, bukan mengurangi ukuran las di bawah spesifikasi desain/WPS.\par
+\subsect{3.3. Argon: event-based gas consumption}
+\begin{equation}
+V_{\rm Ar}=\frac{1}{60}\int_0^{T}Q_{\rm Ar}(t)\,\mathbf{1}_{\rm valve\,on}(t)\,dt.
+\end{equation}
+$Q$ dalam L/min, $t$ dalam sekon; hasil L pada kondisi referensi flowmeter. Pisahkan pre-flow, arc-on, post-flow, extra purge dan kebocoran; interval tumpang tindih dihitung satu kali. Jangan mengurangi shielding atau post-flow di luar WPS dan rekomendasi OEM. MIG/MAG menggunakan model wire electrode, contact tip dan shielding gas tersendiri, tanpa tungsten.
+\newpage
+\sect{4. Laser cutting: assist gas dan umur komponen}
+\subsect{4.1. Compressible flow melalui nozzle}
+Gas O$_2$, N$_2$, atau udara tekan memerlukan model berbeda berdasarkan material, ketebalan, nozzle dan process window. Prioritaskan flowmeter terkalibrasi; persamaan aliran ideal NASA [2] digunakan sebagai estimasi ketika data ukur belum ada. Untuk choked flow:
+\begin{equation}
+\dot m=C_d A P_0\sqrt{\frac{\gamma}{RT_0}}
+\left(\frac{2}{\gamma+1}\right)^{\frac{\gamma+1}{2(\gamma-1)}},\qquad A=\frac{\pi d_n^2}{4}.
+\end{equation}
+Syarat choked flow adalah $P_b/P_0\le (2/(\gamma+1))^{\gamma/(\gamma-1)}$. Jika tekanan downstream relatif lebih tinggi, gunakan pendekatan subcritical isentropik:
+\begin{equation}
+\dot m=C_d A P_0\sqrt{\frac{2\gamma}{RT_0(\gamma-1)}
+\left[\left(\frac{P_b}{P_0}\right)^{2/\gamma}-
+\left(\frac{P_b}{P_0}\right)^{(\gamma+1)/\gamma}\right]}.
+\end{equation}
+$P_0,P_b$ adalah tekanan absolut (Pa), $T_0$ (K), $R$ konstanta gas spesifik (J/kg/K), $\gamma$ rasio kalor spesifik, $A$ (m$^2$), $C_d$ koefisien discharge empiris, dan $\dot m$ (kg/s). Berlaku untuk aliran maju dengan asumsi ideal; geometri nozzle, kerf dan jarak nozzle--pelat dapat mengubah aliran nyata.\par
+\begin{equation}
+V_{\rm ref}=\frac{1}{\rho_{\rm ref}}\int_0^T\dot m(t)\,dt,\qquad
+C_{\rm gas}=p_{\rm gas}V_{\rm ref}.
+\end{equation}
+Kondisi referensi volume dan harga per Nm$^3$ harus konsisten dengan meter serta kontrak pemasok. Untuk udara tekan internal, biaya listrik kompresor dihitung pada batas sistem yang sama agar tidak dihitung dua kali.
+\subsect{4.2. Model berbasis status mesin}
+Pisahkan interval piercing, cutting, purging, travel dengan valve terbuka, dan idle dengan valve terbuka. Pada travel dengan valve tertutup, penghematan gas akibat pengurangan travel adalah nol. Contoh sensitivitas (bukan pengukuran): dengan flow 30 Nm$^3$/h, reduksi waktu 6.2 s/job, dan 50\% waktu dihemat dalam status gas aktif:
+\begin{equation}
+\Delta V=30\times\frac{6.2\times0.5}{3600}=0.02583\unit{Nm^3/job}.
+\end{equation}
+Pada 2.000 job/bulan dan Rp10.000/Nm$^3$, potensi penghematan Rp516.667/bulan; apabila gas tertutup sepanjang travel, hasilnya Rp0. Penelitian nozzle laser tahun 2026 [3] mendukung relevansi optimasi gas, tetapi hasilnya tidak dapat dipindahkan menjadi klaim penghematan software REFORGE.
+\subsect{4.3. Laser consumable lifecycle}
+Model usulan indeks degradasi nozzle: $\Delta D_n=\alpha N_{\rm pierce}+\beta t_{\rm cut}+\gamma_n N_{\rm impact}+\delta D_{\rm thermal}$. Koefisien dikalibrasi dengan riwayat inspeksi dan penggantian; benturan adalah kondisi abnormal, bukan kandidat optimasi yang diperbolehkan. Untuk protective window gunakan histori kontaminasi, temperatur/transmisi optik jika terukur, serta penggantian; ceramic holder dan filter memerlukan model terpisah. Tidak ada penghematan umur komponen yang diasumsikan bila paparan dan kejadian relevan tetap sama.
+\newpage
+\sect{5. CNC machining: cutting tool life}
+Model Taylor merupakan pendekatan empiris umur pahat: 
+\begin{equation}
+V_cT^n=C,\qquad T=\left(\frac C{V_c}\right)^{1/n}.
+\end{equation}
+$V_c$ adalah cutting speed (mis. m/min), $T$ umur pemotongan (min); $n,C$ khusus pasangan pahat--material, feed, kedalaman dan pendinginan. Konstanta wajib konsisten dengan satuan kalibrasi. Perluasan dengan feed dan depth of cut dapat diuji, tidak diasumsikan universal. Untuk kondisi konstan, biaya penggunaan pahat per job:
+\begin{equation}
+C_{\rm tool,job}\approx C_{\rm replacement}\frac{t_{\rm engaged}}{T_{\rm pred}}.
+\end{equation}
+Untuk kondisi bervariasi, gunakan akumulasi fraksi umur per segmen $\sum_i\Delta t_i/T_i$ sebagai pendekatan yang harus diuji. Rapid travel yang lebih pendek tidak otomatis mengurangi wear bila cutting engagement tidak berubah. Coolant top-up dan penggantian dicatat dari neraca volume aktual, bukan hanya cycle time.
+\sect{6. AI dan total manufacturing cost}
+\begin{tabularx}{\linewidth}{@{}p{4.25cm}Y@{}}\toprule
+\textbf{Metode}&\textbf{Fungsi dalam Resource AI}\\\midrule
+Physics-informed residual ML & XGBoost mengoreksi prediksi gas, energi, atau wear dari model fisika.\\
+RUL / survival regression & Prediksi umur dan peluang penggantian berdasarkan histori; tangani data tersensor.\\
+NSGA-II / graph optimization & Seleksi kandidat energi, waktu, biaya, gas dan limbah minimum di bawah constraint.\\
+TinyML ESP32-S3 & Klasifikasi keadaan mesin atau anomali dari sensor yang benar-benar tersedia.\\\bottomrule
+\end{tabularx}\par\vspace{3pt}
+Model hybrid untuk setiap target $y$ dan jenis mesin:
+\begin{equation}
+\hat y=y_{\rm physics}+f_{\rm ML}(\mathbf x),\qquad r=y_{\rm measured}-y_{\rm physics}.
+\end{equation}
+Model dilatih untuk residual $r$; prediksi konsumsi dan degradasi tidak boleh negatif. Gunakan pemisahan data berdasarkan job, mesin, dan waktu; bandingkan terhadap model physics-only serta baseline regresi sederhana.\par
+Fungsi biaya (seluruh komponen dalam Rp/job):
+\begin{align}
+\min J={}&C_{\rm electricity}+C_{\rm gas}+C_{\rm material}+C_{\rm tools}\\
+&+C_{\rm consumables}+C_{\rm labor}+C_{\rm rework}+C_{\rm downtime}.\nonumber
+\end{align}
+Definisikan tiap komponen secara eksklusif (mis. biaya filler hanya pada consumables), pisahkan biaya kas dan nilai kapasitas, serta hindari double counting listrik kompresor, waktu mesin dan downtime. Optimasi multiobjektif dapat memakai $\mathbf F=(E,V_{\rm gas},m_{\rm waste},T,C)$; constraint keras mencakup kualitas, WPS, collision clearance, machine limits dan process window. Model yang belum terlatih harus diberi label \textit{physics-based simulation}, bukan hasil AI industri.
+\newpage
+\sect{7. Rencana validasi industri: Kiyometa KK}
+\begin{tabularx}{\linewidth}{@{}p{3.1cm}Y@{}}\toprule
+\textbf{Proses}&\textbf{Dataset minimum yang diusulkan}\\\midrule
+Welding & Arc-on time, starts, arus, tegangan, wire feed, filler aktual, gas valve/flow, diameter tungsten, inspeksi, grinding dan replacement.\\
+Laser cutting & Jenis gas, flow/tekanan, nozzle, piercing count, gas-on time, cutting length, penggantian nozzle/window, edge quality.\\
+CNC machining & Tool ID, material, cutting speed, feed, engagement time, flank wear, tool replacement, hasil dimensi dan kualitas.\\
+Semua proses & Job ID, profil mesin, energi terukur, jumlah produk lolos QC, rework, harga dan downtime; timestamp sinkron.\\\bottomrule
+\end{tabularx}\par\vspace{3pt}
+\textbf{Protokol uji.} Bandingkan original dan candidate pada material, geometri, jumlah output serta kriteria penerimaan yang sama. Rekam status mesin per interval, massa filler sebelum/sesudah, konsumsi gas melalui meter yang sesuai, dan histori umur alat. Lakukan ulangan dan laporkan variasi, ketidakpastian pengukuran, serta MAE/RMSE untuk prediksi; hindari MAPE pada nilai mendekati nol. Data yang belum tersedia tidak boleh disubstitusi sebagai pengukuran aktual.\par
+\textbf{Prioritas implementasi MVP.} P0: event-based gas model, filler mass balance dan rule bahwa sumber daya tanpa perubahan fisik memiliki saving nol. P1: dashboard consumable per job/bulan, library harga editable, ekspor laporan dan logging. P2: model wear/RUL terkalibrasi, residual ML dan TinyML pada perangkat; pengujian fisik dengan izin mitra. Tidak ada perubahan otomatis pada controller, WPS, gas pressure, atau safety interlock.\par
+\sect{8. Relevansi Sustainable Industry Hack 2026}
+Guidebook menetapkan bobot indikatif adopsi/implementasi 35\%, ekonomi sirkular 35\%, dan kesiapan teknologi 30\% [4]. Resource AI memperkuat efisiensi sumber daya, namun penghematan gas dan listrik saja tidak membuktikan waste-to-value. Pertahankan remnant reuse aktual (kg), nilai material yang berhasil digunakan kembali (Rp), dan energi per output lolos QC. Dampak emisi listrik dihitung sebagai $\Delta CO_{2e}=\Delta E\times EF$ dengan faktor emisi yang sesuai. TKT 3--4 saat pendaftaran dan target TKT 5--6 selama program harus dibuktikan dengan pengujian, bukan hanya tampilan UI.\par
+\sect{9. Referensi dan batas klaim}
+{\small
+[1] Fronius. \textit{iWave: the intelligent TIG welding system}. Dokumentasi OEM, diakses 3 Des. 2026. \href{https://www.fronius.com/en/welding/products/manual-welding/tig-welding-equipment/iwave}{Sumber resmi}.\par
+[2] NASA Glenn Research Center. \textit{Mass Flow Rate Equations}. Referensi persamaan dasar aliran kompresibel. \href{https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/mass-flow-rate-equations/}{Sumber resmi}.\par
+[3] Thomas et al. (2026). \textit{Nozzle design for reduced consumption of the assist gas in laser fusion cutting}. Procedia CIRP 146, 214--218. \href{https://www.sciencedirect.com/science/article/pii/S2212827126011583}{Artikel}.\par
+[4] STP UPN Veteran Jawa Timur (2026). \textit{Buku Panduan Peserta Sustainable Industry Hack 2026}, Bab 3--5 (dokumen pengguna).\par
+[5] Miller. \textit{Guide to TIG Welding Basics}. Panduan teknis OEM. \href{https://www.millerwelds.com/en-US/resources/knowledge-hub/tig-welding/how-to/guide-to-tig-welding-basics}{Sumber resmi}.\par
+\textit{Catatan: persamaan indeks degradasi dan RUL di atas merupakan model usulan, bukan korelasi empiris yang sudah terbukti untuk mesin mitra. Model Taylor merupakan persamaan klasik; belum ada konstanta khusus Kiyometa KK.}
+}
+\end{document}

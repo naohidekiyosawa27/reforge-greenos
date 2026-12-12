@@ -1,0 +1,1143 @@
+{
+  "schemaVersion": 1,
+  "generator": "FreeCAD TechDraw / OCCT",
+  "fixtures": [
+    {
+      "id": "DI-51",
+      "name": "Inline-four engine block",
+      "partNumber": "DI-51",
+      "cadRevision": "C",
+      "drawingRevision": "C",
+      "standard": "ASME Y14.5-2018",
+      "study": "complex-gdt",
+      "process": "cnc",
+      "volumeMm3": 2913173.648119202,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max": [
+          320.0,
+          156.0,
+          96.0
+        ]
+      },
+      "features": [
+        {
+          "id": "F-BORES",
+          "label": "Four cylinder bores",
+          "type": "through-hole",
+          "faceBounds": [
+            {
+              "min": [
+                29.0,
+                49.0,
+                38.0
+              ],
+              "max": [
+                87.0,
+                107.0,
+                92.0
+              ]
+            },
+            {
+              "min": [
+                97.0,
+                49.0,
+                38.0
+              ],
+              "max": [
+                155.0,
+                107.0,
+                92.0
+              ]
+            },
+            {
+              "min": [
+                165.0,
+                49.0,
+                38.0
+              ],
+              "max": [
+                223.0,
+                107.0,
+                92.0
+              ]
+            },
+            {
+              "min": [
+                233.0,
+                49.0,
+                38.0
+              ],
+              "max": [
+                291.0,
+                107.0,
+                92.0
+              ]
+            }
+          ],
+          "sizeMm": 58,
+          "depthMm": 54,
+          "centerMm": null,
+          "axis": null,
+          "access": "unverified",
+          "note": "Original synthetic GD&T target; inspection and access require review."
+        },
+        {
+          "id": "F-BOLTS",
+          "label": "Eight deck bolt holes",
+          "type": "blind-hole",
+          "faceBounds": [
+            {
+              "min": [
+                27.0,
+                19.0,
+                66.0
+              ],
+              "max": [
+                37.0,
+                29.0,
+                96.0
+              ]
+            },
+            {
+              "min": [
+                107.0,
+                19.0,
+                66.0
+              ],
+              "max": [
+                117.0,
+                29.0,
+                96.0
+              ]
+            },
+            {
+              "min": [
+                203.0,
+                19.0,
+                66.0
+              ],
+              "max": [
+                213.0,
+                29.0,
+                96.0
+              ]
+            },
+            {
+              "min": [
+                283.0,
+                19.0,
+                66.0
+              ],
+              "max": [
+                293.0,
+                29.0,
+                96.0
+              ]
+            },
+            {
+              "min": [
+                27.0,
+                127.0,
+                66.0
+              ],
+              "max": [
+                37.0,
+                137.0,
+                96.0
+              ]
+            },
+            {
+              "min": [
+                107.0,
+                127.0,
+                66.0
+              ],
+              "max": [
+                117.0,
+                137.0,
+                96.0
+              ]
+            },
+            {
+              "min": [
+                203.0,
+                127.0,
+                66.0
+              ],
+              "max": [
+                213.0,
+                137.0,
+                96.0
+              ]
+            },
+            {
+              "min": [
+                283.0,
+                127.0,
+                66.0
+              ],
+              "max": [
+                293.0,
+                137.0,
+                96.0
+              ]
+            }
+          ],
+          "sizeMm": 10,
+          "depthMm": 30,
+          "centerMm": null,
+          "axis": null,
+          "access": "unverified",
+          "note": "Original synthetic GD&T target; inspection and access require review."
+        },
+        {
+          "id": "F-A",
+          "label": "Datum A / machined deck",
+          "type": "datum-candidate",
+          "faceBounds": [
+            {
+              "min": [
+                0.0,
+                7.0,
+                96.0
+              ],
+              "max": [
+                320.0,
+                149.0,
+                96.0
+              ]
+            }
+          ],
+          "sizeMm": null,
+          "depthMm": null,
+          "centerMm": null,
+          "axis": null,
+          "access": "unverified",
+          "note": "Original synthetic GD&T target; inspection and access require review.",
+          "datumLabel": "A"
+        },
+        {
+          "id": "F-B",
+          "label": "Datum B / front end face",
+          "type": "datum-candidate",
+          "faceBounds": [
+            {
+              "min": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "max": [
+                0.0,
+                156.0,
+                96.0
+              ]
+            }
+          ],
+          "sizeMm": null,
+          "depthMm": null,
+          "centerMm": null,
+          "axis": null,
+          "access": "unverified",
+          "note": "Original synthetic GD&T target; inspection and access require review.",
+          "datumLabel": "B"
+        },
+        {
+          "id": "F-C",
+          "label": "Datum C / longitudinal pad",
+          "type": "datum-candidate",
+          "faceBounds": [
+            {
+              "min": [
+                0.0,
+                7.0,
+                15.0
+              ],
+              "max": [
+                320.0,
+                7.0,
+                96.0
+              ]
+            }
+          ],
+          "sizeMm": null,
+          "depthMm": null,
+          "centerMm": null,
+          "axis": null,
+          "access": "unverified",
+          "note": "Original synthetic GD&T target; inspection and access require review.",
+          "datumLabel": "C"
+        }
+      ],
+      "requirements": [
+        {
+          "id": "REQ-01",
+          "kind": "diameter",
+          "featureIds": [
+            "F-BORES"
+          ],
+          "description": "4X CYLINDER BORE DIA 58.00 +/- 0.02",
+          "nominal": 58,
+          "minus": -0.02,
+          "plus": 0.02,
+          "tolerance": null,
+          "datumRefs": [],
+          "unit": "mm",
+          "raw": "REQ-01 4X CYLINDER BORE DIA 58.00 +/- 0.02"
+        },
+        {
+          "id": "REQ-02",
+          "kind": "position",
+          "featureIds": [
+            "F-BORES"
+          ],
+          "description": "CYLINDER BORE PATTERN POSITION DIA 0.08",
+          "nominal": null,
+          "minus": null,
+          "plus": null,
+          "tolerance": 0.08,
+          "datumRefs": [
+            "A",
+            "B",
+            "C"
+          ],
+          "unit": "mm",
+          "raw": "REQ-02 CYLINDER BORE PATTERN POSITION DIA 0.08"
+        },
+        {
+          "id": "REQ-03",
+          "kind": "flatness",
+          "featureIds": [
+            "F-A"
+          ],
+          "description": "DECK FLATNESS 0.05",
+          "nominal": null,
+          "minus": null,
+          "plus": null,
+          "tolerance": 0.05,
+          "datumRefs": [],
+          "unit": "mm",
+          "raw": "REQ-03 DECK FLATNESS 0.05"
+        },
+        {
+          "id": "REQ-04",
+          "kind": "perpendicularity",
+          "featureIds": [
+            "F-B"
+          ],
+          "description": "FRONT END PERPENDICULARITY 0.10",
+          "nominal": null,
+          "minus": null,
+          "plus": null,
+          "tolerance": 0.1,
+          "datumRefs": [
+            "A"
+          ],
+          "unit": "mm",
+          "raw": "REQ-04 FRONT END PERPENDICULARITY 0.10"
+        },
+        {
+          "id": "REQ-05",
+          "kind": "position",
+          "featureIds": [
+            "F-BOLTS"
+          ],
+          "description": "DECK BOLT PATTERN POSITION DIA 0.20",
+          "nominal": null,
+          "minus": null,
+          "plus": null,
+          "tolerance": 0.2,
+          "datumRefs": [
+            "A",
+            "B",
+            "C"
+          ],
+          "unit": "mm",
+          "raw": "REQ-05 DECK BOLT PATTERN POSITION DIA 0.20"
+        }
+      ],
+      "hashes": {
+        "DI-51.step": "26babad77ffa41b153240704809412d0f5a13075937d88c76b313ab000edb205",
+        "DI-51.pdf": "d0e616e17d5fec4c790ec4015b844d65170f796c42c8194f92796324380f8b37"
+      }
+    },
+    {
+      "id": "DI-52",
+      "name": "Inline-four cylinder head",
+      "partNumber": "DI-52",
+      "cadRevision": "C",
+      "drawingRevision": "C",
+      "standard": "ASME Y14.5-2018",
+      "study": "complex-gdt",
+      "process": "cnc",
+      "volumeMm3": 1920194.100515435,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max": [
+          288.0,
+          126.0,
+          68.0
+        ]
+      },
+      "features": [
+        {
+          "id": "F-GUIDES",
+          "label": "Eight valve-axis bores",
+          "type": "through-hole",
+          "faceBounds": [
+            {
+              "min": [
+                32.0,
+                45.0,
+                9.0
+              ],
+              "max": [
+                40.0,
+                53.0,
+                57.0
+              ]
+            },
+            {
+              "min": [
+                98.0,
+                45.0,
+                9.0
+              ],
+              "max": [
+                106.0,
+                53.0,
+                57.0
+              ]
+            },
+            {
+              "min": [
+                164.0,
+                45.0,
+                9.0
+              ],
+              "max": [
+                172.0,
+                53.0,
+                57.0
+              ]
+            },
+            {
+              "min": [
+                230.0,
+                45.0,
+                9.0
+              ],
+              "max": [
+                238.0,
+                53.0,
+                57.0
+              ]
+            },
+            {
+              "min": [
+                50.0,
+                73.0,
+                9.0
+              ],
+              "max": [
+                58.0,
+                81.0,
+                57.0
+              ]
+            },
+            {
+              "min": [
+                116.0,
+                73.0,
+                9.0
+              ],
+              "max": [
+                124.0,
+                81.0,
+                57.0
+              ]
+            },
+            {
+              "min": [
+                182.0,
+                73.0,
+                9.0
+              ],
+              "max": [
+                190.0,
+                81.0,
+                57.0
+              ]
+            },
+            {
+              "min": [
+                248.0,
+                73.0,
+                9.0
+              ],
+              "max": [
+                256.0,
+                81.0,
+                57.0
+              ]
+            }
+          ],
+          "sizeMm": 8,
+          "depthMm": 48,
+          "centerMm": null,
+          "axis": null,
+          "access": "unverified",
+          "note": "Original synthetic GD&T target; inspection and access require review."
+        },
+        {
+          "id": "F-CHAMBERS",
+          "label": "Four combustion recess surfaces",
+          "type": "pocket",
+          "faceBounds": [
+            {
+              "min": [
+                20.0,
+                38.0,
+                0.0
+              ],
+              "max": [
+                70.0,
+                88.0,
+                9.0
+              ]
+            },
+            {
+              "min": [
+                86.0,
+                38.0,
+                0.0
+              ],
+              "max": [
+                136.0,
+                88.0,
+                9.0
+              ]
+            },
+            {
+              "min": [
+                152.0,
+                38.0,
+                0.0
+              ],
+              "max": [
+                202.0,
+                88.0,
+                9.0
+              ]
+            },
+            {
+              "min": [
+                218.0,
+                38.0,
+                0.0
+              ],
+              "max": [
+                268.0,
+                88.0,
+                9.0
+              ]
+            },
+            {
+              "min": [
+                20.0,
+                38.0,
+                9.0
+              ],
+              "max": [
+                70.0,
+                88.0,
+                9.0
+              ]
+            },
+            {
+              "min": [
+                86.0,
+                38.0,
+                9.0
+              ],
+              "max": [
+                136.0,
+                88.0,
+                9.0
+              ]
+            },
+            {
+              "min": [
+                152.0,
+                38.0,
+                9.0
+              ],
+              "max": [
+                202.0,
+                88.0,
+                9.0
+              ]
+            },
+            {
+              "min": [
+                218.0,
+                38.0,
+                9.0
+              ],
+              "max": [
+                268.0,
+                88.0,
+                9.0
+              ]
+            }
+          ],
+          "sizeMm": 50,
+          "depthMm": 9,
+          "centerMm": null,
+          "axis": null,
+          "access": "unverified",
+          "note": "Original synthetic GD&T target; inspection and access require review."
+        },
+        {
+          "id": "F-PADS",
+          "label": "Two cam cover rail tops",
+          "type": "datum-candidate",
+          "faceBounds": [
+            {
+              "min": [
+                12.0,
+                11.0,
+                68.0
+              ],
+              "max": [
+                276.0,
+                33.0,
+                68.0
+              ]
+            },
+            {
+              "min": [
+                12.0,
+                93.0,
+                68.0
+              ],
+              "max": [
+                276.0,
+                115.0,
+                68.0
+              ]
+            }
+          ],
+          "sizeMm": null,
+          "depthMm": null,
+          "centerMm": null,
+          "axis": null,
+          "access": "unverified",
+          "note": "Original synthetic GD&T target; inspection and access require review."
+        },
+        {
+          "id": "F-A",
+          "label": "Datum A / gasket face",
+          "type": "datum-candidate",
+          "faceBounds": [
+            {
+              "min": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "max": [
+                288.0,
+                126.0,
+                0.0
+              ]
+            }
+          ],
+          "sizeMm": null,
+          "depthMm": null,
+          "centerMm": null,
+          "axis": null,
+          "access": "unverified",
+          "note": "Original synthetic GD&T target; inspection and access require review.",
+          "datumLabel": "A"
+        },
+        {
+          "id": "F-B",
+          "label": "Datum B / timing end",
+          "type": "datum-candidate",
+          "faceBounds": [
+            {
+              "min": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "max": [
+                0.0,
+                126.0,
+                57.0
+              ]
+            }
+          ],
+          "sizeMm": null,
+          "depthMm": null,
+          "centerMm": null,
+          "axis": null,
+          "access": "unverified",
+          "note": "Original synthetic GD&T target; inspection and access require review.",
+          "datumLabel": "B"
+        },
+        {
+          "id": "F-C",
+          "label": "Datum C / intake side",
+          "type": "datum-candidate",
+          "faceBounds": [
+            {
+              "min": [
+                0.0,
+                4.0,
+                10.0
+              ],
+              "max": [
+                288.0,
+                4.0,
+                57.0
+              ]
+            }
+          ],
+          "sizeMm": null,
+          "depthMm": null,
+          "centerMm": null,
+          "axis": null,
+          "access": "unverified",
+          "note": "Original synthetic GD&T target; inspection and access require review.",
+          "datumLabel": "C"
+        }
+      ],
+      "requirements": [
+        {
+          "id": "REQ-01",
+          "kind": "diameter",
+          "featureIds": [
+            "F-GUIDES"
+          ],
+          "description": "8X VALVE-AXIS BORE DIA 8.00 +/- 0.02",
+          "nominal": 8,
+          "minus": -0.02,
+          "plus": 0.02,
+          "tolerance": null,
+          "datumRefs": [],
+          "unit": "mm",
+          "raw": "REQ-01 8X VALVE-AXIS BORE DIA 8.00 +/- 0.02"
+        },
+        {
+          "id": "REQ-02",
+          "kind": "position",
+          "featureIds": [
+            "F-GUIDES"
+          ],
+          "description": "VALVE-AXIS PATTERN POSITION DIA 0.10",
+          "nominal": null,
+          "minus": null,
+          "plus": null,
+          "tolerance": 0.1,
+          "datumRefs": [
+            "A",
+            "B",
+            "C"
+          ],
+          "unit": "mm",
+          "raw": "REQ-02 VALVE-AXIS PATTERN POSITION DIA 0.10"
+        },
+        {
+          "id": "REQ-03",
+          "kind": "flatness",
+          "featureIds": [
+            "F-A"
+          ],
+          "description": "GASKET FACE FLATNESS 0.04",
+          "nominal": null,
+          "minus": null,
+          "plus": null,
+          "tolerance": 0.04,
+          "datumRefs": [],
+          "unit": "mm",
+          "raw": "REQ-03 GASKET FACE FLATNESS 0.04"
+        },
+        {
+          "id": "REQ-04",
+          "kind": "surface-profile",
+          "featureIds": [
+            "F-CHAMBERS"
+          ],
+          "description": "COMBUSTION RECESS SURFACE PROFILE 0.30",
+          "nominal": null,
+          "minus": null,
+          "plus": null,
+          "tolerance": 0.3,
+          "datumRefs": [
+            "A",
+            "B",
+            "C"
+          ],
+          "unit": "mm",
+          "raw": "REQ-04 COMBUSTION RECESS SURFACE PROFILE 0.30"
+        },
+        {
+          "id": "REQ-05",
+          "kind": "parallelism",
+          "featureIds": [
+            "F-PADS"
+          ],
+          "description": "COVER RAIL TOPS PARALLELISM 0.10",
+          "nominal": null,
+          "minus": null,
+          "plus": null,
+          "tolerance": 0.1,
+          "datumRefs": [
+            "A"
+          ],
+          "unit": "mm",
+          "raw": "REQ-05 COVER RAIL TOPS PARALLELISM 0.10"
+        }
+      ],
+      "hashes": {
+        "DI-52.step": "1115323bcd2bf8fda48c3921cc8f37c093800cf569ab921285f4852b103ff9b8",
+        "DI-52.pdf": "abca5a6d2e95b660280ed2c8935ac6696c28a18038c6057793533afa72a5674e"
+      }
+    },
+    {
+      "id": "DI-45",
+      "name": "Welded chassis frame",
+      "partNumber": "DI-45",
+      "cadRevision": "C",
+      "drawingRevision": "C",
+      "standard": "ASME Y14.5-2018",
+      "study": "complex-gdt",
+      "process": "weld",
+      "volumeMm3": 728060.8852630649,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max": [
+          500.0,
+          320.0,
+          38.0
+        ]
+      },
+      "features": [
+        {
+          "id": "F-MOUNTS",
+          "label": "Four body-mount bores",
+          "type": "through-hole",
+          "faceBounds": [
+            {
+              "min": [
+                82.0,
+                16.5,
+                30.0
+              ],
+              "max": [
+                94.0,
+                28.5,
+                38.0
+              ]
+            },
+            {
+              "min": [
+                82.0,
+                291.5,
+                30.0
+              ],
+              "max": [
+                94.0,
+                303.5,
+                38.0
+              ]
+            },
+            {
+              "min": [
+                406.0,
+                16.5,
+                30.0
+              ],
+              "max": [
+                418.0,
+                28.5,
+                38.0
+              ]
+            },
+            {
+              "min": [
+                406.0,
+                291.5,
+                30.0
+              ],
+              "max": [
+                418.0,
+                303.5,
+                38.0
+              ]
+            }
+          ],
+          "sizeMm": 12,
+          "depthMm": 8,
+          "centerMm": null,
+          "axis": null,
+          "access": "unverified",
+          "note": "Original synthetic GD&T target; inspection and access require review."
+        },
+        {
+          "id": "F-A",
+          "label": "Datum A / body-mount pad tops",
+          "type": "datum-candidate",
+          "faceBounds": [
+            {
+              "min": [
+                67.0,
+                0.0,
+                38.0
+              ],
+              "max": [
+                109.0,
+                45.0,
+                38.0
+              ]
+            },
+            {
+              "min": [
+                67.0,
+                275.0,
+                38.0
+              ],
+              "max": [
+                109.0,
+                320.0,
+                38.0
+              ]
+            },
+            {
+              "min": [
+                391.0,
+                0.0,
+                38.0
+              ],
+              "max": [
+                433.0,
+                45.0,
+                38.0
+              ]
+            },
+            {
+              "min": [
+                391.0,
+                275.0,
+                38.0
+              ],
+              "max": [
+                433.0,
+                320.0,
+                38.0
+              ]
+            }
+          ],
+          "sizeMm": null,
+          "depthMm": null,
+          "centerMm": null,
+          "axis": null,
+          "access": "unverified",
+          "note": "Original synthetic GD&T target; inspection and access require review.",
+          "datumLabel": "A"
+        },
+        {
+          "id": "F-B",
+          "label": "Datum B / left rail outside wall",
+          "type": "datum-candidate",
+          "faceBounds": [
+            {
+              "min": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "max": [
+                500.0,
+                0.0,
+                30.0
+              ]
+            }
+          ],
+          "sizeMm": null,
+          "depthMm": null,
+          "centerMm": null,
+          "axis": null,
+          "access": "unverified",
+          "note": "Original synthetic GD&T target; inspection and access require review.",
+          "datumLabel": "B"
+        },
+        {
+          "id": "F-C",
+          "label": "Datum C / front crossmember face",
+          "type": "datum-candidate",
+          "faceBounds": [
+            {
+              "min": [
+                0.0,
+                30.0,
+                0.0
+              ],
+              "max": [
+                0.0,
+                290.0,
+                30.0
+              ]
+            }
+          ],
+          "sizeMm": null,
+          "depthMm": null,
+          "centerMm": null,
+          "axis": null,
+          "access": "unverified",
+          "note": "Original synthetic GD&T target; inspection and access require review.",
+          "datumLabel": "C"
+        },
+        {
+          "id": "F-WELD",
+          "label": "Crossmember / left rail seam (candidate)",
+          "type": "weld-seam",
+          "faceBounds": [
+            {
+              "min": [
+                150.0,
+                30.0,
+                0.0
+              ],
+              "max": [
+                180.0,
+                30.0,
+                30.0
+              ]
+            }
+          ],
+          "sizeMm": null,
+          "depthMm": null,
+          "centerMm": null,
+          "axis": null,
+          "access": "unverified",
+          "note": "Original synthetic GD&T target; inspection and access require review.",
+          "seamMm": [
+            [
+              150,
+              30,
+              30
+            ],
+            [
+              180,
+              30,
+              30
+            ]
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "id": "REQ-01",
+          "kind": "diameter",
+          "featureIds": [
+            "F-MOUNTS"
+          ],
+          "description": "4X BODY-MOUNT BORE DIA 12.00 +/- 0.10",
+          "nominal": 12,
+          "minus": -0.1,
+          "plus": 0.1,
+          "tolerance": null,
+          "datumRefs": [],
+          "unit": "mm",
+          "raw": "REQ-01 4X BODY-MOUNT BORE DIA 12.00 +/- 0.10"
+        },
+        {
+          "id": "REQ-02",
+          "kind": "position",
+          "featureIds": [
+            "F-MOUNTS"
+          ],
+          "description": "BODY-MOUNT PATTERN POSITION DIA 0.60",
+          "nominal": null,
+          "minus": null,
+          "plus": null,
+          "tolerance": 0.6,
+          "datumRefs": [
+            "A",
+            "B",
+            "C"
+          ],
+          "unit": "mm",
+          "raw": "REQ-02 BODY-MOUNT PATTERN POSITION DIA 0.60"
+        },
+        {
+          "id": "REQ-03",
+          "kind": "flatness",
+          "featureIds": [
+            "F-A"
+          ],
+          "description": "MOUNT PAD TOP FLATNESS 0.30 PER PAD",
+          "nominal": null,
+          "minus": null,
+          "plus": null,
+          "tolerance": 0.3,
+          "datumRefs": [],
+          "unit": "mm",
+          "raw": "REQ-03 MOUNT PAD TOP FLATNESS 0.30 PER PAD"
+        },
+        {
+          "id": "REQ-04",
+          "kind": "perpendicularity",
+          "featureIds": [
+            "F-C"
+          ],
+          "description": "FRONT FACE PERPENDICULARITY 0.50",
+          "nominal": null,
+          "minus": null,
+          "plus": null,
+          "tolerance": 0.5,
+          "datumRefs": [
+            "B"
+          ],
+          "unit": "mm",
+          "raw": "REQ-04 FRONT FACE PERPENDICULARITY 0.50"
+        },
+        {
+          "id": "REQ-05",
+          "kind": "weld",
+          "featureIds": [
+            "F-WELD"
+          ],
+          "description": "CROSSMEMBER SEAM REVIEW - WPS REQUIRED",
+          "nominal": null,
+          "minus": null,
+          "plus": null,
+          "tolerance": null,
+          "datumRefs": [],
+          "unit": "mm",
+          "raw": "REQ-05 CROSSMEMBER SEAM REVIEW - WPS REQUIRED"
+        }
+      ],
+      "hashes": {
+        "DI-45.step": "8e592f19f232a9e7d008634159e13441448a414c8bc3a8b6489596e9f655f8dc",
+        "DI-45.pdf": "f6fcb6ab8db917c1926d326a30ffdb2ead07cba6d98e9210c384d2fc8c224b7d"
+      }
+    }
+  ]
+}

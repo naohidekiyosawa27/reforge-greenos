@@ -1,0 +1,108 @@
+{
+  "publisher": "National Institute of Standards and Technology",
+  "source": "https://pages.nist.gov/CAD-PMI-Testing/models.html",
+  "reuse": "https://www.nist.gov/ctl/smart-connected-systems-division/smart-connected-manufacturing-systems-group/mbe-pmi-0",
+  "archive_sha256": "43aaecfd2879474939337d0a7655b7c4c8556b1e1faae2cc022b7876005ad0ad",
+  "render_scale": 3,
+  "render_size": [2376, 1836],
+  "coordinate_format": "Each ROI is [type, visual reference, [top-left x, top-left y, top-right x, top-right y, down x, down y]]. Down is the shared displacement to the bottom edge. Image pixels start at the top left of the rendered page.",
+  "annotation_method": "Manually localized a convenience sample of legible FCFs, dimensions, callouts and datum definitions on the first illustrated page of four distinct NIST part families. Stacked frames with touching cells count as one region.",
+  "documents": [
+    {
+      "id": "CTC-03",
+      "group": "ctc-03",
+      "page": 1,
+      "member": "drawings/ctc-03.pdf",
+      "sha256": "675698e729f756659fa99f04ceb065bc3f1445e1219f16841a2877b2499f5491",
+      "regions": [
+        ["feature_control_frame", "Upper left position .05", [514,175,772,324,0,36]],
+        ["callout", "Upper left 2X diameter .438", [621,208,774,297,0,23]],
+        ["dimension", "Left reference .750", [681,587,739,620,0,26]],
+        ["feature_control_frame", "Left profile .03 A B C", [559,724,731,823,-31,18]],
+        ["datum_definition", "D beneath left profile", [565,804,596,822,-30,17]],
+        ["callout", "Switch mounting 4X diameter .625", [444,848,598,937,0,24]],
+        ["feature_control_frame", "Switch mounting position .05", [444,878,650,997,0,36]],
+        ["feature_control_frame", "Lower left perpendicularity .01 E", [683,1190,812,1264,-23,38]],
+        ["callout", "Lower left diameter 1.065", [695,1166,829,1244,-13,24]],
+        ["datum_definition", "F beneath perpendicularity .01", [687,1297,714,1312,-22,38]],
+        ["feature_control_frame", "Lower parallelism .04 A", [717,1458,794,1324,31,18]],
+        ["feature_control_frame", "Lower flatness .005/.25 X .25", [744,1615,887,1367,32,18]],
+        ["feature_control_frame", "Lower profile .06 A B C", [853,1625,975,1415,32,18]],
+        ["datum_definition", "E next to lower profile", [964,1580,982,1544,33,19]],
+        ["feature_control_frame", "Middle upper position .06", [1160,484,1341,589,0,36]],
+        ["feature_control_frame", "Right upper profile .01", [1938,740,2023,789,-31,19]],
+        ["datum_definition", "A beneath right profile .01", [1882,781,1914,800,-30,18]],
+        ["callout", "Right middle diameter .438", [1886,930,2003,998,0,23]],
+        ["feature_control_frame", "Right middle position .02", [1884,957,2039,1046,0,36]],
+        ["datum_definition", "C alongside position .02", [1839,950,1869,967,0,35]],
+        ["feature_control_frame", "Right lower perpendicularity .01", [1877,1297,2010,1374,0,36]],
+        ["datum_definition", "B alongside perpendicularity", [1841,1297,1871,1315,0,35]],
+        ["feature_control_frame", "Bottom left position .03", [1409,1504,1573,1598,0,36]],
+        ["feature_control_frame", "Bottom right position .08", [1514,1473,1697,1578,0,36]]
+      ]
+    },
+    {
+      "id": "FTC-06",
+      "group": "ftc-06",
+      "page": 1,
+      "member": "drawings/ftc-06.pdf",
+      "sha256": "501a976013cb1e2c13bfc998b5dfa010b064945a1f0a1eaa303a59d96ddc893c",
+      "regions": [
+        ["dimension", "Top left spherical radius .500", [957,479,1056,536,0,23]],
+        ["feature_control_frame", "General note profile .05", [173,725,396,725,0,43]],
+        ["callout", "Left upper 2X diameter .562", [493,976,665,877,0,24]],
+        ["feature_control_frame", "Left upper position .015", [437,1048,665,918,0,42]],
+        ["feature_control_frame", "Left lower position .025", [408,1164,665,1018,0,42]],
+        ["feature_control_frame", "Front left position .025", [518,1372,773,1225,36,21]],
+        ["feature_control_frame", "Front flatness .01", [927,1465,1028,1408,0,41]],
+        ["datum_definition", "A beneath flatness .01", [961,1534,998,1511,0,44]],
+        ["feature_control_frame", "Front position .015 E A B", [1153,1532,1377,1404,0,43]],
+        ["callout", "Upper right 2X CR .50", [1515,395,1677,301,0,26]],
+        ["callout", "Upper right 24X R .125", [1555,443,1741,336,0,27]],
+        ["callout", "Upper right 2X SØT .250", [1653,542,1857,426,0,27]],
+        ["feature_control_frame", "Upper right position spherical .025", [1655,577,1896,439,0,42]],
+        ["feature_control_frame", "Right stacked profile and flatness", [1798,659,1999,543,0,83]],
+        ["datum_definition", "D beneath stacked profile and flatness", [1850,754,1884,735,0,42]],
+        ["feature_control_frame", "Right lower position .02 F", [1904,1091,2079,991,0,42]],
+        ["datum_definition", "F under front face", [1460,1374,1492,1357,0,41]]
+      ]
+    },
+    {
+      "id": "FTC-08",
+      "group": "ftc-07-10-assembly",
+      "page": 1,
+      "member": "drawings/ftc-08.pdf",
+      "sha256": "db962fc2527457ef5226a1f9d0083b898e86f6622f63b91e9ffa42b1df6b30bf",
+      "regions": [
+        ["feature_control_frame", "General note profile .06", [170,729,394,729,0,44]],
+        ["feature_control_frame", "Left position .020 A B", [584,1203,839,1055,36,22]],
+        ["datum_definition", "C beneath position .020", [764,1179,800,1200,-33,21]],
+        ["callout", "Left diameter .238", [665,1103,797,1024,28,36]],
+        ["callout", "Top 2X diameter .238", [1432,431,1607,327,39,38]],
+        ["feature_control_frame", "Top position .023 A B C", [1471,460,1764,291,37,22]],
+        ["feature_control_frame", "Upper right stacked flatness", [1730,550,1861,475,0,84]],
+        ["datum_definition", "A beneath stacked flatness", [1789,643,1825,623,0,43]],
+        ["feature_control_frame", "Right stacked parallelism and profile", [1978,700,2181,583,0,102]],
+        ["feature_control_frame", "Bottom perpendicularity .015", [1173,1545,1394,1417,36,22]],
+        ["datum_definition", "B beneath perpendicularity .015", [1356,1520,1392,1542,-33,19]],
+        ["callout", "Bottom diameter .238", [1218,1463,1353,1382,36,34]]
+      ]
+    },
+    {
+      "id": "FTC-11",
+      "group": "ftc-11",
+      "page": 1,
+      "member": "drawings/ftc-11.pdf",
+      "sha256": "f15690050edb2a673b92d31733be86fac207a16a8716b21f13ccd757a002392c",
+      "regions": [
+        ["feature_control_frame", "Left runout 1.2 A B", [530,1162,735,1281,-36,24]],
+        ["feature_control_frame", "Upper circularity 1.2", [1242,658,1373,584,0,44]],
+        ["dimension", "Diameter 63 outer average", [1188,537,1427,398,0,32]],
+        ["dimension", "Diameter 32 inner average", [1194,642,1420,521,0,27]],
+        ["datum_definition", "B at upper right extension", [1532,447,1565,428,0,43]],
+        ["callout", "Lower right 2X R1.5", [1820,1285,1983,1379,0,25]],
+        ["dimension", "Lower reference 197.9", [1282,1513,1377,1548,-10,27]]
+      ]
+    }
+  ]
+}

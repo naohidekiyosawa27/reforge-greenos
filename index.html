@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090a0b">
+  <title>REFORGE · GreenOS</title>
+  <style>
+    #startup{position:fixed;inset:0;z-index:5000;display:grid;place-items:center;background:#000;opacity:1}
+    #startup[hidden]{display:none}
+    #startup.is-ready{opacity:0;pointer-events:none;transition:opacity .18s ease-out}
+    #root[inert]{visibility:hidden}
+    .startup-content{display:grid;justify-items:center;gap:clamp(16px,4vmin,26px)}
+    .startup-logo{display:block;width:clamp(104px,24vmin,196px);height:auto;clip-path:inset(1%);mask-image:radial-gradient(ellipse closest-side,#000 82%,transparent 100%);mix-blend-mode:screen}
+    .startup-track{width:clamp(130px,42vw,248px);height:3px;border-radius:8px;background:#262729;overflow:hidden}
+    .startup-track span{display:block;width:38%;height:100%;border-radius:inherit;background:#e1e5ea;animation:startup-progress .95s ease-in-out infinite alternate}
+    #startup.is-ready .startup-track span{width:100%;transform:none;animation:none}
+    @keyframes startup-progress{from{transform:translateX(0)}to{transform:translateX(163%)}}
+    @media(prefers-reduced-motion:reduce){#startup.is-ready{transition:none}.startup-track span{transform:translateX(82%);animation:none}}
+  </style>
+  <noscript><style>#startup{display:none}</style></noscript>
+</head>
+<body style="margin:0;background:#090a0b">
+  <div id="startup">
+    <div class="startup-content">
+      <img class="startup-logo" src="./startup-logo.jpg" width="2048" height="2070" alt="REFORGE" fetchpriority="high">
+      <div class="startup-track" role="progressbar" aria-label="Loading REFORGE GreenOS"><span></span></div>
+    </div>
+  </div>
+  <noscript><p>REFORGE GreenOS requires JavaScript.</p></noscript>
+  <div id="root" inert aria-busy="true"></div>
+  <script type="module" src="./src.tsx"></script>
+</body>
+</html>
