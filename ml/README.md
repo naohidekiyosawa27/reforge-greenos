@@ -105,7 +105,7 @@ OCR, GD&T classification and annotation-to-face mapping unevaluated.
 
 ## CNC dataset pipelines
 
-GreenOS uses the physics model in the browser. Train locally after acquiring and auditing data. Start with [the dataset registry](../cnc-datasets.json). Native model files and sample-level data belong outside the public deployment.
+GreenOS uses the physics model in the browser. Train locally after acquiring and auditing data. Start with [the dataset registry](../src/cnc/cnc-datasets.json). Native model files and sample-level data belong outside the public deployment.
 
 ## Normalized imports
 

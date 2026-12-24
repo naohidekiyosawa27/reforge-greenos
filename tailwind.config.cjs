@@ -1,1 +1,1 @@
-module.exports={content:['./*.tsx','./index.html'],theme:{extend:{}},plugins:[]}
+module.exports={content:['./src/**/*.tsx','./index.html'],theme:{extend:{}},plugins:[]}

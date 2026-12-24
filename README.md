@@ -14,7 +14,7 @@ Ekstrak ZIP ke sebuah folder. Klik dua kali **Buka-GreenOS.html** di Chrome atau
 ## Dasar kalkulasi
 Semua angka adalah **hasil simulasi sintetis**, bukan pengukuran atau target pilot. Kiyometa KK memiliki tiga jenis mesin; profil controller dan telemetri aktual belum tersedia.
 - Delapan operasi independen per job, posisi awal/akhir tetap dan retract milling ke Z18, laser ke Z12 dan chassis ke Z260. Optimizer deterministik memakai nearest-neighbor lalu 2-opt pada urutan operasi. Arah dan semua titik di dalam setiap operasi dipertahankan. Kandidat awal dibandingkan dengan baseline. Model tidak dilatih pada data mesin.
-- Segmen lurus dalam mm. Waktu = panjang / kecepatan konstan (mm/s). Daya proses dan daya travel (kW) konstan sesuai profil di engine.ts. Energi = jumlah daya × durasi detik / 3600.
+- Segmen lurus dalam mm. Waktu = panjang / kecepatan konstan (mm/s). Daya proses dan daya travel (kW) konstan sesuai profil di src/path/engine.ts. Energi = jumlah daya × durasi detik / 3600.
 - Satu job menghasilkan satu kandidat part. kWh per accepted part = kWh/job / fraksi lolos. CO₂e = konsumsi tersebut × faktor emisi input. Faktor, yield dan tarif awal adalah asumsi pitch.
 - Penghematan bulanan = selisih kWh/job × jumlah job diluncurkan × tarif. Simple payback = investasi / penghematan bulanan. Model hanya memasukkan biaya listrik.
 - Remnant matching memakai stok sintetis tebal 4 mm dan bounding rectangle; tidak melakukan nesting atau pemeriksaan cacat.
@@ -42,7 +42,7 @@ Terdapat 30 pilihan (10 per mesin), termasuk tiga model awal dan 27 adaptasi res
 ## V0.3 · Engineering workspace
 Buka Data lab untuk mencari 60 resep, 8 profil mesin/tool, 16 rumus, 12 sumber dataset dan 300 sampel sintetis dari Technical Package v1.0. Pilih Open in Path studio untuk 27 resep yang memiliki adaptasi 3D. Ada tiga model demo tambahan di viewer. Profil vendor adalah referensi; konstanta daya dan kecepatan pada simulasi berasal dari profil demo.
 Pada Path studio, geser timeline dan buka Inspect current segment. Verification menghitung ulang kontinuitas, timestamp, jarak travel, dan energi per segmen serta membandingkan gerak proses dengan titik operasi yang diharapkan. Klik Download audit ZIP untuk menyimpan input, profil simulasi, model, dua RMIR, metrik, hasil pemeriksaan dan manifest SHA-256. Cakupan saat ini adalah model gerak linier pada kecepatan konstan; ketidakpastian belum dikalibrasi.
-Untuk memperbarui registri, jalankan python import_reference.py diikuti path direktori paket lalu build ulang. Import memeriksa SHA-256 terhadap manifest yang disediakan. Sumber asli dan program generator tidak diubah. Tautan datasheet dan dataset mengarah ke sumber eksternal. Isi registri merupakan snapshot paket.
+Untuk memperbarui registri, jalankan python _tools/import_reference.py diikuti path direktori paket lalu build ulang. Import memeriksa SHA-256 terhadap manifest yang disediakan. Sumber asli dan program generator tidak diubah. Tautan datasheet dan dataset mengarah ke sumber eksternal. Isi registri merupakan snapshot paket.
 
 ## Skenario konsumabel las TIG
 Pilih Robotic welding. Panel Welding consumables membandingkan argon (L), filler (g), dan ekuivalen elektroda tungsten per job, lalu mengalikan selisih dengan volume bulanan. Argon memakai gabungan durasi arc dan jendela pre-flow/post-flow, ditambah asumsi purge ekstra pada sebagian waktu travel yang belum terhitung. Harga dan input sintetis dapat diubah. Filler mengikuti panjang las dan tungsten mengikuti waktu arc, sehingga keduanya tetap sama saat optimizer hanya mengubah urutan. Monthly outlook dan laporan menggabungkan selisih biaya listrik dan konsumabel. Model menggunakan asumsi demo, bukan pembacaan meter, rekomendasi setelan las, atau parameter WPS.
@@ -56,11 +56,11 @@ Pilih CNC lathe dan salah satu dari enam profil benda putar. Level Easy: straigh
 3. Jalankan **Auto Position**. Periksa kandidat alternatif, perbandingan KPI, urutan setup, dan constraint. Pada laser, garis hijau putus-putus menunjukkan persegi panjang sisa terbesar sebelum kerf.
 4. Gunakan **Export JSON** untuk menyimpan snapshot atau **Print setup sheet** untuk mencetak ke PDF dari dialog browser. **Send to Path AI** membawa koordinat mesin, batas fixture, peta kontak, dan revisi setup yang aktif ke Path Studio untuk review.
 
-Buka [laporan implementasi](SETUP-STUDIO-IMPLEMENTATION.md) untuk rumus, kontrak, hasil uji, batas model dan changelog. Gunakan `npm test` untuk uji numerik. Setelah build, gunakan `npm run test:setup` dan `npm run test:regression` untuk uji Edge dengan Playwright.
+Buka [laporan implementasi](docs/SETUP-STUDIO-IMPLEMENTATION.md) untuk rumus, kontrak, hasil uji, batas model dan changelog. Gunakan `npm test` untuk uji numerik. Setelah build, gunakan `npm run test:setup` dan `npm run test:regression` untuk uji Edge dengan Playwright.
 
 ## CNC Studio Rev. B
 
-Buka **CNC Studio**, pilih stock dan strategi, lalu jalankan playback. Gunakan **Baseline** dan **Optimized** untuk membandingkan hasil pada operasi yang sama. Lihat [laporan Rev. B](CNC-STUDIO-REV-B.md), [registry dataset](cnc-datasets.json), dan [pipeline offline](ml/README.md). Untuk uji browser, jalankan `npm run test:cnc`.
+Buka **CNC Studio**, pilih stock dan strategi, lalu jalankan playback. Gunakan **Baseline** dan **Optimized** untuk membandingkan hasil pada operasi yang sama. Lihat [laporan Rev. B](docs/CNC-STUDIO-REV-B.md), [registry dataset](src/cnc/cnc-datasets.json), dan [pipeline offline](ml/README.md). Untuk uji browser, jalankan `npm run test:cnc`.
 
 ## Design Studio · Rev A
 
@@ -75,15 +75,15 @@ Untuk mencoba, unggah [PDF blok mesin DI-51](design-fixtures/independent-verific
 
 Pada bagian **NIST FTC-08** di Design Studio, pilih **Muat PDF asli + STEP** atau **Muat sampel OCR + STEP**. Tunggu pemindaian, lalu pilih A, B, atau C di panel **Muka datum** untuk melihat kotak sumber dan mengarahkan kamera ke muka STEP yang tersambung. Aset FTC-08 berasal dari benchmark publik NIST. Versi OCR menggunakan raster 300 dpi dari halaman pertama PDF asli. [Berkas sampel dan hasil yang diharapkan](design-fixtures/nist-datums/README.md)
 
-[Sampel unggah CTC-03](design-fixtures/nist-ctc03/README.md) menguji dua muka per datum pada drawing publik lain. [Catatan riset datum](DATUM-RESEARCH.md) menjelaskan relasi AP242, perbedaan satuan pada pasangan file, dan pengujian muka bore yang terbagi.
+[Sampel unggah CTC-03](design-fixtures/nist-ctc03/README.md) menguji dua muka per datum pada drawing publik lain. [Catatan riset datum](docs/DATUM-RESEARCH.md) menjelaskan relasi AP242, perbedaan satuan pada pasangan file, dan pengujian muka bore yang terbagi.
 
-Folder `dist` siap disajikan dari static hosting dengan route `?view=design&lang=en`. Aplikasi menyimpan berkas di memori sesi dan menjalankan parser di browser. Arsip build mencakup pemberitahuan lisensi CAD dan PDF. Design Studio memakai label rekayasa berbahasa Inggris. Lihat [laporan implementasi](DESIGN-STUDIO-IMPLEMENTATION.md) dan [registri dataset](design-datasets.json).
+Folder `dist` siap disajikan dari static hosting dengan route `?view=design&lang=en`. Aplikasi menyimpan berkas di memori sesi dan menjalankan parser di browser. Arsip build mencakup pemberitahuan lisensi CAD dan PDF. Design Studio memakai label rekayasa berbahasa Inggris. Lihat [laporan implementasi](docs/DESIGN-STUDIO-IMPLEMENTATION.md) dan [registri dataset](src/design/design-datasets.json).
 
 Di **Benchmark case → Complex GD&T studies**, pilih **DI-51** blok mesin, **DI-52** cylinder head, atau **DI-45** rangka las. Setelah memuat kasus, buka **Sheet 2 · GD&T and datums**. Klik teks requirement untuk menyorot face model dan melihat urutan datum pada inspector. **Download PDF** dan **Download STEP** menyimpan pasangan sintetis untuk diperiksa di luar aplikasi.
 
 ## Manufacturing Review · P0
 
-Di Design Studio, muat **DI-01** atau **DI-12**, tinjau persyaratan, lalu pilih **Approve design snapshot** dan **Send review to Manufacturing Review**. Gunakan **Baseline** dan **Candidate** untuk melihat replay stok, waktu, listrik, dan gate yang menggunakan event yang sama. Pilih **Obstructed envelope** untuk melihat alasan penolakan, lalu gunakan **Export manufacturing review** untuk menyimpan laporan JSON. Detail pengujian dan batas cakupan ada di [laporan implementasi](MANUFACTURING-REVIEW-IMPLEMENTATION.md).
+Di Design Studio, muat **DI-01** atau **DI-12**, tinjau persyaratan, lalu pilih **Approve design snapshot** dan **Send review to Manufacturing Review**. Gunakan **Baseline** dan **Candidate** untuk melihat replay stok, waktu, listrik, dan gate yang menggunakan event yang sama. Pilih **Obstructed envelope** untuk melihat alasan penolakan, lalu gunakan **Export manufacturing review** untuk menyimpan laporan JSON. Detail pengujian dan batas cakupan ada di [laporan implementasi](docs/MANUFACTURING-REVIEW-IMPLEMENTATION.md).
 
 ## Layar muat dan bahasa
 
