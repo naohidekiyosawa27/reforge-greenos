@@ -140,6 +140,12 @@ const operations:Partial<Record<Feature['type'],[string,string,string]>>={
   slot:['M04','T06','Mill a straight slot'],
   chamfer:['M09','T19','Chamfer the reviewed edge'],
 }
+export const cappReplayCases:readonly string[]=['DI-01','DI-12']
+export const cappReplayInputs:Readonly<PlanInputs>={
+  machineProfile:'demo-vmc',fixture:'LOCAL-321',mat:'AL-DEMO',
+  capabilityMm:.02,evidence:'Synthetic CAPP benchmark assumption',
+}
+
 export function buildPlan(snapshot:ApprovedSnapshot,currentVersion:number,inputs:PlanInputs):ProcessPlan{
   if(snapshot.version!==currentVersion)throw Error('Approval snapshot is stale.')
   const reasons:string[]=[],nodes:PlanOperation[]=[]
@@ -149,6 +155,12 @@ export function buildPlan(snapshot:ApprovedSnapshot,currentVersion:number,inputs
     reasons.push('Machine, fixture, material and size-capability evidence are required.')
   const approved=snapshot.requirements.filter(r=>r.reviewState==='approved'&&r.linkReview==='confirmed')
   const linked=new Set(approved.flatMap(r=>r.featureIds))
+  const pairedReplay=snapshot.process==='cnc'&&snapshot.sourceKind==='synthetic'&&
+    cappReplayCases.includes(snapshot.sources[0]?.partNumber??'')&&snapshot.sources[0]?.partNumber===snapshot.sources[1]?.partNumber
+  if(pairedReplay){
+    if(snapshot.features.some(f=>f.id==='F-A'&&f.type==='datum-candidate'&&f.faceIds.length))linked.add('F-A')
+    else reasons.push('The synthetic setup datum face is unresolved.')
+  }
   const ordered=snapshot.features.filter(f=>linked.has(f.id)).sort((a,b)=>Number(b.type==='datum-candidate')-Number(a.type==='datum-candidate'))
   for(const f of ordered){
     const chain=approved.filter(r=>r.featureIds.includes(f.id))

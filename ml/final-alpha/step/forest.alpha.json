@@ -1,0 +1,24 @@
+{
+  "modelId": "reforge-mfcad-planar-alpha-1",
+  "modelSha256": "8a2b4661dbb109b0e8236db891830ef12a9ba8acc878310c7e16e6fb9eeb0de5",
+  "forestSha256": "0f76cdd234c3fa96ed8fbf3e0124ff0b9244d979aa227c175d03b4cddf9c0e6c",
+  "threshold": 0.75,
+  "classes": [
+    "rectangular through slot",
+    "triangular through slot",
+    "rectangular passage",
+    "triangular passage",
+    "six-sided passage",
+    "rectangular through step",
+    "two-sided through step",
+    "slanted through step",
+    "rectangular blind step",
+    "triangular blind step",
+    "rectangular blind slot",
+    "rectangular pocket",
+    "triangular pocket",
+    "six-sided pocket",
+    "chamfer",
+    "stock face"
+  ]
+}

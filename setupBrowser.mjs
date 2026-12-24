@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
+import { resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { chromium, expect } from '@playwright/test'
 
-const entry = new URL('./Buka-GreenOS.html?view=setup', import.meta.url)
-const output = name => fileURLToPath(new URL(name, import.meta.url))
+const staticBuild=process.argv.includes('--static')
+const entry = new URL(staticBuild?'https://greenos.local.test/?view=setup':'./Buka-GreenOS.html?view=setup',import.meta.url)
 
 async function checkLayout(page) {
   const dimensions = await page.evaluate(() => ({
@@ -21,7 +22,7 @@ async function capture(page, name) {
     window.scrollTo(0, 0)
   })
   await checkLayout(page)
-  await page.screenshot({ path: output(`setup-${name}.png`), animations: 'disabled' })
+  await page.screenshot({ path: `setup-${name}.png`, animations: 'disabled' })
 }
 
 async function downloadJson(page, control) {
@@ -236,7 +237,7 @@ async function mobile(page) {
 async function runDevice(browser, name, viewport, exercise) {
   const mobile = name === 'mobile'
   const context = await browser.newContext({
-    viewport, isMobile: mobile, hasTouch: mobile, offline: true, acceptDownloads: true,
+    viewport, isMobile: mobile, hasTouch: mobile, offline: entry.protocol==='file:', acceptDownloads: true,
   })
   try {
     const page = await context.newPage()
@@ -244,12 +245,23 @@ async function runDevice(browser, name, viewport, exercise) {
     const errors = []
     page.on('pageerror', error => errors.push(error.message))
     page.on('request', request => {
-      if (/^https?:/i.test(request.url())) errors.push(`External request: ${request.url()}`)
+      if (/^https?:/i.test(request.url()) && new URL(request.url()).origin!==entry.origin)
+        errors.push(`External request: ${new URL(request.url()).origin}`)
     })
+    if(staticBuild){
+      const root=resolve(fileURLToPath(new URL('./dist/',import.meta.url)))
+      const headers=JSON.parse(await readFile(new URL('./hosting-headers.json',import.meta.url),'utf8'))
+      await context.route('**/*',route=>{
+        const url=new URL(route.request().url())
+        const target=resolve(root,'.'+(url.pathname==='/'?'/index.html':decodeURIComponent(url.pathname)))
+        if(url.origin!==entry.origin||!target.startsWith(root+sep))return route.abort()
+        return route.fulfill({path:target,headers})
+      })
+    }
     await page.goto(entry.href)
     await exercise(page)
     assert.deepEqual(errors, [], `${name} browser errors or external dependencies`)
-    console.log(`PASS ${name} offline SetupStudio`)
+    console.log(`PASS ${name} ${entry.protocol==='file:'?'offline':'static'} SetupStudio`)
   } finally {
     await context.close()
   }

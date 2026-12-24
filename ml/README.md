@@ -1,5 +1,11 @@
 # Offline ML baselines
 
+## Final offline Alpha model
+
+The [STEP Alpha 2 release report](final-alpha/STOCK-FRAME.md) describes the rotation-robust model used in Design Studio. The [original Alpha report](final-alpha/README.md) contains the baseline and separate GD&T benchmarks.
+
+The [curved-feature pilot](curved-cadsynth/README.md) covers three additional face classes offline with labeled CADSynth graphs. Its input schema and holdout differ from STEP Alpha 2.
+
 ## MFCAD planar machining-feature classification
 
 `mfcad_train.py` imports **MFCAD original**, distinct from the MFCAD++ candidate in the registry. The [pinned hducg release](https://github.com/hducg/MFCAD/tree/ef6d58a40164d5192666821ce98d0cc90e379fac) supplies the STEP files, the integer face identifiers and the labels. The [UV-Net MFCAD archive](https://github.com/AutodeskAILab/UV-Net#mfcad) supplies `split.json`. The [manifest](mfcad-run/manifest.json) gives both archive urls, revisions and SHA-256 hashes. [MFCAD license](mfcad-run/MFCAD-LICENSE.txt)

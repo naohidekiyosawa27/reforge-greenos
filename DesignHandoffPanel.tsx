@@ -1,6 +1,6 @@
 import {useInterfaceText} from './locale'
 import type {DesignHandoff} from './designContracts'
-export function DesignHandoffPanel({packet,tab,onBack}:{packet:DesignHandoff;tab:number;onBack:()=>void}){
+export function DesignHandoffPanel({packet,tab,onBack,onPrepare}:{packet:DesignHandoff;tab:number;onBack:()=>void;onPrepare?:()=>void}){
   const ui=useInterfaceText()
 
   const {snapshot,plan,stock}=packet
@@ -14,6 +14,9 @@ export function DesignHandoffPanel({packet,tab,onBack}:{packet:DesignHandoff;tab
       {plan.operations.map(op=><div className="row" key={op.id}>{op.id} · {op.capability}<b>{op.requires.join(', ')||'No prerequisite'}</b></div>)}</details>}
     {tab===6&&<div className="row">{ui("Energy estimate from design handoff")} <b>{ui("N/A · motion/event log required")}</b></div>}
     <p>{ui("Review context alongside the current workspace job.")}</p>
-    <button className="compact" onClick={onBack}>{ui("Return to Design Studio")}</button>
+    <div className="di-controls">
+      {onPrepare&&<button className="outline" onClick={onPrepare}>{ui("Prepare setup from CAPP")}</button>}
+      <button className="compact" onClick={onBack}>{ui("Return to Design Studio")}</button>
+    </div>
   </section>
 }

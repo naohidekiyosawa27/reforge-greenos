@@ -1,5 +1,6 @@
 import {parseDxf,sourceFile,stlModel,type WorkerInput,type WorkerResult} from './designImport'
 import {readStep,stepUnits} from './designKernel'
+import {reviewStepAlpha} from './designAlpha'
 
 self.onmessage=async({data}:MessageEvent<WorkerInput>)=>{
   try{
@@ -9,11 +10,13 @@ self.onmessage=async({data}:MessageEvent<WorkerInput>)=>{
     if(kind==='step'){
       const model=await readStep(bytes)
       const original=stepUnits(bytes)
+      model.stepAlpha=await reviewStepAlpha(new TextDecoder().decode(bytes),model,original.scale)
       source.originalUnits=original.unit
       source.outputUnits='mm';source.transform.scaleToMm=original.scale
       source.warnings=['Tessellation 0.035 mm linear deflection. No topology healing is performed by GreenOS.',
         'Kernel shape-validity and independent instance transforms are not exposed by this build.',
-        model.pmi.semantic==='datum-face-subset'?'Supported AP242 datum-face links are review candidates. Other semantic and graphical PMI are outside scope.'
+        model.pmi.semantic==='tolerance-face-subset'?'Supported AP242 tolerance and datum face links are review candidates.'
+        :model.pmi.semantic==='datum-face-subset'?'Supported AP242 datum-face links are review candidates. Other semantic and graphical PMI are outside scope.'
         :'No supported AP242 datum-face links. PMI token count is only a file-text indicator.']
       result={source,model}
     }else if(kind==='stl'){

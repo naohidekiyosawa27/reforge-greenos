@@ -1,0 +1,1172 @@
+[
+  {
+    "document": "part_0001/asme",
+    "split": "train",
+    "group": "2b5ea8ef-b234-f5cb-dcea-3983577b5ca9",
+    "source_row": 2,
+    "image": "samples/part_0001/asme.png",
+    "labels": "samples/part_0001/asme_labels.json",
+    "step": "samples/part_0001/model.step"
+  },
+  {
+    "document": "part_0001/iso",
+    "split": "train",
+    "group": "2b5ea8ef-b234-f5cb-dcea-3983577b5ca9",
+    "source_row": 2,
+    "image": "samples/part_0001/iso.png",
+    "labels": "samples/part_0001/iso_labels.json",
+    "step": "samples/part_0001/model.step"
+  },
+  {
+    "document": "part_0002/asme",
+    "split": "train",
+    "group": "6c5ebd7f-b816-5110-1ca6-14648d16a304",
+    "source_row": 3,
+    "image": "samples/part_0002/asme.png",
+    "labels": "samples/part_0002/asme_labels.json",
+    "step": "samples/part_0002/model.step"
+  },
+  {
+    "document": "part_0002/iso",
+    "split": "train",
+    "group": "6c5ebd7f-b816-5110-1ca6-14648d16a304",
+    "source_row": 3,
+    "image": "samples/part_0002/iso.png",
+    "labels": "samples/part_0002/iso_labels.json",
+    "step": "samples/part_0002/model.step"
+  },
+  {
+    "document": "part_0003/asme",
+    "split": "train",
+    "group": "94480bca-ddf0-03d3-f06c-e7c60f015c61",
+    "source_row": 4,
+    "image": "samples/part_0003/asme.png",
+    "labels": "samples/part_0003/asme_labels.json",
+    "step": "samples/part_0003/model.step"
+  },
+  {
+    "document": "part_0003/iso",
+    "split": "train",
+    "group": "94480bca-ddf0-03d3-f06c-e7c60f015c61",
+    "source_row": 4,
+    "image": "samples/part_0003/iso.png",
+    "labels": "samples/part_0003/iso_labels.json",
+    "step": "samples/part_0003/model.step"
+  },
+  {
+    "document": "part_0004/asme",
+    "split": "test",
+    "group": "9bc0ab0e-c89f-2b26-6de5-9fa764a91c78",
+    "source_row": 5,
+    "image": "samples/part_0004/asme.png",
+    "labels": "samples/part_0004/asme_labels.json",
+    "step": "samples/part_0004/model.step"
+  },
+  {
+    "document": "part_0004/iso",
+    "split": "test",
+    "group": "9bc0ab0e-c89f-2b26-6de5-9fa764a91c78",
+    "source_row": 5,
+    "image": "samples/part_0004/iso.png",
+    "labels": "samples/part_0004/iso_labels.json",
+    "step": "samples/part_0004/model.step"
+  },
+  {
+    "document": "part_0005/asme",
+    "split": "train",
+    "group": "147919dc-eaaf-2991-4335-893e0a6085a7",
+    "source_row": 6,
+    "image": "samples/part_0005/asme.png",
+    "labels": "samples/part_0005/asme_labels.json",
+    "step": "samples/part_0005/model.step"
+  },
+  {
+    "document": "part_0005/iso",
+    "split": "train",
+    "group": "147919dc-eaaf-2991-4335-893e0a6085a7",
+    "source_row": 6,
+    "image": "samples/part_0005/iso.png",
+    "labels": "samples/part_0005/iso_labels.json",
+    "step": "samples/part_0005/model.step"
+  },
+  {
+    "document": "part_0006/asme",
+    "split": "train",
+    "group": "f394288e-aaa3-6842-c83a-11198c114651",
+    "source_row": 7,
+    "image": "samples/part_0006/asme.png",
+    "labels": "samples/part_0006/asme_labels.json",
+    "step": "samples/part_0006/model.step"
+  },
+  {
+    "document": "part_0006/iso",
+    "split": "train",
+    "group": "f394288e-aaa3-6842-c83a-11198c114651",
+    "source_row": 7,
+    "image": "samples/part_0006/iso.png",
+    "labels": "samples/part_0006/iso_labels.json",
+    "step": "samples/part_0006/model.step"
+  },
+  {
+    "document": "part_0007/asme",
+    "split": "train",
+    "group": "c691d510-62b1-786d-6815-d0bbe5ece63c",
+    "source_row": 8,
+    "image": "samples/part_0007/asme.png",
+    "labels": "samples/part_0007/asme_labels.json",
+    "step": "samples/part_0007/model.step"
+  },
+  {
+    "document": "part_0007/iso",
+    "split": "train",
+    "group": "c691d510-62b1-786d-6815-d0bbe5ece63c",
+    "source_row": 8,
+    "image": "samples/part_0007/iso.png",
+    "labels": "samples/part_0007/iso_labels.json",
+    "step": "samples/part_0007/model.step"
+  },
+  {
+    "document": "part_0008/asme",
+    "split": "test",
+    "group": "15899cac-3f8d-0e28-f18e-060cf1b1fd83",
+    "source_row": 9,
+    "image": "samples/part_0008/asme.png",
+    "labels": "samples/part_0008/asme_labels.json",
+    "step": "samples/part_0008/model.step"
+  },
+  {
+    "document": "part_0008/iso",
+    "split": "test",
+    "group": "15899cac-3f8d-0e28-f18e-060cf1b1fd83",
+    "source_row": 9,
+    "image": "samples/part_0008/iso.png",
+    "labels": "samples/part_0008/iso_labels.json",
+    "step": "samples/part_0008/model.step"
+  },
+  {
+    "document": "part_0009/asme",
+    "split": "test",
+    "group": "5f80c83c-51a9-d03c-ed14-ff34061c9de7",
+    "source_row": 10,
+    "image": "samples/part_0009/asme.png",
+    "labels": "samples/part_0009/asme_labels.json",
+    "step": "samples/part_0009/model.step"
+  },
+  {
+    "document": "part_0009/iso",
+    "split": "test",
+    "group": "5f80c83c-51a9-d03c-ed14-ff34061c9de7",
+    "source_row": 10,
+    "image": "samples/part_0009/iso.png",
+    "labels": "samples/part_0009/iso_labels.json",
+    "step": "samples/part_0009/model.step"
+  },
+  {
+    "document": "part_0010/asme",
+    "split": "train",
+    "group": "ab59b0df-ee01-fb57-9f30-1f3b6248910c",
+    "source_row": 11,
+    "image": "samples/part_0010/asme.png",
+    "labels": "samples/part_0010/asme_labels.json",
+    "step": "samples/part_0010/model.step"
+  },
+  {
+    "document": "part_0010/iso",
+    "split": "train",
+    "group": "ab59b0df-ee01-fb57-9f30-1f3b6248910c",
+    "source_row": 11,
+    "image": "samples/part_0010/iso.png",
+    "labels": "samples/part_0010/iso_labels.json",
+    "step": "samples/part_0010/model.step"
+  },
+  {
+    "document": "part_0011/asme",
+    "split": "train",
+    "group": "b84ac6ec-0b38-5ac3-6ffc-9ad73d1075f9",
+    "source_row": 12,
+    "image": "samples/part_0011/asme.png",
+    "labels": "samples/part_0011/asme_labels.json",
+    "step": "samples/part_0011/model.step"
+  },
+  {
+    "document": "part_0011/iso",
+    "split": "train",
+    "group": "b84ac6ec-0b38-5ac3-6ffc-9ad73d1075f9",
+    "source_row": 12,
+    "image": "samples/part_0011/iso.png",
+    "labels": "samples/part_0011/iso_labels.json",
+    "step": "samples/part_0011/model.step"
+  },
+  {
+    "document": "part_0012/asme",
+    "split": "train",
+    "group": "715a4e72-092b-d79a-277e-42ff521cef71",
+    "source_row": 14,
+    "image": "samples/part_0012/asme.png",
+    "labels": "samples/part_0012/asme_labels.json",
+    "step": "samples/part_0012/model.step"
+  },
+  {
+    "document": "part_0012/iso",
+    "split": "train",
+    "group": "715a4e72-092b-d79a-277e-42ff521cef71",
+    "source_row": 14,
+    "image": "samples/part_0012/iso.png",
+    "labels": "samples/part_0012/iso_labels.json",
+    "step": "samples/part_0012/model.step"
+  },
+  {
+    "document": "part_0013/asme",
+    "split": "train",
+    "group": "46dc8753-7d12-33eb-7d47-9b5a8421deb9",
+    "source_row": 15,
+    "image": "samples/part_0013/asme.png",
+    "labels": "samples/part_0013/asme_labels.json",
+    "step": "samples/part_0013/model.step"
+  },
+  {
+    "document": "part_0013/iso",
+    "split": "train",
+    "group": "46dc8753-7d12-33eb-7d47-9b5a8421deb9",
+    "source_row": 15,
+    "image": "samples/part_0013/iso.png",
+    "labels": "samples/part_0013/iso_labels.json",
+    "step": "samples/part_0013/model.step"
+  },
+  {
+    "document": "part_0014/asme",
+    "split": "train",
+    "group": "648b1adc-9964-9e71-82a5-7a4ceeaf0db9",
+    "source_row": 17,
+    "image": "samples/part_0014/asme.png",
+    "labels": "samples/part_0014/asme_labels.json",
+    "step": "samples/part_0014/model.step"
+  },
+  {
+    "document": "part_0014/iso",
+    "split": "train",
+    "group": "648b1adc-9964-9e71-82a5-7a4ceeaf0db9",
+    "source_row": 17,
+    "image": "samples/part_0014/iso.png",
+    "labels": "samples/part_0014/iso_labels.json",
+    "step": "samples/part_0014/model.step"
+  },
+  {
+    "document": "part_0015/asme",
+    "split": "test",
+    "group": "9f663e7d-7492-4cc8-8e78-380ac5be500b",
+    "source_row": 19,
+    "image": "samples/part_0015/asme.png",
+    "labels": "samples/part_0015/asme_labels.json",
+    "step": "samples/part_0015/model.step"
+  },
+  {
+    "document": "part_0015/iso",
+    "split": "test",
+    "group": "9f663e7d-7492-4cc8-8e78-380ac5be500b",
+    "source_row": 19,
+    "image": "samples/part_0015/iso.png",
+    "labels": "samples/part_0015/iso_labels.json",
+    "step": "samples/part_0015/model.step"
+  },
+  {
+    "document": "part_0016/asme",
+    "split": "test",
+    "group": "b209b0ea-f88c-9402-e98d-14b835de0fc1",
+    "source_row": 20,
+    "image": "samples/part_0016/asme.png",
+    "labels": "samples/part_0016/asme_labels.json",
+    "step": "samples/part_0016/model.step"
+  },
+  {
+    "document": "part_0016/iso",
+    "split": "test",
+    "group": "b209b0ea-f88c-9402-e98d-14b835de0fc1",
+    "source_row": 20,
+    "image": "samples/part_0016/iso.png",
+    "labels": "samples/part_0016/iso_labels.json",
+    "step": "samples/part_0016/model.step"
+  },
+  {
+    "document": "part_0017/asme",
+    "split": "train",
+    "group": "7c52c1a7-2e1f-b155-e821-d684c343ca7b",
+    "source_row": 21,
+    "image": "samples/part_0017/asme.png",
+    "labels": "samples/part_0017/asme_labels.json",
+    "step": "samples/part_0017/model.step"
+  },
+  {
+    "document": "part_0017/iso",
+    "split": "train",
+    "group": "7c52c1a7-2e1f-b155-e821-d684c343ca7b",
+    "source_row": 21,
+    "image": "samples/part_0017/iso.png",
+    "labels": "samples/part_0017/iso_labels.json",
+    "step": "samples/part_0017/model.step"
+  },
+  {
+    "document": "part_0018/asme",
+    "split": "train",
+    "group": "a16e5ed5-1497-5414-709b-ec6c5a768b69",
+    "source_row": 22,
+    "image": "samples/part_0018/asme.png",
+    "labels": "samples/part_0018/asme_labels.json",
+    "step": "samples/part_0018/model.step"
+  },
+  {
+    "document": "part_0018/iso",
+    "split": "train",
+    "group": "a16e5ed5-1497-5414-709b-ec6c5a768b69",
+    "source_row": 22,
+    "image": "samples/part_0018/iso.png",
+    "labels": "samples/part_0018/iso_labels.json",
+    "step": "samples/part_0018/model.step"
+  },
+  {
+    "document": "part_0019/asme",
+    "split": "train",
+    "group": "8562152c-3c84-b0c7-e887-1975fe1a0c4e",
+    "source_row": 23,
+    "image": "samples/part_0019/asme.png",
+    "labels": "samples/part_0019/asme_labels.json",
+    "step": "samples/part_0019/model.step"
+  },
+  {
+    "document": "part_0019/iso",
+    "split": "train",
+    "group": "8562152c-3c84-b0c7-e887-1975fe1a0c4e",
+    "source_row": 23,
+    "image": "samples/part_0019/iso.png",
+    "labels": "samples/part_0019/iso_labels.json",
+    "step": "samples/part_0019/model.step"
+  },
+  {
+    "document": "part_0020/asme",
+    "split": "train",
+    "group": "b0c16861-fc8e-28c1-fc45-78cc150f92e8",
+    "source_row": 24,
+    "image": "samples/part_0020/asme.png",
+    "labels": "samples/part_0020/asme_labels.json",
+    "step": "samples/part_0020/model.step"
+  },
+  {
+    "document": "part_0020/iso",
+    "split": "train",
+    "group": "b0c16861-fc8e-28c1-fc45-78cc150f92e8",
+    "source_row": 24,
+    "image": "samples/part_0020/iso.png",
+    "labels": "samples/part_0020/iso_labels.json",
+    "step": "samples/part_0020/model.step"
+  },
+  {
+    "document": "part_0021/asme",
+    "split": "train",
+    "group": "ca8ac443-0284-9d83-4ef9-db3c9b930a47",
+    "source_row": 25,
+    "image": "samples/part_0021/asme.png",
+    "labels": "samples/part_0021/asme_labels.json",
+    "step": "samples/part_0021/model.step"
+  },
+  {
+    "document": "part_0021/iso",
+    "split": "train",
+    "group": "ca8ac443-0284-9d83-4ef9-db3c9b930a47",
+    "source_row": 25,
+    "image": "samples/part_0021/iso.png",
+    "labels": "samples/part_0021/iso_labels.json",
+    "step": "samples/part_0021/model.step"
+  },
+  {
+    "document": "part_0022/asme",
+    "split": "train",
+    "group": "9e2b61bb-7a22-dfc3-bab2-5d51a7c75736",
+    "source_row": 26,
+    "image": "samples/part_0022/asme.png",
+    "labels": "samples/part_0022/asme_labels.json",
+    "step": "samples/part_0022/model.step"
+  },
+  {
+    "document": "part_0022/iso",
+    "split": "train",
+    "group": "9e2b61bb-7a22-dfc3-bab2-5d51a7c75736",
+    "source_row": 26,
+    "image": "samples/part_0022/iso.png",
+    "labels": "samples/part_0022/iso_labels.json",
+    "step": "samples/part_0022/model.step"
+  },
+  {
+    "document": "part_0023/asme",
+    "split": "test",
+    "group": "3f05d179-9f5c-9206-86fd-0d20078597c0",
+    "source_row": 28,
+    "image": "samples/part_0023/asme.png",
+    "labels": "samples/part_0023/asme_labels.json",
+    "step": "samples/part_0023/model.step"
+  },
+  {
+    "document": "part_0023/iso",
+    "split": "test",
+    "group": "3f05d179-9f5c-9206-86fd-0d20078597c0",
+    "source_row": 28,
+    "image": "samples/part_0023/iso.png",
+    "labels": "samples/part_0023/iso_labels.json",
+    "step": "samples/part_0023/model.step"
+  },
+  {
+    "document": "part_0024/asme",
+    "split": "test",
+    "group": "e7b057a8-03c2-5b83-99b5-2cce0bb055c5",
+    "source_row": 29,
+    "image": "samples/part_0024/asme.png",
+    "labels": "samples/part_0024/asme_labels.json",
+    "step": "samples/part_0024/model.step"
+  },
+  {
+    "document": "part_0024/iso",
+    "split": "test",
+    "group": "e7b057a8-03c2-5b83-99b5-2cce0bb055c5",
+    "source_row": 29,
+    "image": "samples/part_0024/iso.png",
+    "labels": "samples/part_0024/iso_labels.json",
+    "step": "samples/part_0024/model.step"
+  },
+  {
+    "document": "part_0025/asme",
+    "split": "test",
+    "group": "f1192822-e9e0-6a8a-70ff-95fce5cb0b00",
+    "source_row": 30,
+    "image": "samples/part_0025/asme.png",
+    "labels": "samples/part_0025/asme_labels.json",
+    "step": "samples/part_0025/model.step"
+  },
+  {
+    "document": "part_0025/iso",
+    "split": "test",
+    "group": "f1192822-e9e0-6a8a-70ff-95fce5cb0b00",
+    "source_row": 30,
+    "image": "samples/part_0025/iso.png",
+    "labels": "samples/part_0025/iso_labels.json",
+    "step": "samples/part_0025/model.step"
+  },
+  {
+    "document": "part_0026/asme",
+    "split": "train",
+    "group": "40492ad6-6db8-0ef2-814a-a2a10041f8b5",
+    "source_row": 31,
+    "image": "samples/part_0026/asme.png",
+    "labels": "samples/part_0026/asme_labels.json",
+    "step": "samples/part_0026/model.step"
+  },
+  {
+    "document": "part_0026/iso",
+    "split": "train",
+    "group": "40492ad6-6db8-0ef2-814a-a2a10041f8b5",
+    "source_row": 31,
+    "image": "samples/part_0026/iso.png",
+    "labels": "samples/part_0026/iso_labels.json",
+    "step": "samples/part_0026/model.step"
+  },
+  {
+    "document": "part_0027/asme",
+    "split": "train",
+    "group": "a84e66dd-d9ff-4e9d-4fac-dc8f4778f76a",
+    "source_row": 32,
+    "image": "samples/part_0027/asme.png",
+    "labels": "samples/part_0027/asme_labels.json",
+    "step": "samples/part_0027/model.step"
+  },
+  {
+    "document": "part_0027/iso",
+    "split": "train",
+    "group": "a84e66dd-d9ff-4e9d-4fac-dc8f4778f76a",
+    "source_row": 32,
+    "image": "samples/part_0027/iso.png",
+    "labels": "samples/part_0027/iso_labels.json",
+    "step": "samples/part_0027/model.step"
+  },
+  {
+    "document": "part_0028/asme",
+    "split": "train",
+    "group": "8eb5f8b7-252c-ebfc-46e1-c542c99b5203",
+    "source_row": 33,
+    "image": "samples/part_0028/asme.png",
+    "labels": "samples/part_0028/asme_labels.json",
+    "step": "samples/part_0028/model.step"
+  },
+  {
+    "document": "part_0028/iso",
+    "split": "train",
+    "group": "8eb5f8b7-252c-ebfc-46e1-c542c99b5203",
+    "source_row": 33,
+    "image": "samples/part_0028/iso.png",
+    "labels": "samples/part_0028/iso_labels.json",
+    "step": "samples/part_0028/model.step"
+  },
+  {
+    "document": "part_0029/asme",
+    "split": "train",
+    "group": "8c2ba481-e368-0513-9338-4eab1e62669c",
+    "source_row": 34,
+    "image": "samples/part_0029/asme.png",
+    "labels": "samples/part_0029/asme_labels.json",
+    "step": "samples/part_0029/model.step"
+  },
+  {
+    "document": "part_0029/iso",
+    "split": "train",
+    "group": "8c2ba481-e368-0513-9338-4eab1e62669c",
+    "source_row": 34,
+    "image": "samples/part_0029/iso.png",
+    "labels": "samples/part_0029/iso_labels.json",
+    "step": "samples/part_0029/model.step"
+  },
+  {
+    "document": "part_0030/asme",
+    "split": "train",
+    "group": "813b4371-f6c2-8811-038c-363912694c76",
+    "source_row": 35,
+    "image": "samples/part_0030/asme.png",
+    "labels": "samples/part_0030/asme_labels.json",
+    "step": "samples/part_0030/model.step"
+  },
+  {
+    "document": "part_0030/iso",
+    "split": "train",
+    "group": "813b4371-f6c2-8811-038c-363912694c76",
+    "source_row": 35,
+    "image": "samples/part_0030/iso.png",
+    "labels": "samples/part_0030/iso_labels.json",
+    "step": "samples/part_0030/model.step"
+  },
+  {
+    "document": "part_0031/asme",
+    "split": "train",
+    "group": "541418e8-28a6-c407-782c-c38833eda9a4",
+    "source_row": 38,
+    "image": "samples/part_0031/asme.png",
+    "labels": "samples/part_0031/asme_labels.json",
+    "step": "samples/part_0031/model.step"
+  },
+  {
+    "document": "part_0031/iso",
+    "split": "train",
+    "group": "541418e8-28a6-c407-782c-c38833eda9a4",
+    "source_row": 38,
+    "image": "samples/part_0031/iso.png",
+    "labels": "samples/part_0031/iso_labels.json",
+    "step": "samples/part_0031/model.step"
+  },
+  {
+    "document": "part_0032/asme",
+    "split": "train",
+    "group": "7390a988-e608-8fc4-915c-f5ecf8434d1c",
+    "source_row": 39,
+    "image": "samples/part_0032/asme.png",
+    "labels": "samples/part_0032/asme_labels.json",
+    "step": "samples/part_0032/model.step"
+  },
+  {
+    "document": "part_0032/iso",
+    "split": "train",
+    "group": "7390a988-e608-8fc4-915c-f5ecf8434d1c",
+    "source_row": 39,
+    "image": "samples/part_0032/iso.png",
+    "labels": "samples/part_0032/iso_labels.json",
+    "step": "samples/part_0032/model.step"
+  },
+  {
+    "document": "part_0033/asme",
+    "split": "train",
+    "group": "183086a5-ebdc-6039-79da-115dca210401",
+    "source_row": 43,
+    "image": "samples/part_0033/asme.png",
+    "labels": "samples/part_0033/asme_labels.json",
+    "step": "samples/part_0033/model.step"
+  },
+  {
+    "document": "part_0033/iso",
+    "split": "train",
+    "group": "183086a5-ebdc-6039-79da-115dca210401",
+    "source_row": 43,
+    "image": "samples/part_0033/iso.png",
+    "labels": "samples/part_0033/iso_labels.json",
+    "step": "samples/part_0033/model.step"
+  },
+  {
+    "document": "part_0034/asme",
+    "split": "train",
+    "group": "7cdf03a7-635e-fbb0-93fd-ecb3546e91b7",
+    "source_row": 44,
+    "image": "samples/part_0034/asme.png",
+    "labels": "samples/part_0034/asme_labels.json",
+    "step": "samples/part_0034/model.step"
+  },
+  {
+    "document": "part_0034/iso",
+    "split": "train",
+    "group": "7cdf03a7-635e-fbb0-93fd-ecb3546e91b7",
+    "source_row": 44,
+    "image": "samples/part_0034/iso.png",
+    "labels": "samples/part_0034/iso_labels.json",
+    "step": "samples/part_0034/model.step"
+  },
+  {
+    "document": "part_0035/asme",
+    "split": "test",
+    "group": "81365097-a772-9280-81a4-29a29a20fd1a",
+    "source_row": 45,
+    "image": "samples/part_0035/asme.png",
+    "labels": "samples/part_0035/asme_labels.json",
+    "step": "samples/part_0035/model.step"
+  },
+  {
+    "document": "part_0035/iso",
+    "split": "test",
+    "group": "81365097-a772-9280-81a4-29a29a20fd1a",
+    "source_row": 45,
+    "image": "samples/part_0035/iso.png",
+    "labels": "samples/part_0035/iso_labels.json",
+    "step": "samples/part_0035/model.step"
+  },
+  {
+    "document": "part_0036/asme",
+    "split": "train",
+    "group": "7ea1a2de-0bf6-e21a-7dd0-575c1ee73482",
+    "source_row": 46,
+    "image": "samples/part_0036/asme.png",
+    "labels": "samples/part_0036/asme_labels.json",
+    "step": "samples/part_0036/model.step"
+  },
+  {
+    "document": "part_0036/iso",
+    "split": "train",
+    "group": "7ea1a2de-0bf6-e21a-7dd0-575c1ee73482",
+    "source_row": 46,
+    "image": "samples/part_0036/iso.png",
+    "labels": "samples/part_0036/iso_labels.json",
+    "step": "samples/part_0036/model.step"
+  },
+  {
+    "document": "part_0037/asme",
+    "split": "train",
+    "group": "944355ff-8eb5-9f56-5e3b-e13f2e1c84f4",
+    "source_row": 47,
+    "image": "samples/part_0037/asme.png",
+    "labels": "samples/part_0037/asme_labels.json",
+    "step": "samples/part_0037/model.step"
+  },
+  {
+    "document": "part_0037/iso",
+    "split": "train",
+    "group": "944355ff-8eb5-9f56-5e3b-e13f2e1c84f4",
+    "source_row": 47,
+    "image": "samples/part_0037/iso.png",
+    "labels": "samples/part_0037/iso_labels.json",
+    "step": "samples/part_0037/model.step"
+  },
+  {
+    "document": "part_0038/asme",
+    "split": "train",
+    "group": "7f49ef9e-f8e8-1a02-85fb-49718ca7e14b",
+    "source_row": 48,
+    "image": "samples/part_0038/asme.png",
+    "labels": "samples/part_0038/asme_labels.json",
+    "step": "samples/part_0038/model.step"
+  },
+  {
+    "document": "part_0038/iso",
+    "split": "train",
+    "group": "7f49ef9e-f8e8-1a02-85fb-49718ca7e14b",
+    "source_row": 48,
+    "image": "samples/part_0038/iso.png",
+    "labels": "samples/part_0038/iso_labels.json",
+    "step": "samples/part_0038/model.step"
+  },
+  {
+    "document": "part_0039/asme",
+    "split": "train",
+    "group": "e166fa07-6c2c-88c2-4163-f3d4edca3aeb",
+    "source_row": 49,
+    "image": "samples/part_0039/asme.png",
+    "labels": "samples/part_0039/asme_labels.json",
+    "step": "samples/part_0039/model.step"
+  },
+  {
+    "document": "part_0039/iso",
+    "split": "train",
+    "group": "e166fa07-6c2c-88c2-4163-f3d4edca3aeb",
+    "source_row": 49,
+    "image": "samples/part_0039/iso.png",
+    "labels": "samples/part_0039/iso_labels.json",
+    "step": "samples/part_0039/model.step"
+  },
+  {
+    "document": "part_0040/asme",
+    "split": "train",
+    "group": "d64c0c12-f795-5d59-3703-caaf45882361",
+    "source_row": 54,
+    "image": "samples/part_0040/asme.png",
+    "labels": "samples/part_0040/asme_labels.json",
+    "step": "samples/part_0040/model.step"
+  },
+  {
+    "document": "part_0040/iso",
+    "split": "train",
+    "group": "d64c0c12-f795-5d59-3703-caaf45882361",
+    "source_row": 54,
+    "image": "samples/part_0040/iso.png",
+    "labels": "samples/part_0040/iso_labels.json",
+    "step": "samples/part_0040/model.step"
+  },
+  {
+    "document": "part_0041/asme",
+    "split": "train",
+    "group": "9097292b-4233-f4dd-9034-61f06fbff19a",
+    "source_row": 59,
+    "image": "samples/part_0041/asme.png",
+    "labels": "samples/part_0041/asme_labels.json",
+    "step": "samples/part_0041/model.step"
+  },
+  {
+    "document": "part_0041/iso",
+    "split": "train",
+    "group": "9097292b-4233-f4dd-9034-61f06fbff19a",
+    "source_row": 59,
+    "image": "samples/part_0041/iso.png",
+    "labels": "samples/part_0041/iso_labels.json",
+    "step": "samples/part_0041/model.step"
+  },
+  {
+    "document": "part_0042/asme",
+    "split": "train",
+    "group": "42a0d22d-0c9b-32c1-0004-c12a737c4ab7",
+    "source_row": 60,
+    "image": "samples/part_0042/asme.png",
+    "labels": "samples/part_0042/asme_labels.json",
+    "step": "samples/part_0042/model.step"
+  },
+  {
+    "document": "part_0042/iso",
+    "split": "train",
+    "group": "42a0d22d-0c9b-32c1-0004-c12a737c4ab7",
+    "source_row": 60,
+    "image": "samples/part_0042/iso.png",
+    "labels": "samples/part_0042/iso_labels.json",
+    "step": "samples/part_0042/model.step"
+  },
+  {
+    "document": "part_0043/asme",
+    "split": "train",
+    "group": "1558f10e-8753-9e36-2599-fe380d595177",
+    "source_row": 62,
+    "image": "samples/part_0043/asme.png",
+    "labels": "samples/part_0043/asme_labels.json",
+    "step": "samples/part_0043/model.step"
+  },
+  {
+    "document": "part_0043/iso",
+    "split": "train",
+    "group": "1558f10e-8753-9e36-2599-fe380d595177",
+    "source_row": 62,
+    "image": "samples/part_0043/iso.png",
+    "labels": "samples/part_0043/iso_labels.json",
+    "step": "samples/part_0043/model.step"
+  },
+  {
+    "document": "part_0044/asme",
+    "split": "test",
+    "group": "c29c9282-0f7c-944b-3fff-17ffd646b7bd",
+    "source_row": 63,
+    "image": "samples/part_0044/asme.png",
+    "labels": "samples/part_0044/asme_labels.json",
+    "step": "samples/part_0044/model.step"
+  },
+  {
+    "document": "part_0044/iso",
+    "split": "test",
+    "group": "c29c9282-0f7c-944b-3fff-17ffd646b7bd",
+    "source_row": 63,
+    "image": "samples/part_0044/iso.png",
+    "labels": "samples/part_0044/iso_labels.json",
+    "step": "samples/part_0044/model.step"
+  },
+  {
+    "document": "part_0045/asme",
+    "split": "train",
+    "group": "92d9bcf2-0ef9-238f-00b9-7fcf8e07d965",
+    "source_row": 66,
+    "image": "samples/part_0045/asme.png",
+    "labels": "samples/part_0045/asme_labels.json",
+    "step": "samples/part_0045/model.step"
+  },
+  {
+    "document": "part_0045/iso",
+    "split": "train",
+    "group": "92d9bcf2-0ef9-238f-00b9-7fcf8e07d965",
+    "source_row": 66,
+    "image": "samples/part_0045/iso.png",
+    "labels": "samples/part_0045/iso_labels.json",
+    "step": "samples/part_0045/model.step"
+  },
+  {
+    "document": "part_0046/asme",
+    "split": "train",
+    "group": "25c1f652-46ae-9732-891b-e677db8ce7f3",
+    "source_row": 68,
+    "image": "samples/part_0046/asme.png",
+    "labels": "samples/part_0046/asme_labels.json",
+    "step": "samples/part_0046/model.step"
+  },
+  {
+    "document": "part_0046/iso",
+    "split": "train",
+    "group": "25c1f652-46ae-9732-891b-e677db8ce7f3",
+    "source_row": 68,
+    "image": "samples/part_0046/iso.png",
+    "labels": "samples/part_0046/iso_labels.json",
+    "step": "samples/part_0046/model.step"
+  },
+  {
+    "document": "part_0047/asme",
+    "split": "test",
+    "group": "74bef81d-f56a-52d7-936a-b3606c95cda7",
+    "source_row": 72,
+    "image": "samples/part_0047/asme.png",
+    "labels": "samples/part_0047/asme_labels.json",
+    "step": "samples/part_0047/model.step"
+  },
+  {
+    "document": "part_0047/iso",
+    "split": "test",
+    "group": "74bef81d-f56a-52d7-936a-b3606c95cda7",
+    "source_row": 72,
+    "image": "samples/part_0047/iso.png",
+    "labels": "samples/part_0047/iso_labels.json",
+    "step": "samples/part_0047/model.step"
+  },
+  {
+    "document": "part_0048/asme",
+    "split": "train",
+    "group": "6e7f82ef-9d22-2364-1a2a-4633fedc2477",
+    "source_row": 73,
+    "image": "samples/part_0048/asme.png",
+    "labels": "samples/part_0048/asme_labels.json",
+    "step": "samples/part_0048/model.step"
+  },
+  {
+    "document": "part_0048/iso",
+    "split": "train",
+    "group": "6e7f82ef-9d22-2364-1a2a-4633fedc2477",
+    "source_row": 73,
+    "image": "samples/part_0048/iso.png",
+    "labels": "samples/part_0048/iso_labels.json",
+    "step": "samples/part_0048/model.step"
+  },
+  {
+    "document": "part_0049/asme",
+    "split": "test",
+    "group": "fdd96e7d-7f10-f1bd-30df-23a9858f50bd",
+    "source_row": 74,
+    "image": "samples/part_0049/asme.png",
+    "labels": "samples/part_0049/asme_labels.json",
+    "step": "samples/part_0049/model.step"
+  },
+  {
+    "document": "part_0049/iso",
+    "split": "test",
+    "group": "fdd96e7d-7f10-f1bd-30df-23a9858f50bd",
+    "source_row": 74,
+    "image": "samples/part_0049/iso.png",
+    "labels": "samples/part_0049/iso_labels.json",
+    "step": "samples/part_0049/model.step"
+  },
+  {
+    "document": "part_0050/asme",
+    "split": "test",
+    "group": "f3ed5216-feaf-df98-9d9e-61da7f9714bb",
+    "source_row": 76,
+    "image": "samples/part_0050/asme.png",
+    "labels": "samples/part_0050/asme_labels.json",
+    "step": "samples/part_0050/model.step"
+  },
+  {
+    "document": "part_0050/iso",
+    "split": "test",
+    "group": "f3ed5216-feaf-df98-9d9e-61da7f9714bb",
+    "source_row": 76,
+    "image": "samples/part_0050/iso.png",
+    "labels": "samples/part_0050/iso_labels.json",
+    "step": "samples/part_0050/model.step"
+  },
+  {
+    "document": "part_0051/asme",
+    "split": "train",
+    "group": "87d9bb54-8ac4-3a1f-61dd-ce0c8f8cecd6",
+    "source_row": 77,
+    "image": "samples/part_0051/asme.png",
+    "labels": "samples/part_0051/asme_labels.json",
+    "step": "samples/part_0051/model.step"
+  },
+  {
+    "document": "part_0051/iso",
+    "split": "train",
+    "group": "87d9bb54-8ac4-3a1f-61dd-ce0c8f8cecd6",
+    "source_row": 77,
+    "image": "samples/part_0051/iso.png",
+    "labels": "samples/part_0051/iso_labels.json",
+    "step": "samples/part_0051/model.step"
+  },
+  {
+    "document": "part_0052/asme",
+    "split": "train",
+    "group": "2ae334b2-d980-2390-71b8-f39cb6dc2739",
+    "source_row": 78,
+    "image": "samples/part_0052/asme.png",
+    "labels": "samples/part_0052/asme_labels.json",
+    "step": "samples/part_0052/model.step"
+  },
+  {
+    "document": "part_0052/iso",
+    "split": "train",
+    "group": "2ae334b2-d980-2390-71b8-f39cb6dc2739",
+    "source_row": 78,
+    "image": "samples/part_0052/iso.png",
+    "labels": "samples/part_0052/iso_labels.json",
+    "step": "samples/part_0052/model.step"
+  },
+  {
+    "document": "part_0053/asme",
+    "split": "train",
+    "group": "011e6971-524a-0fce-fcdc-2e63e650c7e8",
+    "source_row": 79,
+    "image": "samples/part_0053/asme.png",
+    "labels": "samples/part_0053/asme_labels.json",
+    "step": "samples/part_0053/model.step"
+  },
+  {
+    "document": "part_0053/iso",
+    "split": "train",
+    "group": "011e6971-524a-0fce-fcdc-2e63e650c7e8",
+    "source_row": 79,
+    "image": "samples/part_0053/iso.png",
+    "labels": "samples/part_0053/iso_labels.json",
+    "step": "samples/part_0053/model.step"
+  },
+  {
+    "document": "part_0054/asme",
+    "split": "train",
+    "group": "befa3a77-2c4e-c83f-4b0b-6f6525cdd089",
+    "source_row": 80,
+    "image": "samples/part_0054/asme.png",
+    "labels": "samples/part_0054/asme_labels.json",
+    "step": "samples/part_0054/model.step"
+  },
+  {
+    "document": "part_0054/iso",
+    "split": "train",
+    "group": "befa3a77-2c4e-c83f-4b0b-6f6525cdd089",
+    "source_row": 80,
+    "image": "samples/part_0054/iso.png",
+    "labels": "samples/part_0054/iso_labels.json",
+    "step": "samples/part_0054/model.step"
+  },
+  {
+    "document": "part_0055/asme",
+    "split": "train",
+    "group": "b80fa39e-df6b-8b41-306b-03e6eda7e150",
+    "source_row": 81,
+    "image": "samples/part_0055/asme.png",
+    "labels": "samples/part_0055/asme_labels.json",
+    "step": "samples/part_0055/model.step"
+  },
+  {
+    "document": "part_0055/iso",
+    "split": "train",
+    "group": "b80fa39e-df6b-8b41-306b-03e6eda7e150",
+    "source_row": 81,
+    "image": "samples/part_0055/iso.png",
+    "labels": "samples/part_0055/iso_labels.json",
+    "step": "samples/part_0055/model.step"
+  },
+  {
+    "document": "part_0056/asme",
+    "split": "train",
+    "group": "acf50afa-40ae-7442-ea89-6d05da4a9eb3",
+    "source_row": 83,
+    "image": "samples/part_0056/asme.png",
+    "labels": "samples/part_0056/asme_labels.json",
+    "step": "samples/part_0056/model.step"
+  },
+  {
+    "document": "part_0056/iso",
+    "split": "train",
+    "group": "acf50afa-40ae-7442-ea89-6d05da4a9eb3",
+    "source_row": 83,
+    "image": "samples/part_0056/iso.png",
+    "labels": "samples/part_0056/iso_labels.json",
+    "step": "samples/part_0056/model.step"
+  },
+  {
+    "document": "part_0057/asme",
+    "split": "train",
+    "group": "d63b248c-823c-f38e-f1e4-4bd0cae47eab",
+    "source_row": 84,
+    "image": "samples/part_0057/asme.png",
+    "labels": "samples/part_0057/asme_labels.json",
+    "step": "samples/part_0057/model.step"
+  },
+  {
+    "document": "part_0057/iso",
+    "split": "train",
+    "group": "d63b248c-823c-f38e-f1e4-4bd0cae47eab",
+    "source_row": 84,
+    "image": "samples/part_0057/iso.png",
+    "labels": "samples/part_0057/iso_labels.json",
+    "step": "samples/part_0057/model.step"
+  },
+  {
+    "document": "part_0058/asme",
+    "split": "train",
+    "group": "64fe0709-77cc-f545-fbc0-5fdecddb9e88",
+    "source_row": 85,
+    "image": "samples/part_0058/asme.png",
+    "labels": "samples/part_0058/asme_labels.json",
+    "step": "samples/part_0058/model.step"
+  },
+  {
+    "document": "part_0058/iso",
+    "split": "train",
+    "group": "64fe0709-77cc-f545-fbc0-5fdecddb9e88",
+    "source_row": 85,
+    "image": "samples/part_0058/iso.png",
+    "labels": "samples/part_0058/iso_labels.json",
+    "step": "samples/part_0058/model.step"
+  },
+  {
+    "document": "part_0059/asme",
+    "split": "train",
+    "group": "6bd6e6b2-d7d0-4630-4d65-496e7588d0e5",
+    "source_row": 89,
+    "image": "samples/part_0059/asme.png",
+    "labels": "samples/part_0059/asme_labels.json",
+    "step": "samples/part_0059/model.step"
+  },
+  {
+    "document": "part_0059/iso",
+    "split": "train",
+    "group": "6bd6e6b2-d7d0-4630-4d65-496e7588d0e5",
+    "source_row": 89,
+    "image": "samples/part_0059/iso.png",
+    "labels": "samples/part_0059/iso_labels.json",
+    "step": "samples/part_0059/model.step"
+  },
+  {
+    "document": "part_0060/asme",
+    "split": "train",
+    "group": "8462c842-622f-b4de-244c-a6092f654edd",
+    "source_row": 90,
+    "image": "samples/part_0060/asme.png",
+    "labels": "samples/part_0060/asme_labels.json",
+    "step": "samples/part_0060/model.step"
+  },
+  {
+    "document": "part_0060/iso",
+    "split": "train",
+    "group": "8462c842-622f-b4de-244c-a6092f654edd",
+    "source_row": 90,
+    "image": "samples/part_0060/iso.png",
+    "labels": "samples/part_0060/iso_labels.json",
+    "step": "samples/part_0060/model.step"
+  },
+  {
+    "document": "part_0061/asme",
+    "split": "train",
+    "group": "6332eaf5-2393-fd41-1699-4343ce4e62db",
+    "source_row": 91,
+    "image": "samples/part_0061/asme.png",
+    "labels": "samples/part_0061/asme_labels.json",
+    "step": "samples/part_0061/model.step"
+  },
+  {
+    "document": "part_0061/iso",
+    "split": "train",
+    "group": "6332eaf5-2393-fd41-1699-4343ce4e62db",
+    "source_row": 91,
+    "image": "samples/part_0061/iso.png",
+    "labels": "samples/part_0061/iso_labels.json",
+    "step": "samples/part_0061/model.step"
+  },
+  {
+    "document": "part_0062/asme",
+    "split": "train",
+    "group": "8c342556-89ee-e020-df8a-29ba00da5281",
+    "source_row": 93,
+    "image": "samples/part_0062/asme.png",
+    "labels": "samples/part_0062/asme_labels.json",
+    "step": "samples/part_0062/model.step"
+  },
+  {
+    "document": "part_0062/iso",
+    "split": "train",
+    "group": "8c342556-89ee-e020-df8a-29ba00da5281",
+    "source_row": 93,
+    "image": "samples/part_0062/iso.png",
+    "labels": "samples/part_0062/iso_labels.json",
+    "step": "samples/part_0062/model.step"
+  },
+  {
+    "document": "part_0063/asme",
+    "split": "train",
+    "group": "c779fb39-3c76-4a38-74b0-6337a06e61f1",
+    "source_row": 94,
+    "image": "samples/part_0063/asme.png",
+    "labels": "samples/part_0063/asme_labels.json",
+    "step": "samples/part_0063/model.step"
+  },
+  {
+    "document": "part_0063/iso",
+    "split": "train",
+    "group": "c779fb39-3c76-4a38-74b0-6337a06e61f1",
+    "source_row": 94,
+    "image": "samples/part_0063/iso.png",
+    "labels": "samples/part_0063/iso_labels.json",
+    "step": "samples/part_0063/model.step"
+  },
+  {
+    "document": "part_0064/asme",
+    "split": "train",
+    "group": "31456280-7b94-d926-1021-151323a49b51",
+    "source_row": 96,
+    "image": "samples/part_0064/asme.png",
+    "labels": "samples/part_0064/asme_labels.json",
+    "step": "samples/part_0064/model.step"
+  },
+  {
+    "document": "part_0064/iso",
+    "split": "train",
+    "group": "31456280-7b94-d926-1021-151323a49b51",
+    "source_row": 96,
+    "image": "samples/part_0064/iso.png",
+    "labels": "samples/part_0064/iso_labels.json",
+    "step": "samples/part_0064/model.step"
+  },
+  {
+    "document": "part_0065/asme",
+    "split": "train",
+    "group": "d262e53a-619c-557f-6ef7-e2f6fad5fc27",
+    "source_row": 98,
+    "image": "samples/part_0065/asme.png",
+    "labels": "samples/part_0065/asme_labels.json",
+    "step": "samples/part_0065/model.step"
+  },
+  {
+    "document": "part_0065/iso",
+    "split": "train",
+    "group": "d262e53a-619c-557f-6ef7-e2f6fad5fc27",
+    "source_row": 98,
+    "image": "samples/part_0065/iso.png",
+    "labels": "samples/part_0065/iso_labels.json",
+    "step": "samples/part_0065/model.step"
+  }
+]

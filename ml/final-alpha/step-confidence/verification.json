@@ -1,0 +1,1894 @@
+{
+  "policy": {
+    "schemaVersion": 1,
+    "policyId": "step-alpha-top-label-v1",
+    "modelId": "reforge-mfcad-planar-alpha-2",
+    "modelSha256": "7461c510fd8e080f31dfa31551e5d8e9e29bece4f69968589de990813ba7675b",
+    "forestSha256": "7b7cf747f9d42757602112985585556e5cbb4c9d831d29c2e2b9d0e83e950e79",
+    "features": [
+      "topProbabilityLogit",
+      "marginGap",
+      "softmaxEntropy",
+      "predictedClassOneHot"
+    ],
+    "coefficients": [
+      0.4776958586026164,
+      0.7059275073254332,
+      0.9547323966410509,
+      0.08058604263776806,
+      -2.119938266415402,
+      0.6687112574604943,
+      -0.7922001494727915,
+      -1.0830102124179104,
+      0.6014504565529954,
+      0.048727763673066464,
+      0.8368169292032454,
+      -0.5750593353350242,
+      0.13681958134765593,
+      0.5389981670411218,
+      0.27397397871289836,
+      0.6538335002353256,
+      0.16643716372438072,
+      0.2525083213486323,
+      0.312714321853975
+    ],
+    "intercept": -1.2237296328692924,
+    "minimumValidationAccuracy": 0.995,
+    "minimumCoverage": 0.9,
+    "threshold": 0.826
+  },
+  "corpusSha256": "f118db8c1c57c8795d254e5a69e057e595afafe434d4a550bcfe35df05d55219",
+  "partitions": {
+    "train": {
+      "models": 9277,
+      "faces": 209847,
+      "byClass": [
+        2927,
+        9605,
+        13077,
+        19859,
+        5778,
+        8508,
+        5630,
+        8010,
+        5318,
+        11356,
+        14025,
+        19705,
+        11556,
+        5244,
+        7860,
+        61389
+      ]
+    },
+    "validation": {
+      "models": 3090,
+      "faces": 70255,
+      "byClass": [
+        924,
+        2985,
+        4390,
+        6804,
+        1892,
+        2883,
+        1804,
+        2730,
+        1660,
+        3828,
+        4645,
+        6804,
+        3816,
+        1878,
+        2763,
+        20449
+      ]
+    },
+    "test": {
+      "models": 3094,
+      "faces": 69411,
+      "byClass": [
+        994,
+        3280,
+        4325,
+        6278,
+        1976,
+        3015,
+        1814,
+        2808,
+        1698,
+        3572,
+        4670,
+        6216,
+        3788,
+        1800,
+        2619,
+        20558
+      ]
+    }
+  },
+  "fitPartition": "validation only",
+  "scope": "Synthetic MFCAD planar benchmark. Two orientations of the same parts are dependent.",
+  "validation": {
+    "canonical": {
+      "baseline": {
+        "topLabelNLL": 0.041178864278873836,
+        "topLabelECE15": 0.0005535019940035022,
+        "topLabelBrier": 0.012559689208835103,
+        "reliability": [
+          {
+            "count": 0,
+            "scoreMinusAccuracy": null
+          },
+          {
+            "count": 0,
+            "scoreMinusAccuracy": null
+          },
+          {
+            "count": 0,
+            "scoreMinusAccuracy": null
+          },
+          {
+            "count": 0,
+            "scoreMinusAccuracy": null
+          },
+          {
+            "count": 0,
+            "scoreMinusAccuracy": null
+          },
+          {
+            "count": 2,
+            "scoreMinusAccuracy": 0.38532048475624125
+          },
+          {
+            "count": 6,
+            "scoreMinusAccuracy": 0.095218869550167
+          },
+          {
+            "count": 220,
+            "scoreMinusAccuracy": 0.01501408341331196
+          },
+          {
+            "count": 446,
+            "scoreMinusAccuracy": -0.0025894302923797053
+          },
+          {
+            "count": 477,
+            "scoreMinusAccuracy": 0.009537629077640468
+          },
+          {
+            "count": 577,
+            "scoreMinusAccuracy": 0.01702749061094875
+          },
+          {
+            "count": 654,
+            "scoreMinusAccuracy": -0.005343060982979141
+          },
+          {
+            "count": 866,
+            "scoreMinusAccuracy": 0.001368737111995951
+          },
+          {
+            "count": 1388,
+            "scoreMinusAccuracy": -0.0017503045402532454
+          },
+          {
+            "count": 65619,
+            "scoreMinusAccuracy": 0.00017682259809342262
+          }
+        ],
+        "macroF1": 0.9742185959001701,
+        "byPredictedClass": [
+          {
+            "classIndex": 0,
+            "faces": 924,
+            "accepted": 924,
+            "review": 0,
+            "wrongAccepted": 0,
+            "coverage": 1.0,
+            "accuracyAccepted": 1.0
+          },
+          {
+            "classIndex": 1,
+            "faces": 2994,
+            "accepted": 2990,
+            "review": 4,
+            "wrongAccepted": 5,
+            "coverage": 0.9986639946559787,
+            "accuracyAccepted": 0.9983277591973244
+          },
+          {
+            "classIndex": 2,
+            "faces": 4400,
+            "accepted": 4296,
+            "review": 104,
+            "wrongAccepted": 47,
+            "coverage": 0.9763636363636363,
+            "accuracyAccepted": 0.9890595903165735
+          },
+          {
+            "classIndex": 3,
+            "faces": 6805,
+            "accepted": 6804,
+            "review": 1,
+            "wrongAccepted": 1,
+            "coverage": 0.9998530492285085,
+            "accuracyAccepted": 0.9998530276308054
+          },
+          {
+            "classIndex": 4,
+            "faces": 1894,
+            "accepted": 1892,
+            "review": 2,
+            "wrongAccepted": 0,
+            "coverage": 0.9989440337909187,
+            "accuracyAccepted": 1.0
+          },
+          {
+            "classIndex": 5,
+            "faces": 2797,
+            "accepted": 2479,
+            "review": 318,
+            "wrongAccepted": 69,
+            "coverage": 0.8863067572398999,
+            "accuracyAccepted": 0.9721661960467931
+          },
+          {
+            "classIndex": 6,
+            "faces": 1849,
+            "accepted": 1610,
+            "review": 239,
+            "wrongAccepted": 94,
+            "coverage": 0.8707409410492158,
+            "accuracyAccepted": 0.9416149068322981
+          },
+          {
+            "classIndex": 7,
+            "faces": 2730,
+            "accepted": 2729,
+            "review": 1,
+            "wrongAccepted": 0,
+            "coverage": 0.9996336996336996,
+            "accuracyAccepted": 1.0
+          },
+          {
+            "classIndex": 8,
+            "faces": 1661,
+            "accepted": 1660,
+            "review": 1,
+            "wrongAccepted": 0,
+            "coverage": 0.9993979530403372,
+            "accuracyAccepted": 1.0
+          },
+          {
+            "classIndex": 9,
+            "faces": 3828,
+            "accepted": 3828,
+            "review": 0,
+            "wrongAccepted": 0,
+            "coverage": 1.0,
+            "accuracyAccepted": 1.0
+          },
+          {
+            "classIndex": 10,
+            "faces": 4650,
+            "accepted": 4486,
+            "review": 164,
+            "wrongAccepted": 58,
+            "coverage": 0.9647311827956989,
+            "accuracyAccepted": 0.9870708872046366
+          },
+          {
+            "classIndex": 11,
+            "faces": 6804,
+            "accepted": 6804,
+            "review": 0,
+            "wrongAccepted": 0,
+            "coverage": 1.0,
+            "accuracyAccepted": 1.0
+          },
+          {
+            "classIndex": 12,
+            "faces": 3679,
+            "accepted": 3092,
+            "review": 587,
+            "wrongAccepted": 89,
+            "coverage": 0.8404457733079641,
+            "accuracyAccepted": 0.9712160413971539
+          },
+          {
+            "classIndex": 13,
+            "faces": 1878,
+            "accepted": 1878,
+            "review": 0,
+            "wrongAccepted": 0,
+            "coverage": 1.0,
+            "accuracyAccepted": 1.0
+          },
+          {
+            "classIndex": 14,
+            "faces": 2913,
+            "accepted": 2458,
+            "review": 455,
+            "wrongAccepted": 150,
+            "coverage": 0.8438036388602815,
+            "accuracyAccepted": 0.9389747762408462
+          },
+          {
+            "classIndex": 15,
+            "faces": 20449,
+            "accepted": 20449,
+            "review": 0,
+            "wrongAccepted": 0,
+            "coverage": 1.0,
+            "accuracyAccepted": 1.0
+          }
+        ],
+        "faces": 70255,
+        "accepted": 68379,
+        "review": 1876,
+        "wrongAccepted": 513,
+        "coverage": 0.9732972742153584,
+        "accuracyAccepted": 0.9924976966612556
+      },
+      "candidate": {
+        "topLabelNLL": 0.04060327573197911,
+        "topLabelECE15": 0.0008570171008424528,
+        "topLabelBrier": 0.012433392319193028,
+        "reliability": [
+          {
+            "count": 0,
+            "scoreMinusAccuracy": null
+          },
+          {
+            "count": 3,
+            "scoreMinusAccuracy": 0.12760475635798788
+          },
+          {
+            "count": 0,
+            "scoreMinusAccuracy": null
+          },
+          {
+            "count": 1,
+            "scoreMinusAccuracy": 0.26359110841576805
+          },
+          {
+            "count": 1,
+            "scoreMinusAccuracy": -0.6713374004634213
+          },
+          {
+            "count": 22,
+            "scoreMinusAccuracy": 0.01786864357704876
+          },
+          {
+            "count": 101,
+            "scoreMinusAccuracy": 0.013251639363565508
+          },
+          {
+            "count": 205,
+            "scoreMinusAccuracy": -0.016721526917703403
+          },
+          {
+            "count": 402,
+            "scoreMinusAccuracy": -0.0045200267364799915
+          },
+          {
+            "count": 454,
+            "scoreMinusAccuracy": -0.019362350745355857
+          },
+          {
+            "count": 555,
+            "scoreMinusAccuracy": 0.020223397729270873
+          },
+          {
+            "count": 664,
+            "scoreMinusAccuracy": 0.011044615794130429
+          },
+          {
+            "count": 877,
+            "scoreMinusAccuracy": 0.003745705042412974
+          },
+          {
+            "count": 1402,
+            "scoreMinusAccuracy": -0.010987104959818786
+          },
+          {
+            "count": 65568,
+            "scoreMinusAccuracy": 8.965473706415337e-05
+          }
+        ],
+        "macroF1": 0.9742185959001701,
+        "byPredictedClass": [
+          {
+            "classIndex": 0,
+            "faces": 924,
+            "accepted": 924,
+            "review": 0,
+            "wrongAccepted": 0,
+            "coverage": 1.0,
+            "accuracyAccepted": 1.0
+          },
+          {
+            "classIndex": 1,
+            "faces": 2994,
+            "accepted": 2984,
+            "review": 10,
+            "wrongAccepted": 3,
+            "coverage": 0.9966599866399466,
+            "accuracyAccepted": 0.9989946380697051
+          },
+          {
+            "classIndex": 2,
+            "faces": 4400,
+            "accepted": 4277,
+            "review": 123,
+            "wrongAccepted": 43,
+            "coverage": 0.9720454545454545,
+            "accuracyAccepted": 0.9899462239887772
+          },
+          {
+            "classIndex": 3,
+            "faces": 6805,
+            "accepted": 6803,
+            "review": 2,
+            "wrongAccepted": 0,
+            "coverage": 0.9997060984570169,
+            "accuracyAccepted": 1.0
+          },
+          {
+            "classIndex": 4,
+            "faces": 1894,
+            "accepted": 1892,
+            "review": 2,
+            "wrongAccepted": 0,
+            "coverage": 0.9989440337909187,
+            "accuracyAccepted": 1.0
+          },
+          {
+            "classIndex": 5,
+            "faces": 2797,
+            "accepted": 2375,
+            "review": 422,
+            "wrongAccepted": 53,
+            "coverage": 0.8491240614944583,
+            "accuracyAccepted": 0.9776842105263158
+          },
+          {
+            "classIndex": 6,
+            "faces": 1849,
+            "accepted": 1434,
+            "review": 415,
+            "wrongAccepted": 50,
+            "coverage": 0.7755543537047053,
+            "accuracyAccepted": 0.9651324965132496
+          },
+          {
+            "classIndex": 7,
+            "faces": 2730,
+            "accepted": 2729,
+            "review": 1,
+            "wrongAccepted": 0,
+            "coverage": 0.9996336996336996,
+            "accuracyAccepted": 1.0
+          },
+          {
+            "classIndex": 8,
+            "faces": 1661,
+            "accepted": 1660,
+            "review": 1,
+            "wrongAccepted": 0,
+            "coverage": 0.9993979530403372,
+            "accuracyAccepted": 1.0
+          },
+          {
+            "classIndex": 9,
+            "faces": 3828,
+            "accepted": 3828,
+            "review": 0,
+            "wrongAccepted": 0,
+            "coverage": 1.0,
+            "accuracyAccepted": 1.0
+          },
+          {
+            "classIndex": 10,
+            "faces": 4650,
+            "accepted": 4414,
+            "review": 236,
+            "wrongAccepted": 44,
+            "coverage": 0.949247311827957,
+            "accuracyAccepted": 0.9900317172632532
+          },
+          {
+            "classIndex": 11,
+            "faces": 6804,
+            "accepted": 6804,
+            "review": 0,
+            "wrongAccepted": 0,
+            "coverage": 1.0,
+            "accuracyAccepted": 1.0
+          },
+          {
+            "classIndex": 12,
+            "faces": 3679,
+            "accepted": 2948,
+            "review": 731,
+            "wrongAccepted": 60,
+            "coverage": 0.801304702364773,
+            "accuracyAccepted": 0.9796472184531886
+          },
+          {
+            "classIndex": 13,
+            "faces": 1878,
+            "accepted": 1878,
+            "review": 0,
+            "wrongAccepted": 0,
+            "coverage": 1.0,
+            "accuracyAccepted": 1.0
+          },
+          {
+            "classIndex": 14,
+            "faces": 2913,
+            "accepted": 2149,
+            "review": 764,
+            "wrongAccepted": 83,
+            "coverage": 0.7377274287675936,
+            "accuracyAccepted": 0.9613773848301536
+          },
+          {
+            "classIndex": 15,
+            "faces": 20449,
+            "accepted": 20449,
+            "review": 0,
+            "wrongAccepted": 0,
+            "coverage": 1.0,
+            "accuracyAccepted": 1.0
+          }
+        ],
+        "faces": 70255,
+        "accepted": 67548,
+        "review": 2707,
+        "wrongAccepted": 336,
+        "coverage": 0.9614689345954025,
+        "accuracyAccepted": 0.9950257594599397
+      }
+    },
+    "rotated": {
+      "baseline": {
+        "topLabelNLL": 0.041178441742594274,
+        "topLabelECE15": 0.0005539097386489992,
+        "topLabelBrier": 0.012559660715509173,
+        "reliability": [
+          {
+            "count": 0,
+            "scoreMinusAccuracy": null
+          },
+          {
+            "count": 0,
+            "scoreMinusAccuracy": null
+          },
+          {
+            "count": 0,
+            "scoreMinusAccuracy": null
+          },
+          {
+            "count": 0,
+            "scoreMinusAccuracy": null
+          },
+          {
+            "count": 0,
+            "scoreMinusAccuracy": null
+          },
+          {
+            "count": 2,
+            "scoreMinusAccuracy": 0.38532048475624125
+          },
+          {
+            "count": 6,
+            "scoreMinusAccuracy": 0.095218869550167
+          },
+          {
+            "count": 220,
+            "scoreMinusAccuracy": 0.01501408341331196
+          },
+          {
+            "count": 446,
+            "scoreMinusAccuracy": -0.0025894302923797053
+          },
+          {
+            "count": 477,
+            "scoreMinusAccuracy": 0.009537629077640468
+          },
+          {
+            "count": 577,
+            "scoreMinusAccuracy": 0.01702749061094875
+          },
+          {
+            "count": 654,
+            "scoreMinusAccuracy": -0.005343060982979141
+          },
+          {
+            "count": 866,
+            "scoreMinusAccuracy": 0.001368737111995951
+          },
+          {
+            "count": 1388,
+            "scoreMinusAccuracy": -0.0017503045402532454
+          },
+          {
+            "count": 65619,
+            "scoreMinusAccuracy": 0.00017725915000779785
+          }
+        ],
+        "macroF1": 0.9742185959001701,
+        "byPredictedClass": [
+          {
+            "classIndex": 0,
+            "faces": 924,
+            "accepted": 924,
+            "review": 0,
+            "wrongAccepted": 0,
+            "coverage": 1.0,
+            "accuracyAccepted": 1.0
+          },
+          {
+            "classIndex": 1,
+            "faces": 2994,
+            "accepted": 2990,
+            "review": 4,
+            "wrongAccepted": 5,
+            "coverage": 0.9986639946559787,
+            "accuracyAccepted": 0.9983277591973244
+          },
+          {
+            "classIndex": 2,
+            "faces": 4400,
+            "accepted": 4296,
+            "review": 104,
+            "wrongAccepted": 47,
+            "coverage": 0.9763636363636363,
+            "accuracyAccepted": 0.9890595903165735
+          },
+          {
+            "classIndex": 3,
+            "faces": 6805,
+            "accepted": 6804,
+            "review": 1,
+            "wrongAccepted": 1,
+            "coverage": 0.9998530492285085,
+            "accuracyAccepted": 0.9998530276308054
+          },
+          {
+            "classIndex": 4,
+            "faces": 1894,
+            "accepted": 1892,
+            "review": 2,
+            "wrongAccepted": 0,
+            "coverage": 0.9989440337909187,
+            "accuracyAccepted": 1.0
+          },
+          {
+            "classIndex": 5,
+            "faces": 2797,
+            "accepted": 2479,
+            "review": 318,
+            "wrongAccepted": 69,
+            "coverage": 0.8863067572398999,
+            "accuracyAccepted": 0.9721661960467931
+          },
+          {
+            "classIndex": 6,
+            "faces": 1849,
+            "accepted": 1610,
+            "review": 239,
+            "wrongAccepted": 94,
+            "coverage": 0.8707409410492158,
+            "accuracyAccepted": 0.9416149068322981
+          },
+          {
+            "classIndex": 7,
+            "faces": 2730,
+            "accepted": 2729,
+            "review": 1,
+            "wrongAccepted": 0,
+            "coverage": 0.9996336996336996,
+            "accuracyAccepted": 1.0
+          },
+          {
+            "classIndex": 8,
+            "faces": 1661,
+            "accepted": 1660,
+            "review": 1,
+            "wrongAccepted": 0,
+            "coverage": 0.9993979530403372,
+            "accuracyAccepted": 1.0
+          },
+          {
+            "classIndex": 9,
+            "faces": 3828,
+            "accepted": 3828,
+            "review": 0,
+            "wrongAccepted": 0,
+            "coverage": 1.0,
+            "accuracyAccepted": 1.0
+          },
+          {
+            "classIndex": 10,
+            "faces": 4650,
+            "accepted": 4486,
+            "review": 164,
+            "wrongAccepted": 58,
+            "coverage": 0.9647311827956989,
+            "accuracyAccepted": 0.9870708872046366
+          },
+          {
+            "classIndex": 11,
+            "faces": 6804,
+            "accepted": 6804,
+            "review": 0,
+            "wrongAccepted": 0,
+            "coverage": 1.0,
+            "accuracyAccepted": 1.0
+          },
+          {
+            "classIndex": 12,
+            "faces": 3679,
+            "accepted": 3092,
+            "review": 587,
+            "wrongAccepted": 89,
+            "coverage": 0.8404457733079641,
+            "accuracyAccepted": 0.9712160413971539
+          },
+          {
+            "classIndex": 13,
+            "faces": 1878,
+            "accepted": 1878,
+            "review": 0,
+            "wrongAccepted": 0,
+            "coverage": 1.0,
+            "accuracyAccepted": 1.0
+          },
+          {
+            "classIndex": 14,
+            "faces": 2913,
+            "accepted": 2458,
+            "review": 455,
+            "wrongAccepted": 150,
+            "coverage": 0.8438036388602815,
+            "accuracyAccepted": 0.9389747762408462
+          },
+          {
+            "classIndex": 15,
+            "faces": 20449,
+            "accepted": 20449,
+            "review": 0,
+            "wrongAccepted": 0,
+            "coverage": 1.0,
+            "accuracyAccepted": 1.0
+          }
+        ],
+        "faces": 70255,
+        "accepted": 68379,
+        "review": 1876,
+        "wrongAccepted": 513,
+        "coverage": 0.9732972742153584,
+        "accuracyAccepted": 0.9924976966612556
+      },
+      "candidate": {
+        "topLabelNLL": 0.0406029048537235,
+        "topLabelECE15": 0.0008573792293222484,
+        "topLabelBrier": 0.012433375271952846,
+        "reliability": [
+          {
+            "count": 0,
+            "scoreMinusAccuracy": null
+          },
+          {
+            "count": 3,
+            "scoreMinusAccuracy": 0.12760475635798788
+          },
+          {
+            "count": 0,
+            "scoreMinusAccuracy": null
+          },
+          {
+            "count": 1,
+            "scoreMinusAccuracy": 0.26359110841576805
+          },
+          {
+            "count": 1,
+            "scoreMinusAccuracy": -0.6713374004634213
+          },
+          {
+            "count": 22,
+            "scoreMinusAccuracy": 0.01786864357704876
+          },
+          {
+            "count": 101,
+            "scoreMinusAccuracy": 0.013251639363565508
+          },
+          {
+            "count": 205,
+            "scoreMinusAccuracy": -0.016721526917703403
+          },
+          {
+            "count": 402,
+            "scoreMinusAccuracy": -0.0045200267364799915
+          },
+          {
+            "count": 454,
+            "scoreMinusAccuracy": -0.019362350745355857
+          },
+          {
+            "count": 555,
+            "scoreMinusAccuracy": 0.020223397729270873
+          },
+          {
+            "count": 664,
+            "scoreMinusAccuracy": 0.011044615794130429
+          },
+          {
+            "count": 877,
+            "scoreMinusAccuracy": 0.003745705042412974
+          },
+          {
+            "count": 1402,
+            "scoreMinusAccuracy": -0.010987104959818786
+          },
+          {
+            "count": 65568,
+            "scoreMinusAccuracy": 9.004275158873911e-05
+          }
+        ],
+        "macroF1": 0.9742185959001701,
+        "byPredictedClass": [
+          {
+            "classIndex": 0,
+            "faces": 924,
+            "accepted": 924,
+            "review": 0,
+            "wrongAccepted": 0,
+            "coverage": 1.0,
+            "accuracyAccepted": 1.0
+          },
+          {
+            "classIndex": 1,
+            "faces": 2994,
+            "accepted": 2984,
+            "review": 10,
+            "wrongAccepted": 3,
+            "coverage": 0.9966599866399466,
+            "accuracyAccepted": 0.9989946380697051
+          },
+          {
+            "classIndex": 2,
+            "faces": 4400,
+            "accepted": 4277,
+            "review": 123,
+            "wrongAccepted": 43,
+            "coverage": 0.9720454545454545,
+            "accuracyAccepted": 0.9899462239887772
+          },
+          {
+            "classIndex": 3,
+            "faces": 6805,
+            "accepted": 6803,
+            "review": 2,
+            "wrongAccepted": 0,
+            "coverage": 0.9997060984570169,
+            "accuracyAccepted": 1.0
+          },
+          {
+            "classIndex": 4,
+            "faces": 1894,
+            "accepted": 1892,
+            "review": 2,
+            "wrongAccepted": 0,
+            "coverage": 0.9989440337909187,
+            "accuracyAccepted": 1.0
+          },
+          {
+            "classIndex": 5,
+            "faces": 2797,
+            "accepted": 2375,
+            "review": 422,
+            "wrongAccepted": 53,
+            "coverage": 0.8491240614944583,
+            "accuracyAccepted": 0.9776842105263158
+          },
+          {
+            "classIndex": 6,
+            "faces": 1849,
+            "accepted": 1434,
+            "review": 415,
+            "wrongAccepted": 50,
+            "coverage": 0.7755543537047053,
+            "accuracyAccepted": 0.9651324965132496
+          },
+          {
+            "classIndex": 7,
+            "faces": 2730,
+            "accepted": 2729,
+            "review": 1,
+            "wrongAccepted": 0,
+            "coverage": 0.9996336996336996,
+            "accuracyAccepted": 1.0
+          },
+          {
+            "classIndex": 8,
+            "faces": 1661,
+            "accepted": 1660,
+            "review": 1,
+            "wrongAccepted": 0,
+            "coverage": 0.9993979530403372,
+            "accuracyAccepted": 1.0
+          },
+          {
+            "classIndex": 9,
+            "faces": 3828,
+            "accepted": 3828,
+            "review": 0,
+            "wrongAccepted": 0,
+            "coverage": 1.0,
+            "accuracyAccepted": 1.0
+          },
+          {
+            "classIndex": 10,
+            "faces": 4650,
+            "accepted": 4414,
+            "review": 236,
+            "wrongAccepted": 44,
+            "coverage": 0.949247311827957,
+            "accuracyAccepted": 0.9900317172632532
+          },
+          {
+            "classIndex": 11,
+            "faces": 6804,
+            "accepted": 6804,
+            "review": 0,
+            "wrongAccepted": 0,
+            "coverage": 1.0,
+            "accuracyAccepted": 1.0
+          },
+          {
+            "classIndex": 12,
+            "faces": 3679,
+            "accepted": 2948,
+            "review": 731,
+            "wrongAccepted": 60,
+            "coverage": 0.801304702364773,
+            "accuracyAccepted": 0.9796472184531886
+          },
+          {
+            "classIndex": 13,
+            "faces": 1878,
+            "accepted": 1878,
+            "review": 0,
+            "wrongAccepted": 0,
+            "coverage": 1.0,
+            "accuracyAccepted": 1.0
+          },
+          {
+            "classIndex": 14,
+            "faces": 2913,
+            "accepted": 2149,
+            "review": 764,
+            "wrongAccepted": 83,
+            "coverage": 0.7377274287675936,
+            "accuracyAccepted": 0.9613773848301536
+          },
+          {
+            "classIndex": 15,
+            "faces": 20449,
+            "accepted": 20449,
+            "review": 0,
+            "wrongAccepted": 0,
+            "coverage": 1.0,
+            "accuracyAccepted": 1.0
+          }
+        ],
+        "faces": 70255,
+        "accepted": 67548,
+        "review": 2707,
+        "wrongAccepted": 336,
+        "coverage": 0.9614689345954025,
+        "accuracyAccepted": 0.9950257594599397
+      }
+    }
+  },
+  "test": {
+    "canonical": {
+      "baseline": {
+        "topLabelNLL": 0.04348840002849272,
+        "topLabelECE15": 0.0010771235252268288,
+        "topLabelBrier": 0.013397478517987208,
+        "reliability": [
+          {
+            "count": 0,
+            "scoreMinusAccuracy": null
+          },
+          {
+            "count": 0,
+            "scoreMinusAccuracy": null
+          },
+          {
+            "count": 0,
+            "scoreMinusAccuracy": null
+          },
+          {
+            "count": 0,
+            "scoreMinusAccuracy": null
+          },
+          {
+            "count": 0,
+            "scoreMinusAccuracy": null
+          },
+          {
+            "count": 1,
+            "scoreMinusAccuracy": -0.6142518944707156
+          },
+          {
+            "count": 4,
+            "scoreMinusAccuracy": 0.4364959707963054
+          },
+          {
+            "count": 223,
+            "scoreMinusAccuracy": -0.0303173552977908
+          },
+          {
+            "count": 462,
+            "scoreMinusAccuracy": 0.012889527978647536
+          },
+          {
+            "count": 519,
+            "scoreMinusAccuracy": 0.0017134898629864639
+          },
+          {
+            "count": 565,
+            "scoreMinusAccuracy": 5.057624520054523e-05
+          },
+          {
+            "count": 622,
+            "scoreMinusAccuracy": 0.013585773675944764
+          },
+          {
+            "count": 889,
+            "scoreMinusAccuracy": 0.016688968632270283
+          },
+          {
+            "count": 1472,
+            "scoreMinusAccuracy": 0.023009967110470035
+          },
+          {
+            "count": 64654,
+            "scoreMinusAccuracy": 2.4946025454803414e-05
+          }
+        ],
+        "macroF1": 0.9728448705498649,
+        "byPredictedClass": [
+          {
+            "classIndex": 0,
+            "faces": 994,
+            "accepted": 994,
+            "review": 0,
+            "wrongAccepted": 0,
+            "coverage": 1.0,
+            "accuracyAccepted": 1.0
+          },
+          {
+            "classIndex": 1,
+            "faces": 3294,
+            "accepted": 3293,
+            "review": 1,
+            "wrongAccepted": 14,
+            "coverage": 0.9996964177292046,
+            "accuracyAccepted": 0.9957485575463103
+          },
+          {
+            "classIndex": 2,
+            "faces": 4328,
+            "accepted": 4208,
+            "review": 120,
+            "wrongAccepted": 56,
+            "coverage": 0.9722735674676525,
+            "accuracyAccepted": 0.9866920152091255
+          },
+          {
+            "classIndex": 3,
+            "faces": 6279,
+            "accepted": 6277,
+            "review": 2,
+            "wrongAccepted": 0,
+            "coverage": 0.9996814779423475,
+            "accuracyAccepted": 1.0
+          },
+          {
+            "classIndex": 4,
+            "faces": 1976,
+            "accepted": 1976,
+            "review": 0,
+            "wrongAccepted": 0,
+            "coverage": 1.0,
+            "accuracyAccepted": 1.0
+          },
+          {
+            "classIndex": 5,
+            "faces": 2910,
+            "accepted": 2561,
+            "review": 349,
+            "wrongAccepted": 96,
+            "coverage": 0.8800687285223368,
+            "accuracyAccepted": 0.9625146427176884
+          },
+          {
+            "classIndex": 6,
+            "faces": 1896,
+            "accepted": 1623,
+            "review": 273,
+            "wrongAccepted": 97,
+            "coverage": 0.8560126582278481,
+            "accuracyAccepted": 0.940234134319162
+          },
+          {
+            "classIndex": 7,
+            "faces": 2806,
+            "accepted": 2805,
+            "review": 1,
+            "wrongAccepted": 0,
+            "coverage": 0.9996436208125445,
+            "accuracyAccepted": 1.0
+          },
+          {
+            "classIndex": 8,
+            "faces": 1698,
+            "accepted": 1698,
+            "review": 0,
+            "wrongAccepted": 0,
+            "coverage": 1.0,
+            "accuracyAccepted": 1.0
+          },
+          {
+            "classIndex": 9,
+            "faces": 3572,
+            "accepted": 3572,
+            "review": 0,
+            "wrongAccepted": 0,
+            "coverage": 1.0,
+            "accuracyAccepted": 1.0
+          },
+          {
+            "classIndex": 10,
+            "faces": 4671,
+            "accepted": 4506,
+            "review": 165,
+            "wrongAccepted": 48,
+            "coverage": 0.9646756583172769,
+            "accuracyAccepted": 0.9893475366178429
+          },
+          {
+            "classIndex": 11,
+            "faces": 6216,
+            "accepted": 6216,
+            "review": 0,
+            "wrongAccepted": 0,
+            "coverage": 1.0,
+            "accuracyAccepted": 1.0
+          },
+          {
+            "classIndex": 12,
+            "faces": 3693,
+            "accepted": 3108,
+            "review": 585,
+            "wrongAccepted": 128,
+            "coverage": 0.8415922014622258,
+            "accuracyAccepted": 0.9588159588159588
+          },
+          {
+            "classIndex": 13,
+            "faces": 1801,
+            "accepted": 1800,
+            "review": 1,
+            "wrongAccepted": 0,
+            "coverage": 0.9994447529150472,
+            "accuracyAccepted": 1.0
+          },
+          {
+            "classIndex": 14,
+            "faces": 2719,
+            "accepted": 2304,
+            "review": 415,
+            "wrongAccepted": 135,
+            "coverage": 0.8473703567488047,
+            "accuracyAccepted": 0.94140625
+          },
+          {
+            "classIndex": 15,
+            "faces": 20558,
+            "accepted": 20558,
+            "review": 0,
+            "wrongAccepted": 0,
+            "coverage": 1.0,
+            "accuracyAccepted": 1.0
+          }
+        ],
+        "faces": 69411,
+        "accepted": 67499,
+        "review": 1912,
+        "wrongAccepted": 574,
+        "coverage": 0.972453933814525,
+        "accuracyAccepted": 0.9914961703136342
+      },
+      "candidate": {
+        "topLabelNLL": 0.04285249568910481,
+        "topLabelECE15": 0.0013077414336362969,
+        "topLabelBrier": 0.013217327457736952,
+        "reliability": [
+          {
+            "count": 0,
+            "scoreMinusAccuracy": null
+          },
+          {
+            "count": 1,
+            "scoreMinusAccuracy": 0.07875554457190939
+          },
+          {
+            "count": 0,
+            "scoreMinusAccuracy": null
+          },
+          {
+            "count": 3,
+            "scoreMinusAccuracy": 0.23609271618146943
+          },
+          {
+            "count": 2,
+            "scoreMinusAccuracy": -0.20124876067880446
+          },
+          {
+            "count": 24,
+            "scoreMinusAccuracy": 0.011585728068585308
+          },
+          {
+            "count": 115,
+            "scoreMinusAccuracy": -0.01237783970523233
+          },
+          {
+            "count": 186,
+            "scoreMinusAccuracy": 0.0016620690849943108
+          },
+          {
+            "count": 420,
+            "scoreMinusAccuracy": -0.04353625899441822
+          },
+          {
+            "count": 487,
+            "scoreMinusAccuracy": 0.034693233910002674
+          },
+          {
+            "count": 550,
+            "scoreMinusAccuracy": -0.009485563455139817
+          },
+          {
+            "count": 651,
+            "scoreMinusAccuracy": -0.007477608365479899
+          },
+          {
+            "count": 926,
+            "scoreMinusAccuracy": 0.023544455452222692
+          },
+          {
+            "count": 1431,
+            "scoreMinusAccuracy": 0.011486311963538635
+          },
+          {
+            "count": 64615,
+            "scoreMinusAccuracy": 6.293524320103844e-05
+          }
+        ],
+        "macroF1": 0.9728448705498649,
+        "byPredictedClass": [
+          {
+            "classIndex": 0,
+            "faces": 994,
+            "accepted": 994,
+            "review": 0,
+            "wrongAccepted": 0,
+            "coverage": 1.0,
+            "accuracyAccepted": 1.0
+          },
+          {
+            "classIndex": 1,
+            "faces": 3294,
+            "accepted": 3275,
+            "review": 19,
+            "wrongAccepted": 3,
+            "coverage": 0.9942319368548876,
+            "accuracyAccepted": 0.9990839694656488
+          },
+          {
+            "classIndex": 2,
+            "faces": 4328,
+            "accepted": 4175,
+            "review": 153,
+            "wrongAccepted": 45,
+            "coverage": 0.964648798521257,
+            "accuracyAccepted": 0.9892215568862276
+          },
+          {
+            "classIndex": 3,
+            "faces": 6279,
+            "accepted": 6276,
+            "review": 3,
+            "wrongAccepted": 0,
+            "coverage": 0.9995222169135213,
+            "accuracyAccepted": 1.0
+          },
+          {
+            "classIndex": 4,
+            "faces": 1976,
+            "accepted": 1976,
+            "review": 0,
+            "wrongAccepted": 0,
+            "coverage": 1.0,
+            "accuracyAccepted": 1.0
+          },
+          {
+            "classIndex": 5,
+            "faces": 2910,
+            "accepted": 2458,
+            "review": 452,
+            "wrongAccepted": 80,
+            "coverage": 0.8446735395189003,
+            "accuracyAccepted": 0.967453213995118
+          },
+          {
+            "classIndex": 6,
+            "faces": 1896,
+            "accepted": 1418,
+            "review": 478,
+            "wrongAccepted": 44,
+            "coverage": 0.7478902953586498,
+            "accuracyAccepted": 0.9689703808180536
+          },
+          {
+            "classIndex": 7,
+            "faces": 2806,
+            "accepted": 2805,
+            "review": 1,
+            "wrongAccepted": 0,
+            "coverage": 0.9996436208125445,
+            "accuracyAccepted": 1.0
+          },
+          {
+            "classIndex": 8,
+            "faces": 1698,
+            "accepted": 1698,
+            "review": 0,
+            "wrongAccepted": 0,
+            "coverage": 1.0,
+            "accuracyAccepted": 1.0
+          },
+          {
+            "classIndex": 9,
+            "faces": 3572,
+            "accepted": 3572,
+            "review": 0,
+            "wrongAccepted": 0,
+            "coverage": 1.0,
+            "accuracyAccepted": 1.0
+          },
+          {
+            "classIndex": 10,
+            "faces": 4671,
+            "accepted": 4451,
+            "review": 220,
+            "wrongAccepted": 38,
+            "coverage": 0.9529008777563691,
+            "accuracyAccepted": 0.9914625926758032
+          },
+          {
+            "classIndex": 11,
+            "faces": 6216,
+            "accepted": 6216,
+            "review": 0,
+            "wrongAccepted": 0,
+            "coverage": 1.0,
+            "accuracyAccepted": 1.0
+          },
+          {
+            "classIndex": 12,
+            "faces": 3693,
+            "accepted": 2958,
+            "review": 735,
+            "wrongAccepted": 92,
+            "coverage": 0.8009748172217709,
+            "accuracyAccepted": 0.9688979039891819
+          },
+          {
+            "classIndex": 13,
+            "faces": 1801,
+            "accepted": 1800,
+            "review": 1,
+            "wrongAccepted": 0,
+            "coverage": 0.9994447529150472,
+            "accuracyAccepted": 1.0
+          },
+          {
+            "classIndex": 14,
+            "faces": 2719,
+            "accepted": 2016,
+            "review": 703,
+            "wrongAccepted": 72,
+            "coverage": 0.7414490621552041,
+            "accuracyAccepted": 0.9642857142857143
+          },
+          {
+            "classIndex": 15,
+            "faces": 20558,
+            "accepted": 20558,
+            "review": 0,
+            "wrongAccepted": 0,
+            "coverage": 1.0,
+            "accuracyAccepted": 1.0
+          }
+        ],
+        "faces": 69411,
+        "accepted": 66646,
+        "review": 2765,
+        "wrongAccepted": 374,
+        "coverage": 0.9601648153750847,
+        "accuracyAccepted": 0.9943882603607118
+      },
+      "baselineAtMatchedCoverage": {
+        "accepted": 66646,
+        "wrongAccepted": 394,
+        "note": "Diagnostic rank comparison at the same coverage. It does not select a deployment threshold."
+      }
+    },
+    "rotated": {
+      "baseline": {
+        "topLabelNLL": 0.04348667441707298,
+        "topLabelECE15": 0.0010779607488435546,
+        "topLabelBrier": 0.013396969391806993,
+        "reliability": [
+          {
+            "count": 0,
+            "scoreMinusAccuracy": null
+          },
+          {
+            "count": 0,
+            "scoreMinusAccuracy": null
+          },
+          {
+            "count": 0,
+            "scoreMinusAccuracy": null
+          },
+          {
+            "count": 0,
+            "scoreMinusAccuracy": null
+          },
+          {
+            "count": 0,
+            "scoreMinusAccuracy": null
+          },
+          {
+            "count": 1,
+            "scoreMinusAccuracy": -0.6142518944707156
+          },
+          {
+            "count": 4,
+            "scoreMinusAccuracy": 0.4364959707963054
+          },
+          {
+            "count": 223,
+            "scoreMinusAccuracy": -0.030240823656160952
+          },
+          {
+            "count": 462,
+            "scoreMinusAccuracy": 0.012889527978647536
+          },
+          {
+            "count": 519,
+            "scoreMinusAccuracy": 0.0017134898629864639
+          },
+          {
+            "count": 565,
+            "scoreMinusAccuracy": 5.057624520054523e-05
+          },
+          {
+            "count": 622,
+            "scoreMinusAccuracy": 0.013585773675944764
+          },
+          {
+            "count": 888,
+            "scoreMinusAccuracy": 0.01688700101790147
+          },
+          {
+            "count": 1473,
+            "scoreMinusAccuracy": 0.022937264947908747
+          },
+          {
+            "count": 64654,
+            "scoreMinusAccuracy": 2.494750429722784e-05
+          }
+        ],
+        "macroF1": 0.9728448705498649,
+        "byPredictedClass": [
+          {
+            "classIndex": 0,
+            "faces": 994,
+            "accepted": 994,
+            "review": 0,
+            "wrongAccepted": 0,
+            "coverage": 1.0,
+            "accuracyAccepted": 1.0
+          },
+          {
+            "classIndex": 1,
+            "faces": 3294,
+            "accepted": 3293,
+            "review": 1,
+            "wrongAccepted": 14,
+            "coverage": 0.9996964177292046,
+            "accuracyAccepted": 0.9957485575463103
+          },
+          {
+            "classIndex": 2,
+            "faces": 4328,
+            "accepted": 4208,
+            "review": 120,
+            "wrongAccepted": 56,
+            "coverage": 0.9722735674676525,
+            "accuracyAccepted": 0.9866920152091255
+          },
+          {
+            "classIndex": 3,
+            "faces": 6279,
+            "accepted": 6277,
+            "review": 2,
+            "wrongAccepted": 0,
+            "coverage": 0.9996814779423475,
+            "accuracyAccepted": 1.0
+          },
+          {
+            "classIndex": 4,
+            "faces": 1976,
+            "accepted": 1976,
+            "review": 0,
+            "wrongAccepted": 0,
+            "coverage": 1.0,
+            "accuracyAccepted": 1.0
+          },
+          {
+            "classIndex": 5,
+            "faces": 2910,
+            "accepted": 2561,
+            "review": 349,
+            "wrongAccepted": 96,
+            "coverage": 0.8800687285223368,
+            "accuracyAccepted": 0.9625146427176884
+          },
+          {
+            "classIndex": 6,
+            "faces": 1896,
+            "accepted": 1623,
+            "review": 273,
+            "wrongAccepted": 97,
+            "coverage": 0.8560126582278481,
+            "accuracyAccepted": 0.940234134319162
+          },
+          {
+            "classIndex": 7,
+            "faces": 2806,
+            "accepted": 2805,
+            "review": 1,
+            "wrongAccepted": 0,
+            "coverage": 0.9996436208125445,
+            "accuracyAccepted": 1.0
+          },
+          {
+            "classIndex": 8,
+            "faces": 1698,
+            "accepted": 1698,
+            "review": 0,
+            "wrongAccepted": 0,
+            "coverage": 1.0,
+            "accuracyAccepted": 1.0
+          },
+          {
+            "classIndex": 9,
+            "faces": 3572,
+            "accepted": 3572,
+            "review": 0,
+            "wrongAccepted": 0,
+            "coverage": 1.0,
+            "accuracyAccepted": 1.0
+          },
+          {
+            "classIndex": 10,
+            "faces": 4671,
+            "accepted": 4506,
+            "review": 165,
+            "wrongAccepted": 48,
+            "coverage": 0.9646756583172769,
+            "accuracyAccepted": 0.9893475366178429
+          },
+          {
+            "classIndex": 11,
+            "faces": 6216,
+            "accepted": 6216,
+            "review": 0,
+            "wrongAccepted": 0,
+            "coverage": 1.0,
+            "accuracyAccepted": 1.0
+          },
+          {
+            "classIndex": 12,
+            "faces": 3693,
+            "accepted": 3108,
+            "review": 585,
+            "wrongAccepted": 128,
+            "coverage": 0.8415922014622258,
+            "accuracyAccepted": 0.9588159588159588
+          },
+          {
+            "classIndex": 13,
+            "faces": 1801,
+            "accepted": 1800,
+            "review": 1,
+            "wrongAccepted": 0,
+            "coverage": 0.9994447529150472,
+            "accuracyAccepted": 1.0
+          },
+          {
+            "classIndex": 14,
+            "faces": 2719,
+            "accepted": 2304,
+            "review": 415,
+            "wrongAccepted": 135,
+            "coverage": 0.8473703567488047,
+            "accuracyAccepted": 0.94140625
+          },
+          {
+            "classIndex": 15,
+            "faces": 20558,
+            "accepted": 20558,
+            "review": 0,
+            "wrongAccepted": 0,
+            "coverage": 1.0,
+            "accuracyAccepted": 1.0
+          }
+        ],
+        "faces": 69411,
+        "accepted": 67499,
+        "review": 1912,
+        "wrongAccepted": 574,
+        "coverage": 0.972453933814525,
+        "accuracyAccepted": 0.9914961703136342
+      },
+      "candidate": {
+        "topLabelNLL": 0.04285187893737897,
+        "topLabelECE15": 0.0013089029397360644,
+        "topLabelBrier": 0.013217359757798038,
+        "reliability": [
+          {
+            "count": 0,
+            "scoreMinusAccuracy": null
+          },
+          {
+            "count": 1,
+            "scoreMinusAccuracy": 0.07875554457190939
+          },
+          {
+            "count": 0,
+            "scoreMinusAccuracy": null
+          },
+          {
+            "count": 3,
+            "scoreMinusAccuracy": 0.23609271618146943
+          },
+          {
+            "count": 2,
+            "scoreMinusAccuracy": -0.20124876067880446
+          },
+          {
+            "count": 24,
+            "scoreMinusAccuracy": 0.011585728068585308
+          },
+          {
+            "count": 115,
+            "scoreMinusAccuracy": -0.01237783970523233
+          },
+          {
+            "count": 186,
+            "scoreMinusAccuracy": 0.0016620690849943108
+          },
+          {
+            "count": 420,
+            "scoreMinusAccuracy": -0.04357452145146349
+          },
+          {
+            "count": 487,
+            "scoreMinusAccuracy": 0.034693233910002674
+          },
+          {
+            "count": 550,
+            "scoreMinusAccuracy": -0.009485563455139817
+          },
+          {
+            "count": 651,
+            "scoreMinusAccuracy": -0.007477608365479899
+          },
+          {
+            "count": 926,
+            "scoreMinusAccuracy": 0.023544455452222692
+          },
+          {
+            "count": 1430,
+            "scoreMinusAccuracy": 0.011579270006212434
+          },
+          {
+            "count": 64616,
+            "scoreMinusAccuracy": 6.205379655668947e-05
+          }
+        ],
+        "macroF1": 0.9728448705498649,
+        "byPredictedClass": [
+          {
+            "classIndex": 0,
+            "faces": 994,
+            "accepted": 994,
+            "review": 0,
+            "wrongAccepted": 0,
+            "coverage": 1.0,
+            "accuracyAccepted": 1.0
+          },
+          {
+            "classIndex": 1,
+            "faces": 3294,
+            "accepted": 3275,
+            "review": 19,
+            "wrongAccepted": 3,
+            "coverage": 0.9942319368548876,
+            "accuracyAccepted": 0.9990839694656488
+          },
+          {
+            "classIndex": 2,
+            "faces": 4328,
+            "accepted": 4175,
+            "review": 153,
+            "wrongAccepted": 45,
+            "coverage": 0.964648798521257,
+            "accuracyAccepted": 0.9892215568862276
+          },
+          {
+            "classIndex": 3,
+            "faces": 6279,
+            "accepted": 6276,
+            "review": 3,
+            "wrongAccepted": 0,
+            "coverage": 0.9995222169135213,
+            "accuracyAccepted": 1.0
+          },
+          {
+            "classIndex": 4,
+            "faces": 1976,
+            "accepted": 1976,
+            "review": 0,
+            "wrongAccepted": 0,
+            "coverage": 1.0,
+            "accuracyAccepted": 1.0
+          },
+          {
+            "classIndex": 5,
+            "faces": 2910,
+            "accepted": 2458,
+            "review": 452,
+            "wrongAccepted": 80,
+            "coverage": 0.8446735395189003,
+            "accuracyAccepted": 0.967453213995118
+          },
+          {
+            "classIndex": 6,
+            "faces": 1896,
+            "accepted": 1418,
+            "review": 478,
+            "wrongAccepted": 44,
+            "coverage": 0.7478902953586498,
+            "accuracyAccepted": 0.9689703808180536
+          },
+          {
+            "classIndex": 7,
+            "faces": 2806,
+            "accepted": 2805,
+            "review": 1,
+            "wrongAccepted": 0,
+            "coverage": 0.9996436208125445,
+            "accuracyAccepted": 1.0
+          },
+          {
+            "classIndex": 8,
+            "faces": 1698,
+            "accepted": 1698,
+            "review": 0,
+            "wrongAccepted": 0,
+            "coverage": 1.0,
+            "accuracyAccepted": 1.0
+          },
+          {
+            "classIndex": 9,
+            "faces": 3572,
+            "accepted": 3572,
+            "review": 0,
+            "wrongAccepted": 0,
+            "coverage": 1.0,
+            "accuracyAccepted": 1.0
+          },
+          {
+            "classIndex": 10,
+            "faces": 4671,
+            "accepted": 4451,
+            "review": 220,
+            "wrongAccepted": 38,
+            "coverage": 0.9529008777563691,
+            "accuracyAccepted": 0.9914625926758032
+          },
+          {
+            "classIndex": 11,
+            "faces": 6216,
+            "accepted": 6216,
+            "review": 0,
+            "wrongAccepted": 0,
+            "coverage": 1.0,
+            "accuracyAccepted": 1.0
+          },
+          {
+            "classIndex": 12,
+            "faces": 3693,
+            "accepted": 2958,
+            "review": 735,
+            "wrongAccepted": 92,
+            "coverage": 0.8009748172217709,
+            "accuracyAccepted": 0.9688979039891819
+          },
+          {
+            "classIndex": 13,
+            "faces": 1801,
+            "accepted": 1800,
+            "review": 1,
+            "wrongAccepted": 0,
+            "coverage": 0.9994447529150472,
+            "accuracyAccepted": 1.0
+          },
+          {
+            "classIndex": 14,
+            "faces": 2719,
+            "accepted": 2016,
+            "review": 703,
+            "wrongAccepted": 72,
+            "coverage": 0.7414490621552041,
+            "accuracyAccepted": 0.9642857142857143
+          },
+          {
+            "classIndex": 15,
+            "faces": 20558,
+            "accepted": 20558,
+            "review": 0,
+            "wrongAccepted": 0,
+            "coverage": 1.0,
+            "accuracyAccepted": 1.0
+          }
+        ],
+        "faces": 69411,
+        "accepted": 66646,
+        "review": 2765,
+        "wrongAccepted": 374,
+        "coverage": 0.9601648153750847,
+        "accuracyAccepted": 0.9943882603607118
+      },
+      "baselineAtMatchedCoverage": {
+        "accepted": 66646,
+        "wrongAccepted": 394,
+        "note": "Diagnostic rank comparison at the same coverage. It does not select a deployment threshold."
+      }
+    }
+  },
+  "promotionGatePassed": true
+}

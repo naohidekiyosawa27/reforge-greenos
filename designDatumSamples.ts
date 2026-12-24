@@ -2,13 +2,23 @@
 import original from './design-fixtures/nist-datums/FTC-08.pdf?url&no-inline'
 import scan from './design-fixtures/nist-datums/FTC-08-raster.pdf?url&no-inline'
 import step from './design-fixtures/nist-datums/FTC-08.step?url&no-inline'
+import ctc03 from './design-fixtures/nist-ctc03/expected.json'
+import composite from './design-fixtures/independent-verification/expected.json'
 import type {SourceFile} from './designContracts'
+import type {KnownPair} from './designPairing'
 
 export const datumSample={
   original:{name:'FTC-08.pdf',url:original,sha256:'db962fc2527457ef5226a1f9d0083b898e86f6622f63b91e9ffa42b1df6b30bf'},
   scan:{name:'FTC-08-raster.pdf',url:scan,sha256:'5956c10526eae6904ade72f85f923bd1b1c25581d4e475e666187e9a2124ed31'},
   step:{name:'FTC-08.step',url:step,sha256:'7b9283b4288d152fd181d76c39285d7c79fbba34fda1e14a41ac4a983f6d68b3'},
 } as const
+
+export const reviewedGdtPairs:readonly KnownPair[]=[
+  {drawingHashes:[datumSample.original.sha256,datumSample.scan.sha256],cadHashes:[datumSample.step.sha256]},
+  {drawingHashes:[ctc03.files.originalPdf.sha256,ctc03.files.rasterPdf.sha256],
+    cadHashes:[ctc03.files.step.sha256,ctc03.files.geometryOnlyStep.sha256]},
+  {drawingHashes:[composite.sourceSha256.pdf,composite.sourceSha256.rasterPdf],cadHashes:[composite.sourceSha256.step]},
+]
 
 export async function datumSampleBytes(kind:keyof typeof datumSample,signal:AbortSignal):Promise<Uint8Array<ArrayBuffer>>{
   signal.throwIfAborted()

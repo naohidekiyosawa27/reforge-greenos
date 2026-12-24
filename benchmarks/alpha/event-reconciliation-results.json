@@ -1,0 +1,520 @@
+{
+  "scope": "Independent arithmetic from synthetic browser exports.",
+  "builds": [
+    "offline",
+    "static"
+  ],
+  "comparisonChecks": 22061,
+  "casesPerBuild": 14,
+  "negativeControlsPerBuild": [
+    "timestamp drift",
+    "power change",
+    "material volume change",
+    "cost change"
+  ],
+  "evidenceSha256ByBuild": {
+    "offline": {
+      "cnc-batch.json": "6d08a54d808ab53ce11bdfe08bc31b730f02cc2e89489fd08510e9e650dbde59",
+      "cnc-batch.json.display.json": "1938f4c26e04556d9ff65bae1b18ea432e6cedc136dc3047895495cf3fc2d86e",
+      "cnc-unknown-power.json": "b55bce87e1c60b13887a00d1d0106b36ef57013879a5d2812fd58cbf2db5fb53",
+      "cnc-unknown-rework.json": "a5a0891a6777a7389c8c96bd490544af931a5e657ccdb9e244232319ed0c5854",
+      "cnc-unknown-rework.json.display.json": "388b71fe3a524d27b914f745c2dab5907ea1cb93185faaa285b0368e6386ef66",
+      "cnc-zero-accepted.json": "f06648569fd5a470bb0fc70d218ce4faee2be066615d4c55fb2f1ffc2fc88fa1",
+      "cnc-zero-accepted.json.display.json": "ec54a8024875cb1b05c4e402ff06735b1cefb4f68464b9d5b2ae8df9247eb2f7",
+      "manufacturing-di01.json": "480ce522b5123a27a022af8ffaf0f07074184d85a9ccad57ed3b664f49547c7d",
+      "manufacturing-di12-accepted.json": "9a55f3c01ae7ad66653d2c3b43801f122a16e43fc808e0f10ed1667a9d563060",
+      "manufacturing-laser.json": "836b66e9aab424a4afcf07470c8b898b688b378d333bafef53760547d145157d",
+      "path-laser-valve-off.json": "c6c9c1f4d89ed3d2fb74674220f01c41d437fd65d1e0938475931bc69f4d0261",
+      "path-laser-valve-off.json.display.json": "e0a0f984402e9553eb7333e2cf32ac9e0931a3f1a417e6e826282f5b6d2e1be6",
+      "path-laser.json": "01bfb6ccb5b4393f0566e58228b2478a397473193b1a1b44d27196a2244f8508",
+      "path-laser.json.display.json": "458fa7516c99412892199f0b85ea624fd5d2dbe37c48886c385d021659660ec0",
+      "path-lathe.json": "dc6f2aee59d05c64380e925ffddd0b2001214977c269f9f2b6cec3db68616bdb",
+      "path-lathe.json.display.json": "50df2d9a72d1e1a81911084195f98f322d29b271441de3a756428b7810f7a0e7",
+      "path-milling.json": "d49c22370390dee9a0cd65520efb2959dec594d6b61ba39182a4f4d91927d218",
+      "path-milling.json.display.json": "05a10fb4cd7bda29e5452a208456ba70031b128e60872a942a37d2a76a68d6e9",
+      "path-weld-audit.zip": "9f5290bd6f980769a3573a96111b44d203987727757f2abdda88e222d6c3151a",
+      "path-weld-jpy.json": "034998652536c33314ff7ddaf7f1bf200b01e05819cdb2c7f1c249e3a9fd14cd",
+      "path-weld-jpy.json.display.json": "9c034af129bc765e8d27bfeeb2b295e7e9e5f285cd8dd735f7c26719565bec7e",
+      "path-weld.json": "4dcb9e959665160ed679e116f18086a5e142fc742f79b1f703f6d443515a6724",
+      "path-weld.json.display.json": "504a164a400500a1d1476cfb8467f90047ded83ae274b8bb11ba4ae4eb17094f",
+      "path-zero-volume.json": "e7175e0cb8ce00add7d59aa260c60a6149533100294f2889e748faab2b4c7712",
+      "path-zero-volume.json.display.json": "73309076439f00d1db00a6118c830be6bc817acd8bd6f3aac2ad5f2635482c8f"
+    },
+    "static": {
+      "cnc-batch.json": "6d08a54d808ab53ce11bdfe08bc31b730f02cc2e89489fd08510e9e650dbde59",
+      "cnc-batch.json.display.json": "1938f4c26e04556d9ff65bae1b18ea432e6cedc136dc3047895495cf3fc2d86e",
+      "cnc-unknown-power.json": "b55bce87e1c60b13887a00d1d0106b36ef57013879a5d2812fd58cbf2db5fb53",
+      "cnc-unknown-rework.json": "a5a0891a6777a7389c8c96bd490544af931a5e657ccdb9e244232319ed0c5854",
+      "cnc-unknown-rework.json.display.json": "388b71fe3a524d27b914f745c2dab5907ea1cb93185faaa285b0368e6386ef66",
+      "cnc-zero-accepted.json": "f06648569fd5a470bb0fc70d218ce4faee2be066615d4c55fb2f1ffc2fc88fa1",
+      "cnc-zero-accepted.json.display.json": "ec54a8024875cb1b05c4e402ff06735b1cefb4f68464b9d5b2ae8df9247eb2f7",
+      "manufacturing-di01.json": "15bc66ec728fe677803f566e3f81119338ce90dc847b8610e31694bf4dec7ed4",
+      "manufacturing-di12-accepted.json": "e1ec5cd3cfac5e3623c17d5117c3649d36e5b004a27271e92b5ea2070c5ddcae",
+      "manufacturing-laser.json": "836b66e9aab424a4afcf07470c8b898b688b378d333bafef53760547d145157d",
+      "path-laser-valve-off.json": "c6c9c1f4d89ed3d2fb74674220f01c41d437fd65d1e0938475931bc69f4d0261",
+      "path-laser-valve-off.json.display.json": "e0a0f984402e9553eb7333e2cf32ac9e0931a3f1a417e6e826282f5b6d2e1be6",
+      "path-laser.json": "01bfb6ccb5b4393f0566e58228b2478a397473193b1a1b44d27196a2244f8508",
+      "path-laser.json.display.json": "458fa7516c99412892199f0b85ea624fd5d2dbe37c48886c385d021659660ec0",
+      "path-lathe.json": "dc6f2aee59d05c64380e925ffddd0b2001214977c269f9f2b6cec3db68616bdb",
+      "path-lathe.json.display.json": "50df2d9a72d1e1a81911084195f98f322d29b271441de3a756428b7810f7a0e7",
+      "path-milling.json": "d49c22370390dee9a0cd65520efb2959dec594d6b61ba39182a4f4d91927d218",
+      "path-milling.json.display.json": "05a10fb4cd7bda29e5452a208456ba70031b128e60872a942a37d2a76a68d6e9",
+      "path-weld-audit.zip": "3c611ce56ec741522e437cb3d7f04ec9d565bd1c2a3e7502a206c33410a585cc",
+      "path-weld-jpy.json": "034998652536c33314ff7ddaf7f1bf200b01e05819cdb2c7f1c249e3a9fd14cd",
+      "path-weld-jpy.json.display.json": "9c034af129bc765e8d27bfeeb2b295e7e9e5f285cd8dd735f7c26719565bec7e",
+      "path-weld.json": "4dcb9e959665160ed679e116f18086a5e142fc742f79b1f703f6d443515a6724",
+      "path-weld.json.display.json": "504a164a400500a1d1476cfb8467f90047ded83ae274b8bb11ba4ae4eb17094f",
+      "path-zero-volume.json": "e7175e0cb8ce00add7d59aa260c60a6149533100294f2889e748faab2b4c7712",
+      "path-zero-volume.json.display.json": "73309076439f00d1db00a6118c830be6bc817acd8bd6f3aac2ad5f2635482c8f"
+    }
+  },
+  "results": {
+    "path-milling": {
+      "mode": "Milling",
+      "currency": "IDR",
+      "jobs": 320,
+      "yieldPercent": 82,
+      "motion": {
+        "original": {
+          "cycle": 172.8015086339763,
+          "travelSeconds": 27.086221845508515,
+          "kWh": 0.16961087657548485,
+          "activeSeconds": 145.7152867884678,
+          "activeMm": 874.2917207308059,
+          "travelMm": 487.5519932191539
+        },
+        "candidate": {
+          "cycle": 170.72967827695862,
+          "travelSeconds": 25.01439148849086,
+          "kWh": 0.16840230886722451,
+          "activeSeconds": 145.71528678846775,
+          "activeMm": 874.2917207308059,
+          "travelMm": 450.2590467928361
+        }
+      },
+      "material": {
+        "original": 0.02698431236823478,
+        "candidate": 0.02698431236823477
+      },
+      "electricityMonthlySavings": 715.4720832901171,
+      "resourceMonthlySavings": 5.995204332975845e-10,
+      "monthlySavings": 715.4720832907166
+    },
+    "path-lathe": {
+      "mode": "Lathe",
+      "currency": "IDR",
+      "jobs": 320,
+      "yieldPercent": 82,
+      "motion": {
+        "original": {
+          "cycle": 60.66459466964013,
+          "travelSeconds": 22.841666666666676,
+          "kWh": 0.043772232298939374,
+          "activeSeconds": 37.822928002973455,
+          "activeMm": 151.29171201189382,
+          "travelMm": 548.2
+        },
+        "candidate": {
+          "cycle": 51.74792800297346,
+          "travelSeconds": 13.925000000000008,
+          "kWh": 0.03980926933597641,
+          "activeSeconds": 37.822928002973455,
+          "activeMm": 151.29171201189382,
+          "travelMm": 334.2
+        }
+      },
+      "material": {
+        "original": 0.007004245926476566,
+        "candidate": 0.007004245926476566
+      },
+      "electricityMonthlySavings": 2346.074074074076,
+      "resourceMonthlySavings": 0,
+      "monthlySavings": 2346.074074074076
+    },
+    "path-laser": {
+      "mode": "Laser",
+      "currency": "IDR",
+      "jobs": 320,
+      "yieldPercent": 82,
+      "motion": {
+        "original": {
+          "cycle": 241.7485097827808,
+          "travelSeconds": 20.948509782780896,
+          "kWh": 0.33522661871994053,
+          "activeSeconds": 220.7999999999999,
+          "activeMm": 2208,
+          "travelMm": 733.1978423973279
+        },
+        "candidate": {
+          "cycle": 241.181651117931,
+          "travelSeconds": 20.38165111793114,
+          "kWh": 0.3347857286472796,
+          "activeSeconds": 220.79999999999987,
+          "activeMm": 2208,
+          "travelMm": 713.3577891275869
+        }
+      },
+      "material": {
+        "original": 2.917113823370855,
+        "candidate": 2.912862383384482
+      },
+      "electricityMonthlySavings": 261.00692301525544,
+      "resourceMonthlySavings": 15237.160911161254,
+      "monthlySavings": 15498.16783417651
+    },
+    "path-weld": {
+      "mode": "Welding",
+      "currency": "IDR",
+      "jobs": 320,
+      "yieldPercent": 82,
+      "motion": {
+        "original": {
+          "cycle": 248.8299476061202,
+          "travelSeconds": 139.11566189183446,
+          "kWh": 0.2515982689092393,
+          "activeSeconds": 109.71428571428574,
+          "activeMm": 768,
+          "travelMm": 22258.505902693512
+        },
+        "candidate": {
+          "cycle": 186.36386744118758,
+          "travelSeconds": 76.64958172690187,
+          "kWh": 0.22210039772024331,
+          "activeSeconds": 109.71428571428571,
+          "activeMm": 768,
+          "travelMm": 12263.933076304302
+        }
+      },
+      "material": {
+        "original": {
+          "arcStarts": 8,
+          "arcSeconds": 109.71428571428574,
+          "weldMm": 768,
+          "shieldSeconds": 149.71428571428572,
+          "extraSeconds": 24.778915472958616,
+          "argonLitres": 29.08220019787405,
+          "fillerGrams": 10.752,
+          "tungstenElectrodeEquivalent": 0.015238095238095242
+        },
+        "candidate": {
+          "arcStarts": 8,
+          "arcSeconds": 109.71428571428571,
+          "weldMm": 768,
+          "shieldSeconds": 149.71428571428572,
+          "extraSeconds": 9.162395431725464,
+          "argonLitres": 26.479446857668528,
+          "fillerGrams": 10.752,
+          "tungstenElectrodeEquivalent": 0.015238095238095238
+        }
+      },
+      "electricityMonthlySavings": 17462.739743885628,
+      "resourceMonthlySavings": 83288.10688657682,
+      "monthlySavings": 100750.84663046245
+    },
+    "path-weld-jpy": {
+      "mode": "Welding",
+      "currency": "JPY",
+      "jobs": 320,
+      "yieldPercent": 82,
+      "motion": {
+        "original": {
+          "cycle": 248.8299476061202,
+          "travelSeconds": 139.11566189183446,
+          "kWh": 0.2515982689092393,
+          "activeSeconds": 109.71428571428574,
+          "activeMm": 768,
+          "travelMm": 22258.505902693512
+        },
+        "candidate": {
+          "cycle": 186.36386744118758,
+          "travelSeconds": 76.64958172690187,
+          "kWh": 0.22210039772024331,
+          "activeSeconds": 109.71428571428571,
+          "activeMm": 768,
+          "travelMm": 12263.933076304302
+        }
+      },
+      "material": {
+        "original": {
+          "arcStarts": 8,
+          "arcSeconds": 109.71428571428574,
+          "weldMm": 768,
+          "shieldSeconds": 149.71428571428572,
+          "extraSeconds": 24.778915472958616,
+          "argonLitres": 29.08220019787405,
+          "fillerGrams": 10.752,
+          "tungstenElectrodeEquivalent": 0.015238095238095242
+        },
+        "candidate": {
+          "arcStarts": 8,
+          "arcSeconds": 109.71428571428571,
+          "weldMm": 768,
+          "shieldSeconds": 149.71428571428572,
+          "extraSeconds": 9.162395431725464,
+          "argonLitres": 26.479446857668528,
+          "fillerGrams": 10.752,
+          "tungstenElectrodeEquivalent": 0.015238095238095238
+        }
+      },
+      "electricityMonthlySavings": 158.75217948986935,
+      "resourceMonthlySavings": 757.1646080597891,
+      "monthlySavings": 915.9167875496585
+    },
+    "path-zero-volume": {
+      "mode": "Welding",
+      "currency": "IDR",
+      "jobs": 0,
+      "yieldPercent": 82,
+      "motion": {
+        "original": {
+          "cycle": 248.8299476061202,
+          "travelSeconds": 139.11566189183446,
+          "kWh": 0.2515982689092393,
+          "activeSeconds": 109.71428571428574,
+          "activeMm": 768,
+          "travelMm": 22258.505902693512
+        },
+        "candidate": {
+          "cycle": 186.36386744118758,
+          "travelSeconds": 76.64958172690187,
+          "kWh": 0.22210039772024331,
+          "activeSeconds": 109.71428571428571,
+          "activeMm": 768,
+          "travelMm": 12263.933076304302
+        }
+      },
+      "material": {
+        "original": {
+          "arcStarts": 8,
+          "arcSeconds": 109.71428571428574,
+          "weldMm": 768,
+          "shieldSeconds": 149.71428571428572,
+          "extraSeconds": 24.778915472958616,
+          "argonLitres": 29.08220019787405,
+          "fillerGrams": 10.752,
+          "tungstenElectrodeEquivalent": 0.015238095238095242
+        },
+        "candidate": {
+          "arcStarts": 8,
+          "arcSeconds": 109.71428571428571,
+          "weldMm": 768,
+          "shieldSeconds": 149.71428571428572,
+          "extraSeconds": 9.162395431725464,
+          "argonLitres": 26.479446857668528,
+          "fillerGrams": 10.752,
+          "tungstenElectrodeEquivalent": 0.015238095238095238
+        }
+      },
+      "electricityMonthlySavings": 0,
+      "resourceMonthlySavings": 0,
+      "monthlySavings": 0
+    },
+    "path-laser-valve-off": {
+      "mode": "Laser",
+      "currency": "IDR",
+      "jobs": 320,
+      "yieldPercent": 82,
+      "motion": {
+        "original": {
+          "cycle": 241.7485097827808,
+          "travelSeconds": 20.948509782780896,
+          "kWh": 0.33522661871994053,
+          "activeSeconds": 220.7999999999999,
+          "activeMm": 2208,
+          "travelMm": 733.1978423973279
+        },
+        "candidate": {
+          "cycle": 241.181651117931,
+          "travelSeconds": 20.38165111793114,
+          "kWh": 0.3347857286472796,
+          "activeSeconds": 220.79999999999987,
+          "activeMm": 2208,
+          "travelMm": 713.3577891275869
+        }
+      },
+      "material": {
+        "original": 2.7599999999999985,
+        "candidate": 2.7599999999999985
+      },
+      "electricityMonthlySavings": 261.00692301525544,
+      "resourceMonthlySavings": 0,
+      "monthlySavings": 261.00692301525544
+    },
+    "cnc-batch": {
+      "runs": {
+        "baseline": {
+          "time": 394.6694544092333,
+          "energyKWh": 0.20827430296030047,
+          "removedMm3": 22456,
+          "chipMassKg": 0.0606312,
+          "wearIdr": 31339.17801760585
+        },
+        "optimized": {
+          "time": 382.84204915494803,
+          "energyKWh": 0.20219633081573718,
+          "removedMm3": 22456,
+          "chipMassKg": 0.0606312,
+          "wearIdr": 31339.17801760585
+        }
+      },
+      "attempts": 6,
+      "accepted": 5,
+      "batchSeconds": 2400.0522949296883,
+      "batchKWh": 1.463177984894423,
+      "specificKWh": 0.29263559697888464,
+      "batchCostIdr": 569741.9473776898,
+      "costBreakdownIdr": {
+        "electricity": 2706.8792720546826,
+        "tooling": 188035.0681056351,
+        "material": 235000,
+        "labor": 87000,
+        "rework": 12000,
+        "setup": 45000
+      }
+    },
+    "cnc-zero-accepted": {
+      "runs": {
+        "baseline": {
+          "time": 394.6694544092333,
+          "energyKWh": 0.20827430296030047,
+          "removedMm3": 22456,
+          "chipMassKg": 0.0606312,
+          "wearIdr": 31339.17801760585
+        },
+        "optimized": {
+          "time": 382.84204915494803,
+          "energyKWh": 0.20219633081573718,
+          "removedMm3": 22456,
+          "chipMassKg": 0.0606312,
+          "wearIdr": 31339.17801760585
+        }
+      },
+      "attempts": 6,
+      "accepted": 0,
+      "batchSeconds": 2400.0522949296883,
+      "batchKWh": 1.463177984894423,
+      "specificKWh": null,
+      "batchCostIdr": 569741.9473776898,
+      "costBreakdownIdr": {
+        "electricity": 2706.8792720546826,
+        "tooling": 188035.0681056351,
+        "material": 235000,
+        "labor": 87000,
+        "rework": 12000,
+        "setup": 45000
+      }
+    },
+    "cnc-unknown-rework": {
+      "runs": {
+        "baseline": {
+          "time": 394.6694544092333,
+          "energyKWh": 0.20827430296030047,
+          "removedMm3": 22456,
+          "chipMassKg": 0.0606312,
+          "wearIdr": 31339.17801760585
+        },
+        "optimized": {
+          "time": 382.84204915494803,
+          "energyKWh": 0.20219633081573718,
+          "removedMm3": 22456,
+          "chipMassKg": 0.0606312,
+          "wearIdr": 31339.17801760585
+        }
+      },
+      "attempts": 6,
+      "accepted": 5,
+      "batchSeconds": 2400.0522949296883,
+      "batchKWh": null,
+      "specificKWh": null,
+      "batchCostIdr": null,
+      "costBreakdownIdr": {
+        "electricity": null,
+        "tooling": 188035.0681056351,
+        "material": 235000,
+        "labor": 87000,
+        "rework": 12000,
+        "setup": 45000
+      }
+    },
+    "cnc-unknown-power": {
+      "runs": {
+        "baseline": {
+          "time": 376.0307834355209,
+          "energyKWh": null,
+          "removedMm3": 22456,
+          "chipMassKg": 0.0606312,
+          "wearIdr": 31142.988643555662
+        },
+        "optimized": {
+          "time": 367.14923752476625,
+          "energyKWh": null,
+          "removedMm3": 22456,
+          "chipMassKg": 0.0606312,
+          "wearIdr": 31142.988643555662
+        }
+      },
+      "attempts": 6,
+      "accepted": 5,
+      "batchSeconds": 2305.8954251485975,
+      "batchKWh": null,
+      "specificKWh": null,
+      "batchCostIdr": null,
+      "costBreakdownIdr": {
+        "electricity": null,
+        "tooling": 186857.93186133396,
+        "material": 235000,
+        "labor": 87000,
+        "rework": 12000,
+        "setup": 45000
+      }
+    },
+    "manufacturing-di01": {
+      "runs": [
+        {
+          "run": "baseline",
+          "seconds": 221.75973547376609,
+          "kWh": 0.11857368520111895,
+          "removedMm3": 9080,
+          "electricityIdr": 177.86052780167842,
+          "specificKWh": null
+        },
+        {
+          "run": "candidate",
+          "seconds": 221.2470249199305,
+          "kWh": 0.11831020894428679,
+          "removedMm3": 9080,
+          "electricityIdr": 177.46531341643018,
+          "specificKWh": null
+        }
+      ],
+      "acceptedParts": null,
+      "electricityIdrKWh": 1500
+    },
+    "manufacturing-di12-accepted": {
+      "runs": [
+        {
+          "run": "baseline",
+          "seconds": 450.6238262704594,
+          "kWh": 0.2457372440556528,
+          "removedMm3": 27880,
+          "electricityIdr": 368.6058660834792,
+          "specificKWh": 0.2457372440556528
+        },
+        {
+          "run": "candidate",
+          "seconds": 450.6238262704594,
+          "kWh": 0.2457372440556528,
+          "removedMm3": 27880,
+          "electricityIdr": 368.6058660834792,
+          "specificKWh": 0.2457372440556528
+        }
+      ],
+      "acceptedParts": 1,
+      "electricityIdrKWh": 1500
+    },
+    "manufacturing-laser": {
+      "gasNm3": 0.14055555555555557,
+      "seconds": 17.52323657577502
+    }
+  }
+}

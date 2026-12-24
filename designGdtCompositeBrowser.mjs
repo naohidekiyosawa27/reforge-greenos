@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import {createHash} from 'node:crypto'
 import {readFile} from 'node:fs/promises'
 import {fileURLToPath} from 'node:url'
 import {resolve,sep} from 'node:path'
@@ -8,12 +9,17 @@ const directory=new URL('./design-fixtures/independent-verification/',import.met
 const fixture=name=>fileURLToPath(new URL(name,directory))
 const expected=JSON.parse(await readFile(new URL('expected.json',directory),'utf8'))
 const url=new URL('./Buka-GreenOS.html?view=design&lang=en',import.meta.url).href
-const browser=await chromium.launch({channel:'chrome',headless:true,args:['--enable-unsafe-swiftshader','--use-angle=swiftshader']})
 const compare=(actual,baseline,message)=>assert.deepEqual(actual,baseline,message)
 const faceIds=expected.target.bores.map(bore=>bore.viewerFace).sort()
 const scanVariant=process.argv.includes('--ocr')
 const staticBuild=process.argv.includes('--static')
 const baseUrl=staticBuild?'https://greenos.local.test/?view=design&lang=en':process.env.REFORGE_TEST_URL??url
+const name=scanVariant?'DI-51-composite-position-raster.pdf':expected.pdf
+const drawingHash=expected.sourceSha256[scanVariant?'rasterPdf':'pdf']
+for(const [file,hash] of [[name,drawingHash],[expected.basePdf,expected.sourceSha256.basePdf],[expected.step,expected.sourceSha256.step]]){
+  compare(createHash('sha256').update(await readFile(fixture(file))).digest('hex'),hash,file+' manifest hash')
+}
+const browser=await chromium.launch({channel:'chrome',headless:true,args:['--enable-unsafe-swiftshader','--use-angle=swiftshader']})
 
 try{
   const page=await browser.newPage({viewport:{width:1500,height:1110},acceptDownloads:true})
@@ -35,7 +41,6 @@ try{
   page.on('pageerror',error=>errors.push(error.message))
   page.on('console',message=>{if(message.text().includes('OCR could not finish'))console.log(message.text())})
   await page.goto(baseUrl)
-  const name=scanVariant?'DI-51-composite-position-raster.pdf':expected.pdf
   await page.getByLabel('Upload drawing',{exact:true}).setInputFiles(fixture(name))
   const panel=page.getByRole('region',{name:'Automatic GD&T'})
   await expect(panel.getByText(/pages scanned.*frame candidates/)).toBeVisible({timeout:85000})
@@ -47,7 +52,11 @@ try{
     return JSON.parse(await readFile(await (await downloading).path(),'utf8'))
   }
   const report=await exportReview()
+  compare(report.sourcePair.status,'fixture','The browser must recognize the exact drawing/STEP pair.')
+  compare(report.project.drawing.sha256,drawingHash)
+  compare(report.project.cad.sha256,expected.sourceSha256.step)
   const rows=report.gdtScan.frames.filter(f=>f.stack)
+  if(process.argv.includes('--inspect-learned'))console.log(JSON.stringify(rows.map(row=>row.cellModel)))
   if(rows.length!==3)console.log(JSON.stringify(report.gdtScan,null,2),errors)
   compare(rows.length,3,'three tiers with no extra matches')
   compare(new Set(rows.map(row=>row.stack.id)).size,1)
@@ -68,6 +77,8 @@ try{
     compare(row.annotation.page,scanVariant?1:expected.page)
     compare(row.stack.row,index+1)
     compare(row.stack.total,3)
+    compare(row.cellModel.id,'reforge-gdt-cells-alpha-1')
+    if(scanVariant)compare(row.cellModel.candidates,[datum.tolerance.toFixed(2),...datum.datumRefs])
     compare([row.characteristic,row.tolerance,row.zone,row.datumRefs,row.unit],
       [expected.frame.characteristic,datum.tolerance,expected.frame.zone,datum.datumRefs,expected.unit],row.annotation.raw)
     if(!scanVariant){

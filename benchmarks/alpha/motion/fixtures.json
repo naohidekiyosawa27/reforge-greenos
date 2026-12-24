@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "provenance": "Synthetic scalar rest-to-rest trajectories. Positions and derivatives expressed in mm-based units.",
+  "cases": [
+    {
+      "id": "four-jerk-ramps",
+      "length_mm": 0.5,
+      "velocity_mm_s": 10,
+      "acceleration_mm_s2": 10,
+      "jerk_mm_s3": 2,
+      "expected_s": 2,
+      "peak_velocity_mm_s": 0.5,
+      "peak_acceleration_mm_s2": 1
+    },
+    {
+      "id": "constant-acceleration-sections",
+      "length_mm": 12,
+      "velocity_mm_s": 10,
+      "acceleration_mm_s2": 2,
+      "jerk_mm_s3": 2,
+      "expected_s": 6,
+      "peak_velocity_mm_s": 4,
+      "peak_acceleration_mm_s2": 2
+    },
+    {
+      "id": "cruise-section",
+      "length_mm": 20,
+      "velocity_mm_s": 4,
+      "acceleration_mm_s2": 2,
+      "jerk_mm_s3": 2,
+      "expected_s": 8,
+      "peak_velocity_mm_s": 4,
+      "peak_acceleration_mm_s2": 2
+    }
+  ]
+}

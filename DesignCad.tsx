@@ -45,8 +45,8 @@ function ShapedMesh({mesh,selection,datums,gdtSelection,clip,onPick}:{mesh:CADMe
   </mesh>)}</group>
 }
 
-export function DesignCad({model,selection,datums,focusedDatum,gdtSelection=false,features,onPick}:{model:CADModel|null;selection:Set<string>;datums:DatumHighlight[];focusedDatum:string;
-  gdtSelection?:boolean;features:Feature[];onPick:(face:CADFace|undefined,meshId:string)=>void}){
+export function DesignCad({model,selection,datums,focusedDatum,datumOverview,alphaFace,gdtSelection=false,features,onPick}:{model:CADModel|null;selection:Set<string>;datums:DatumHighlight[];focusedDatum:string;
+  datumOverview:boolean;alphaFace?:string;gdtSelection?:boolean;features:Feature[];onPick:(face:CADFace|undefined,meshId:string)=>void}){
   const ui=useInterfaceText()
 
   const [showBounds,B]=useState(true),[section,S]=useState(false),[offset,O]=useState(.5),[axis,A]=useState<0|1|2>(0)
@@ -68,11 +68,19 @@ export function DesignCad({model,selection,datums,focusedDatum,gdtSelection=fals
   if(!model)return <div className="di-empty">{ui("Load STEP for selectable B-rep face groups, or STL for mesh review.")}</div>
   const available=model.meshes.filter(m=>!component||m.id===component)
   const datum=datums.find(d=>d.label===focusedDatum)
-  const face=datum?.viewDirection?model.meshes.flatMap(mesh=>mesh.faces).find(f=>f.id===datum.faceIds[0]):undefined
+  const focusId=(datum?.viewDirection?datum.faceIds[0]:undefined)??alphaFace
+  const focusMesh=focusId?model.meshes.find(mesh=>mesh.faces.some(f=>f.id===focusId)):undefined
+  const face=focusMesh?.faces.find(f=>f.id===focusId)
   const target=face?mid(face.bounds):ctr
   let position:Vec3=[ctr[0]+max*1.45,ctr[1]-max*1.35,ctr[2]+max*1.2]
   let up:Vec3=[0,0,1]
-  const previewDirection=datum?.viewDirection??datums.find(d=>d.viewDirection)?.viewDirection
+  let previewDirection=datum?.viewDirection??((datumOverview||!gdtSelection)?datums.find(d=>d.viewDirection)?.viewDirection:undefined)
+  if(!previewDirection&&alphaFace&&face&&focusMesh){
+    const mesh=focusMesh,triangle=face.first*3
+    const point=(i:number)=>new Vector3().fromArray(mesh.positions,mesh.indices[triangle+i]*3)
+    const normal=point(1).sub(point(0)).cross(point(2).sub(point(0)))
+    if(normal.lengthSq()>0)previewDirection=normal.normalize().toArray()
+  }
   if(previewDirection){
     const direction=new Vector3(...previewDirection)
     up=Math.abs(direction.z)>.85?[0,1,0]:[0,0,1]
@@ -98,7 +106,7 @@ export function DesignCad({model,selection,datums,focusedDatum,gdtSelection=fals
         <color attach="background" args={['#101114']}/><ambientLight intensity={1.4}/><directionalLight position={[max,-max,2*max]} intensity={2.7}/>
         <directionalLight position={[-max,max,max]} intensity={.85}/>
         <OrbitControls target={target} maxDistance={max*6} minDistance={max*.12} makeDefault/>
-        {available.map(mesh=><ShapedMesh key={mesh.id} mesh={mesh} selection={selection} datums={datums} gdtSelection={gdtSelection} clip={clip} onPick={onPick}/>)}
+        {available.map(mesh=><ShapedMesh key={mesh.id} mesh={mesh} selection={selection} datums={datums} gdtSelection={gdtSelection||!!alphaFace} clip={clip} onPick={onPick}/>)}
         {!section&&features.map(f=>f.seamMm&&(!component||component===f.instanceId)?
           <Line key={f.id} points={f.seamMm} color="#f1f1f3" lineWidth={2.5}/>:null)}
         {showBounds&&<mesh position={ctr}><boxGeometry args={size}/><meshBasicMaterial visible={false}/><Edges color="#676b72"/></mesh>}

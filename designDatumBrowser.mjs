@@ -48,11 +48,66 @@ try{
       await expect(page.getByText(/NIST FTC-08 · .*sample/)).toBeVisible({timeout:35000})
     }
     await expect(page.getByRole('region',{name:'Automatic GD&T'}).getByText(/pages scanned.*frame candidates/)).toBeVisible({timeout:120000})
+    if(process.argv.includes('--tilted')){
+      await page.getByLabel('Drawing page',{exact:true}).selectOption('2')
+      await expect(page.getByLabel('PDF page 2',{exact:true})).toBeVisible()
+      await page.getByRole('button',{name:'Fit page',exact:true}).click()
+      await page.getByRole('button',{name:'Read tilted frame',exact:true}).click()
+      const paper=page.locator('.di-paper')
+      const size=await paper.boundingBox()
+      assert.ok(size)
+      const corners=[[721,270.5],[824.5,210.5],[751.5,288]]
+      for(const [x,y] of corners)await paper.click({position:{x:x*size.width/1030,y:y*size.height/796}})
+      await expect(page.getByRole('region',{name:'Automatic GD&T'}).getByRole('button',{name:'Scan PDF'})).toBeVisible({timeout:65000})
+      const job=page.waitForEvent('download')
+      await page.getByRole('button',{name:'Export design JSON',exact:true}).click()
+      const review=JSON.parse(await readFile(await (await job).path(),'utf8'))
+      const tilted=review.gdtScan.frames.filter(f=>f.rectification)
+      if(process.argv.includes('--inspect-pmi'))console.log(JSON.stringify({tilted,active:review.activeGdt}))
+      assert.equal(tilted.length,2,await page.getByRole('region',{name:'Automatic GD&T'}).innerText())
+      assert.deepEqual(tilted.map(row=>row.datumRefs),[['D','B','C'],['D','B','C']])
+      assert.deepEqual(tilted.map(row=>row.tolerance),[.04,.02])
+      assert.deepEqual(tilted.map(row=>[row.zone,row.modifierTokens[0]]),[['diameter','Ⓜ'],['diameter','Ⓜ']])
+      assert.equal(review.activeGdt.featureLink.stepControlId,'#61')
+      const target=Array.from({length:10},(_,i)=>'M1-F'+(53+i))
+      assert.deepEqual([...review.activeGdt.featureLink.directFaceIds].sort(),target)
+      assert.deepEqual(review.activeGdt.orderedDatumFaces.map(row=>[row.label,row.faceIds]),
+        [['D',['M1-F2']],['B',['M1-F18']],['C',['M1-F17']]])
+      const savedLink=review.stepPmiLinks.find(link=>link.control==='#61')
+      assert.equal(savedLink.review,'pending')
+      assert.equal(savedLink.drawingRows.length,2)
+      const model=page.getByRole('region',{name:'3D design model'})
+      const highlighted=(await model.getAttribute('data-highlighted-faces')).split(',')
+      assert.ok(target.every(face=>highlighted.includes(face)))
+      if(process.argv.includes('--pilot-preview')){
+        await page.locator('.di-view-grid').evaluate(el=>el.scrollIntoView({block:'start'}))
+        await page.screenshot({path:fileURLToPath(new URL('./../evidence/final-ai/design-pilot-ftc08.png',import.meta.url))})
+      }
+      const wrongStep=await readFile(new URL('./design-fixtures/nist-ctc03/CTC-03.step',import.meta.url))
+      await page.getByLabel('Upload CAD',{exact:true}).setInputFiles({name:stepFile.file,mimeType:'application/octet-stream',buffer:wrongStep})
+      await expect(page.getByRole('button',{name:'Confirm file pair',exact:true})).toBeVisible({timeout:35000})
+      await expect(model).toHaveAttribute('data-datum-faces','{}')
+      await expect(model).toHaveAttribute('data-highlighted-faces','')
+      const mismatch=page.waitForEvent('download')
+      await page.getByRole('button',{name:'Export design JSON',exact:true}).click()
+      const mismatchReport=JSON.parse(await readFile(await (await mismatch).path(),'utf8'))
+      assert.equal(mismatchReport.sourcePair.status,'unconfirmed')
+      assert.deepEqual(mismatchReport.stepPmiLinks,[])
+      assert.ok(mismatchReport.datumRows.every(row=>!row.binding))
+      console.log('FTC-08 page 2 tilted drawing frame matched AP242 composite #61 with ten controlled faces.')
+      console.log('A different STEP with the same filename did not inherit the drawing or datum links.')
+      await page.close()
+      continue
+    }
     const exportJob=page.waitForEvent('download')
     await page.getByRole('button',{name:'Export design JSON',exact:true}).click()
     const report=JSON.parse(await readFile(await (await exportJob).path(),'utf8'))
     if(process.argv.includes('--inspect'))console.log(JSON.stringify({version,rows:report.datumRows,scan:report.gdtScan.datumSymbols,
       imageFailures:report.gdtScan.imageFailures,ocrFailures:report.gdtScan.ocrFailures},null,2))
+    if(process.argv.includes('--inspect-pmi'))console.log(JSON.stringify({
+      tolerances:report.cadEvidence.pmi.tolerances,
+      parsedFrames:report.gdtScan.frames.map(({annotation,kind,tolerance,zone,datumRefs,stack})=>({page:annotation.page,raw:annotation.raw,kind,tolerance,zone,datumRefs,stack})),
+    }))
     assert.deepEqual(report.gdtScan.ocrFailures,[])
     assert.deepEqual(report.gdtScan.imageFailures,[])
     const drawingFile=version==='original'?benchmark.files.originalPdf:benchmark.files.rasterPdf
@@ -136,7 +191,14 @@ try{
         .toBeGreaterThan(24)
     }
     if(!geometryOnly){
-      await section.getByRole('button',{name:'Show all datum faces',exact:true}).click()
+      const overview=section.getByRole('button',{name:'Show all datum faces',exact:true})
+      await overview.click()
+      await expect(overview).toHaveAttribute('aria-pressed','true')
+      const shown=JSON.parse(await viewer.getAttribute('data-datum-faces'))
+      for(const label of labels){
+        const expected=benchmark.datums[label]
+        assert.deepEqual(shown[label],expected.expectedGreenOSFaceKeys??[expected.expectedGreenOSFaceKey])
+      }
       await expect.poll(async()=>(await renderedPixelCounts()).filter(n=>n>24).length).toBeGreaterThanOrEqual(1)
     }
     if(process.argv.includes('--preview')){

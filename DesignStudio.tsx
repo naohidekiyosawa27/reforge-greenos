@@ -5,20 +5,22 @@ import {Check,Download,FileUp,GitMerge,Layers3,Trash2,X} from 'lucide-react'
 import {DesignDrawing} from './DesignDrawing'
 import {DesignCad} from './DesignCad'
 import {datumColor,DesignDatumReview,matchDrawingDatums} from './designDatumReview'
-import {datumSample,datumSampleBytes,identifyDatumSample} from './designDatumSamples'
+import {datumSample,datumSampleBytes,identifyDatumSample,reviewedGdtPairs} from './designDatumSamples'
+import {assessDesignPair} from './designPairing'
 import {createRegistration,DesignGdtReview,type GdtAlignment,type GdtPick} from './DesignGdtReview'
-import {scanPdfGdt,type GdtScanResult} from './designGdtScan'
-import {suggestGdtLinks} from './designGdtLinks'
+import {scanPdfGdt,scanRectifiedFrame,type GdtScanResult} from './designGdtScan'
+import {matchStepDrawingControl,suggestGdtLinks} from './designGdtLinks'
 import type {DrawingPoint,GdtFrame,GdtLinkResult} from './designGdtTypes'
 import {FeatureList,RequirementEditor,SourceIdentity,ToleranceBench,num} from './DesignReview'
 import {approvalSummary,designSources} from './designSources'
 import nistMetrics from './ml/nist-pairs/run/metrics.json'
 import gdtMetrics from './ml/gdt-run/metrics.json'
 import gdtFields from './ml/gdt-run/fields/metrics.json'
-import mfcadMetrics from './ml/mfcad-run/metrics.json'
+import cellMetrics from './ml/gdt-cell-run/metrics.json'
+import mfcadMetrics from './ml/final-alpha/stock-frame/metrics.json'
 import {bindFixtureFeatures,discoverFaces} from './designFeatures'
 import {designDemos,designRegistry,findFixtureEvidence,fixtureBytes} from './designFixtures'
-import {approveSnapshot,buildPlan,designVersion,draftRequirement,newProject,projectIssues,requirementIssues,revise} from './designEngine'
+import {approveSnapshot,buildPlan,cappReplayCases,cappReplayInputs,designVersion,draftRequirement,newProject,projectIssues,requirementIssues,revise} from './designEngine'
 import {checkSignature,decideKind,mediaLimit,type DxfSheet,type WorkerInput,type WorkerResult} from './designImport'
 import {readPdf,type PdfDrawing} from './designPdf'
 import type {Annotation,ApprovedSnapshot,Authority,Bounds2,CADFace,CADModel,DesignHandoff,DesignProject,Feature,FeatureType,LengthUnit,PlanInputs,Process,Requirement,SourceFile} from './designContracts'
@@ -30,6 +32,9 @@ const emptyInputs:PlanInputs={machineProfile:'',fixture:'',mat:'',capabilityMm:n
 const fineType:FeatureType[]=['unknown','through-hole','blind-hole','pocket','slot','datum-candidate','chamfer','shaft-od','tapered-cavity','weld-seam']
 const draftingFields:Partial<Requirement>={reviewState:'pending',reviewer:null,reviewedAt:null}
 const destinations=[['Setup Studio',7],['Path studio',0],['Resource AI',6],['Manufacturing Review',10]] as const
+const knownPairs=[...reviewedGdtPairs,...designDemos.map(demo=>({
+  drawingHashes:[demo.hashes[demo.id+'.pdf']],cadHashes:[demo.hashes[demo.id+'.step']],
+}))]
 const emptyAlignment=(page:number):GdtAlignment=>({page,axes:'XY',first:{featureId:'',point:null},second:{featureId:'',point:null}})
 function parseLocal(input:WorkerInput,signal:AbortSignal):Promise<WorkerResult>{
   return new Promise((resolve,reject)=>{
@@ -66,6 +71,11 @@ export function DesignStudio({language,onHandoff,onInvalidate}:{language:Languag
   const [confirmDelete,CD]=useState(false)
   const [gdtScan,GS]=useState<GdtScanResult|null>(null),[gdtProgress,GP]=useState<[number,number]|null>(null),[gdtError,GE]=useState('')
   const [focusedDatum,FD]=useState('')
+  const [datumOverview,setDatumOverview]=useState(false)
+  const [alphaFace,setAlphaFace]=useState('')
+  const [confirmedPair,setConfirmedPair]=useState<string|null>(null)
+  const [pmiId,setPmiId]=useState('')
+  const [frameCorners,setFrameCorners]=useState<DrawingPoint[]|null>(null)
   const [gdtId,GI]=useState(''),[gdtFeature,GF]=useState<Record<string,string>>({}),[gdtTargets,GT]=useState<Record<string,DrawingPoint>>({})
   const [gdtAlignment,GA]=useState<GdtAlignment|null>(null),[gdtPick,GK]=useState<GdtPick|null>(null)
   const abort=useRef<AbortController|null>(null),livePdf=useRef<PdfDrawing|null>(null)
@@ -84,20 +94,34 @@ export function DesignStudio({language,onHandoff,onInvalidate}:{language:Languag
   const manualGdtFeature=gdtFeature[gdtLinkId]
   const alignment=gdtAlignment?.page===page?gdtAlignment:emptyAlignment(page)
   const registration=createRegistration(alignment,project.features)
-  const sourceConflict=!!(project.drawing?.partNumber&&project.cad?.partNumber&&project.drawing.partNumber.toUpperCase()!==project.cad.partNumber.toUpperCase())
-    ||!!(project.drawing?.revision&&project.cad?.revision&&project.drawing.revision.toUpperCase()!==project.cad.revision.toUpperCase())
+  const pair=assessDesignPair(project.drawing,project.cad,knownPairs,confirmedPair)
+  const pairReady=pair.status==='confirmed'||pair.status==='fixture'
   const gdtLink=useMemo<GdtLinkResult|undefined>(()=>{
     if(!gdtFrame)return
+    if(!pairReady)return {status:'unmatched',featureIds:[],reason:'needs-registration'}
     if(manualGdtFeature)return {status:'candidate',featureIds:[manualGdtFeature],reason:'registered-view'}
-    if(sourceConflict)return {status:'unmatched',featureIds:[],reason:'needs-registration'}
+    const semantic=matchStepDrawingControl(gdtFrame,gdtScan?.frames??[],drawingUnit,cad?.pmi.tolerances??[])
+    if(semantic)return semantic
     return suggestGdtLinks({...gdtFrame,target:gdtTargets[gdtLinkId]??gdtFrame.target},
       [...annotations,...(gdtScan?.ocrAnnotations??[])],project.features,drawingUnit,registration)
-  },[gdtFrame,manualGdtFeature,sourceConflict,gdtTargets,gdtLinkId,annotations,gdtScan?.ocrAnnotations,project.features,drawingUnit,registration])
+  },[gdtFrame,manualGdtFeature,pairReady,gdtTargets,gdtLinkId,annotations,gdtScan,project.features,drawingUnit,registration,cad])
   const selectedFeatures=new Set(requirement?.featureIds??(feature?[feature]:gdtLink?.featureIds??[]))
   const selectedFaces=new Set(project.features.filter(f=>selectedFeatures.has(f.id)).flatMap(f=>f.faceIds))
+  const alpha=cad?.stepAlpha
+  const selectedAlpha=alpha?.faces.find(face=>face.faceId===alphaFace)
+  if(selectedAlpha)selectedFaces.add(selectedAlpha.faceId)
+  const pmiControl=cad?.pmi.tolerances?.find(control=>control.id===pmiId)
+  if(pmiControl)for(const id of pmiControl.faceIds)selectedFaces.add(id)
+  if(!requirement&&!feature&&!hit)for(const id of gdtLink?.directFaceIds??[])selectedFaces.add(id)
   const datumRows=matchDrawingDatums(gdtScan?.datumSymbols??[],gdtFrame?.datumRefs??[],gdtFrame?.annotation,
-    cad?.pmi.datums??[],sourceConflict,page)
-  const datumHighlights=datumRows.flatMap(({label,binding})=>binding?.status==='matched'&&(!focusedDatum||focusedDatum===label)?
+    cad?.pmi.datums??[],!pairReady,page)
+  const tierDatums=gdtFrame?.stack?gdtFrame.datumRefs.map(label=>{
+    const match=datumRows.find(row=>row.label===label)?.binding
+    return {label,faceIds:match?.status==='matched'?match.faceIds:[],status:match?.status??'unresolved'}
+  }):undefined
+  const visibleDatumRows=pmiControl?[]:gdtLink?.stepControlId&&!focusedDatum&&!datumOverview
+    ?datumRows.filter(row=>gdtFrame?.datumRefs.includes(row.label)):datumRows
+  const datumHighlights=visibleDatumRows.flatMap(({label,binding})=>binding?.status==='matched'&&(!focusedDatum||focusedDatum===label)?
     [{label,faceIds:binding.faceIds,color:datumColor(label),viewDirection:binding.viewDirection}]:[])
   if(hit?.face)selectedFaces.add(hit.face.id)
   const chosenAnnotations=new Set(project.requirements.filter(r=>r.id===select||!requirement&&r.featureIds.includes(feature))
@@ -106,11 +130,12 @@ export function DesignStudio({language,onHandoff,onInvalidate}:{language:Languag
   if(gdtFrame)chosenAnnotations.add(gdtFrame.annotation.id)
   if(focusedDatum){const datum=datumRows.find(row=>row.label===focusedDatum);if(datum)chosenAnnotations.add(datum.evidence.id)}
   const shownAnnotations=[...annotations,...(gdtScan?.frames.map(f=>f.annotation)??[]),...(gdtScan?.datumSymbols??[]),...(annotation?.type==='OCR text'?[annotation]:[])]
-  const issues=useMemo(()=>projectIssues(project),[project])
+  const issues=useMemo(()=>[...projectIssues(project),...(pair.status==='unconfirmed'?['Confirm the drawing and CAD pair.']:[])],[project,pair.status])
   const plan=useMemo(()=>snapshot?buildPlan(snapshot,project.version,inputs):null,[snapshot,project.version,inputs])
   useEffect(()=>()=>{abort.current?.abort();gdtAbort.current?.abort();livePdf.current?.dispose()},[])
-  useEffect(()=>{GF({});GT({});GA(null);GK(null);FD('')},[pdf,cad])
-  useEffect(()=>{GK(null)},[page])
+  useEffect(()=>{GF({});GT({});GA(null);GK(null);FD('');setDatumOverview(false)},[pdf,cad])
+  useEffect(()=>{setConfirmedPair(null);GF({});GT({});GA(null);GK(null);FD('')},[pair.key])
+  useEffect(()=>{GK(null);setFrameCorners(null)},[page,pdf])
   function invalidate(){S(null);onInvalidate()}
   function edit(patch:Parameters<typeof revise>[1],event:string,reset=true){
     P(old=>revise(old,patch,event,reset));invalidate()
@@ -132,7 +157,7 @@ export function DesignStudio({language,onHandoff,onInvalidate}:{language:Languag
     if(error&&!task.signal.aborted)E(errorText(error))
   }
   function resetView(){
-    PG(1);Q('');F('');H(null);AO(null);LM(false);GK(null)
+    PG(1);Q('');F('');H(null);AO(null);LM(false);GK(null);setAlphaFace('');setPmiId('')
   }
   async function runGdt(drawing:PdfDrawing){
     gdtAbort.current?.abort()
@@ -143,6 +168,26 @@ export function DesignStudio({language,onHandoff,onInvalidate}:{language:Languag
       GS(result)
       if(result.frames.length) GI(old=>result.frames.some(f=>f.annotation.id===old)?old:result.frames[0].annotation.id)
     }catch(err){if(gdtAbort.current===task&&!task.signal.aborted)GE(errorText(err))}
+    finally{if(gdtAbort.current===task){gdtAbort.current=null;GP(null)}}
+  }
+  async function markFrameCorner(point:DrawingPoint){
+    if(!pdf||!frameCorners)return
+    const corners=[...frameCorners,point]
+    if(corners.length<3){setFrameCorners(corners);return}
+    setFrameCorners(null)
+    const task=new AbortController()
+    gdtAbort.current?.abort();gdtAbort.current=task;GP([0,1]);GE('')
+    try{
+      const key='GDT-RECT-'+page+'-'+(++migration.current)
+      const rows=await scanRectifiedFrame(pdf,page,corners as [DrawingPoint,DrawingPoint,DrawingPoint],task.signal,key)
+      if(gdtAbort.current!==task)return
+      if(!rows.some(row=>row.tolerance!==null))throw Error('No readable tolerance in the selected area. Mark the edges of the control frame.')
+      GS(previous=>({
+        ...(previous??{pages:pdf.doc.numPages,imageFailures:[],ocrPages:[],ocrFailures:[],ocrAnnotations:[],datumSymbols:[],truncated:false}),
+        frames:[...(previous?.frames??[]),...rows],
+      }))
+      selectGdt(rows[0])
+    }catch(error){if(gdtAbort.current===task&&!task.signal.aborted)GE(errorText(error))}
     finally{if(gdtAbort.current===task){gdtAbort.current=null;GP(null)}}
   }
   function handleFile(event:React.ChangeEvent<HTMLInputElement>,side:'drawing'|'cad'){
@@ -250,17 +295,21 @@ export function DesignStudio({language,onHandoff,onInvalidate}:{language:Languag
     edit({requirements:project.requirements.map(r=>r.id===requirement.id?{...r,...patch,...draftingFields}:r)},'Requirement edited',false)
   }
   function selectAnnotation(a:Annotation){
-    if(a.type==='datum symbol'){FD(a.raw);PG(a.page);return}
+    setAlphaFace('');setPmiId('')
+    if(a.type==='datum symbol'){selectDatum(a.raw);PG(a.page);return}
     const frame=gdtScan?.frames.find(f=>f.annotation.id===a.id)
     if(frame){selectGdt(frame);return}
     GI('')
     AO(a);PG(a.page);F('');H(null);Q(project.requirements.find(r=>r.source?.id===a.id)?.id??'')
   }
   function selectGdt(frame:GdtFrame){
-    GI(frame.annotation.id);PG(frame.annotation.page);Q('');F('');H(null);AO(null);FD('')
+    setAlphaFace('');setPmiId('')
+    GI(frame.annotation.id);PG(frame.annotation.page);Q('');F('');H(null);AO(null);FD('');setDatumOverview(false)
   }
   function selectDatum(label:string){
+    setAlphaFace('');setPmiId('')
     FD(label)
+    setDatumOverview(!label)
     const record=datumRows.find(row=>row.label===label)
     if(record)PG(record.evidence.page)
   }
@@ -288,11 +337,13 @@ export function DesignStudio({language,onHandoff,onInvalidate}:{language:Languag
     GK(null)
   }
   function selectFeature(f:Feature){
+    setAlphaFace('');setPmiId('')
     F(f.id);Q('');H(null);AO(null)
     const linked=project.requirements.find(r=>r.featureIds.includes(f.id)&&r.source)
     if(linked?.source)PG(linked.source.page)
   }
   function pickFace(face:CADFace|undefined,meshId:string){
+    setAlphaFace('');setPmiId('')
     const associated=project.features.find(f=>face&&f.faceIds.includes(face.id))
     if(associated)selectFeature(associated)
     else {Q('');AO(null);F('')}
@@ -328,14 +379,31 @@ export function DesignStudio({language,onHandoff,onInvalidate}:{language:Languag
     edit({requirements:project.requirements.map(r=>r.id===requirement.id?{...r,reviewState:'approved',reviewer:reviewer.trim(),reviewedAt:new Date().toISOString()}:r)},'Requirement approved',false)
   }
   function approve(){
+    if(!pairReady)return
     try{S(approveSnapshot(project,reviewer,cad?.bounds??null));N('Review snapshot pinned to revision '+project.version+'.');E('')}
     catch(err){E(errorText(err))}
   }
   function jsonReport(){
+    const frames=gdtScan?.frames??[]
+    const sourceUnit=project.drawing?.originalUnits
+    const knownUnit=sourceUnit==='mm'||sourceUnit==='in'?sourceUnit:null
+    const stepPmiLinks=pairReady?frames.filter(frame=>!frame.stack||frame.stack.row===1).flatMap(frame=>{
+      const link=matchStepDrawingControl(frame,frames,frame.unit??knownUnit,cad?.pmi.tolerances??[])
+      if(!link?.stepControlId)return []
+      const reviewed=frame.stack?frames.filter(row=>row.stack?.id===frame.stack?.id).sort((a,b)=>a.stack!.row-b.stack!.row):[frame]
+      return [{control:link.stepControlId,faceIds:link.directFaceIds,review:'pending',drawingRows:reviewed.map(row=>({
+        annotationId:row.annotation.id,datumRefs:row.datumRefs.map(label=>{
+          const datum=cad?.pmi.datums?.find(datum=>datum.label===label&&datum.status==='matched')
+          return {label,faceIds:datum?.faceIds??[]}
+        }),
+      }))}]
+    }):[]
     exportFile(JSON.stringify({schemaVersion:1,modelVersion:designVersion,scope:'engineering review only',units:{length:'mm',angle:'degrees on input'},
       assumptions:['Uploaded features are unverified candidates.', 'Entered capability is a reviewer declaration.',
         'This report contains no measured results or executable instructions.'],
-      project,annotations,snapshot,plan,gdtScan,gdtAlignment,gdtTargets,gdtFeature,datumRows,bounds:cad?.bounds??null,cadEvidence:cad?{kind:cad.kind,hierarchy:cad.hierarchy,pmi:cad.pmi,
+      project,annotations,snapshot,plan,gdtScan,gdtAlignment,gdtTargets,gdtFeature,datumRows,sourcePair:{status:pair.status},stepPmiLinks,
+      activeGdt:gdtFrame?{id:gdtFrame.annotation.id,featureLink:gdtLink,orderedDatumFaces:tierDatums}:undefined,
+      bounds:cad?.bounds??null,cadEvidence:cad?{kind:cad.kind,hierarchy:cad.hierarchy,pmi:cad.pmi,stepAlpha:cad.stepAlpha,
         topologyValidation:cad.topologyValidation,faces:cad.meshes.flatMap(m=>m.faces)}:null},null,2),project.projectId+'-design-review.json')
   }
   function textReport(){
@@ -393,11 +461,32 @@ export function DesignStudio({language,onHandoff,onInvalidate}:{language:Languag
           <SourceIdentity label="CAD" source={project.cad} onChange={patch=>editSource('cad',patch)}/></div>
       </details>
     </section>
+    {(pair.status==='unconfirmed'||pair.status==='conflict')&&<section className="panel pad di-panel" aria-label="Drawing and CAD pair">
+      <div className="di-row"><p>{pair.status==='conflict'
+        ?(language==='id'?'Nomor part atau revisi berbeda. Periksa metadata sumber.':t('Part number or revision differs. Review source metadata.','部品番号または改訂が異なります。ソース情報を確認してください。'))
+        :(language==='id'?'Konfirmasi kedua file sebelum mencocokkan GD&T dengan muka CAD.':t('Confirm both files before linking GD&T to CAD faces.','幾何公差を CAD 面と照合する前にファイルの組を確認してください。'))}</p>
+        {pair.status==='unconfirmed'&&<button type="button" className="compact" onClick={()=>{
+          setConfirmedPair(pair.key);edit({},'Reviewer confirmed the current drawing and CAD pair')
+        }}>{language==='id'?'Konfirmasi pasangan':t('Confirm file pair','ファイルの組を確認')}</button>}
+      </div>
+      <small>{project.drawing?.name} / {project.cad?.name}</small>
+    </section>}
     <div ref={panel} className="di-view-grid" style={{'--di-split':split+'%'} as React.CSSProperties}>
       <section className="panel di-view-card"><div className="panelhead"><h2>{ui("Drawing")}</h2>
         <small>{project.drawing?.type.toUpperCase()??'NO FILE'} · {project.drawing?.revision??'REV UNKNOWN'}</small></div>
+        {pdf&&project.sourceKind==='user'&&<div className="di-view-toolbar">
+          <button className="compact" disabled={!!gdtProgress} type="button" onClick={()=>{
+            GK(null);setFrameCorners(frameCorners?null:[])
+          }}>{frameCorners?(language==='id'?'Batalkan pemilihan frame':t('Cancel frame selection','公差枠の選択を中止')):
+            language==='id'?'Baca frame miring':t('Read tilted frame','傾いた公差枠を読む')}</button>
+          {frameCorners&&<small role="status">{[
+            language==='id'?'Tandai sudut kiri atas':t('Mark top-left','左上を指定'),
+            language==='id'?'Tandai sudut kanan atas':t('Mark top-right','右上を指定'),
+            language==='id'?'Tandai sudut kiri bawah':t('Mark bottom-left','左下を指定'),
+          ][frameCorners.length]}</small>}
+        </div>}
         <DesignDrawing pdf={pdf} dxf={dxf} annotations={shownAnnotations} selected={chosenAnnotations} page={page} setPage={PG} onSelect={selectAnnotation} onBox={manualBox}
-          onPoint={gdtPick?pickDrawingPoint:undefined} markers={[alignment.first.point,alignment.second.point,
+          onPoint={frameCorners?(point)=>void markFrameCorner(point):gdtPick?pickDrawingPoint:undefined} markers={frameCorners??[alignment.first.point,alignment.second.point,
             gdtFrame?.annotation.page===page?gdtTargets[gdtLinkId]??gdtFrame.target??null:null]}/>
         {annotation&&<div className="di-selection"><span>{annotation.raw||'Manual crop'}</span><button className="compact" onClick={createRequirement}>{ui("Add selected requirement")}</button></div>}
       </section>
@@ -410,17 +499,58 @@ export function DesignStudio({language,onHandoff,onInvalidate}:{language:Languag
         }}/>
       <section className="panel di-view-card"><div className="panelhead"><h2>{ui("CAD model")}</h2>
         <small>{project.cad?.type.toUpperCase()??'NO FILE'} · {project.cad?.revision??'REV UNKNOWN'}</small></div>
-        <DesignCad model={cad} selection={selectedFaces} datums={datumHighlights} focusedDatum={focusedDatum}
-          gdtSelection={!!gdtFrame&&!hit&&!feature&&(!requirement||requirement.source?.id===gdtFrame.annotation.id)} features={project.features} onPick={pickFace}/>
-        {cad&&<div className="di-view-footer"><span>{ui("PMI token indicators ·")} {cad.pmi.detectedTokens}</span><span>{cad.pmi.semantic==='datum-face-subset'
+        <DesignCad model={cad} selection={selectedFaces} datums={datumHighlights} focusedDatum={focusedDatum} datumOverview={datumOverview} alphaFace={alphaFace}
+          gdtSelection={!!pmiControl||!!gdtFrame&&!hit&&!feature&&(!requirement||requirement.source?.id===gdtFrame.annotation.id)} features={project.features} onPick={pickFace}/>
+        {cad&&<div className="di-view-footer"><span>{ui("PMI token indicators ·")} {cad.pmi.detectedTokens}</span><span>{cad.pmi.semantic==='tolerance-face-subset'
+          ?(language==='id'?'Toleransi semantik AP242':t('AP242 semantic tolerances','AP242 セマンティック公差')):cad.pmi.semantic==='datum-face-subset'
           ?(language==='id'?'Tautan datum AP242':t('AP242 datum links','AP242 データムリンク')):ui("Graphic / semantic association unavailable")}</span></div>}
       </section>
     </div>
+    {!!cad?.pmi.tolerances?.length&&<section className="panel pad di-panel" aria-label="STEP AP242 tolerances">
+      <div className="di-row"><h2>{language==='id'?'Toleransi STEP AP242':t('STEP AP242 tolerances','STEP AP242 公差')}</h2><small>{cad.pmi.tolerances.length}</small></div>
+      <label className="di-field">{language==='id'?'Sorot fitur dari PMI STEP':t('Highlight features from STEP PMI','STEP PMI の形状を強調表示')}
+        <select aria-label="STEP AP242 control" value={pmiId} onChange={e=>{
+          setPmiId(e.target.value);setAlphaFace('');Q('');F('');H(null);GI('');FD('')
+        }}>
+          <option value="">{language==='id'?'Pilih toleransi':t('Select tolerance','公差を選択')}</option>
+          {cad.pmi.tolerances.map(control=><option key={control.id} value={control.id}>
+            {control.id} · {control.segments.map(segment=>segment.kind+' '+Number(segment.mm.toPrecision(6))+' mm').join(' / ')}
+          </option>)}
+        </select>
+      </label>
+      {pmiControl&&<div>
+        <p>{pmiControl.segments.map(segment=>[segment.entity,segment.kind,
+          (segment.zone==='diameter'?'⌀ ':'')+Number(segment.mm.toPrecision(6))+' mm',
+          segment.modifier,...segment.datums].filter(Boolean).join(' · ')).join(' / ')}</p>
+        <small>{pmiControl.faceIds.join(', ')}</small>
+      </div>}
+    </section>}
+    {alpha&&<section className="panel pad di-panel" aria-label="STEP Alpha">
+      <div className="di-row"><h2>STEP Alpha</h2><small>{alpha.modelId}</small></div>
+      {alpha.status==='scored'?<>
+        <p>{language==='id'?'Kandidat fitur per muka · model lokal dilatih pada MFCAD sintetis.':t('Face candidates · local model trained on synthetic MFCAD.','面ごとの候補 · 合成 MFCAD データで学習したローカルモデル。')}</p>
+        <label className="di-field">{language==='id'?'Sorot muka STEP':t('Highlight STEP face','STEP 面を強調表示')}
+          <select aria-label="STEP Alpha face" value={alphaFace} onChange={e=>{
+            setAlphaFace(e.target.value);setPmiId('');Q('');F('');H(null);GI('');FD('')
+          }}>
+            <option value="">{language==='id'?'Pilih muka':t('Select face','面を選択')}</option>
+            {alpha.faces.map(face=><option key={face.faceId} value={face.faceId}>{face.faceId} · #{face.stepEntity} · {face.label??
+              (language==='id'?'Perlu ditinjau':t('Review needed','要確認'))}</option>)}
+          </select>
+        </label>
+        {selectedAlpha&&<p>{language==='id'?'Keyakinan pada benchmark sintetis':t('Confidence on synthetic benchmark','合成ベンチマークでの信頼度')}
+          {' · '}{selectedAlpha.score.toFixed(3)} · {language==='id'?'ambang review':t('review threshold','レビューしきい値')} {alpha.threshold}</p>}
+      </>:<p>{alpha.status==='unsupported'?
+        (language==='id'?'Geometri di luar cakupan model planar.':t('Geometry outside the planar model scope.','平面モデルの対象外です。')):
+        (language==='id'?'Model lokal tidak dapat dimuat.':t('Local model unavailable.','ローカルモデルを利用できません。'))} {alpha.detail}</p>}
+    </section>}
     {pdf&&project.sourceKind==='user'&&<DesignDatumReview language={language} rows={datumRows} selected={focusedDatum}
+      allVisible={!focusedDatum&&!pmiControl&&(datumOverview||!gdtLink?.stepControlId)}
       loading={!!gdtProgress} onSelect={selectDatum} hasCad={!!cad}/>}
     {pdf&&project.sourceKind==='user'&&<DesignGdtReview language={language} state={gdtScan} progress={gdtProgress} error={gdtError}
       page={page} onOcrText={selectAnnotation}
       unit={drawingUnit} selected={gdtFrame} link={gdtLink} features={project.features} pickedFeature={hit?activeFeature:undefined}
+      tierDatums={tierDatums} onDatum={selectDatum}
       onScan={()=>void runGdt(pdf)} onStop={()=>{gdtAbort.current?.abort();gdtAbort.current=null;GP(null)}} onSelect={selectGdt}
       onCandidate={id=>{GF(prev=>({...prev,[gdtLinkId]:id}));F('');Q('');H(null)}} onAdd={addGdtRequirement}
       existing={!!gdtFrame&&project.requirements.some(r=>r.source?.id===gdtFrame.annotation.id)} alignment={alignment}
@@ -473,6 +603,10 @@ export function DesignStudio({language,onHandoff,onInvalidate}:{language:Languag
         {project.process==='weld'&&<label>{ui("Approved WPS reference")}<input value={project.wpsRef??''}
           onChange={e=>edit({wpsRef:e.target.value||null},'WPS reference updated')} placeholder={ui("Unknown")}/></label>}
       </div>
+      {project.sourceKind==='synthetic'&&pair.status==='fixture'&&cappReplayCases.includes(project.drawing?.partNumber??'')&&
+        <div className="di-controls"><button className="compact" onClick={()=>{I({...cappReplayInputs});onInvalidate()}}>
+          {language==='id'?'Gunakan asumsi CAPP sintetis':t('Use synthetic CAPP inputs','CAPP の合成入力を使う')}
+        </button></div>}
       {plan&&<>
         {!!plan.reasons.length&&<ul className="di-warn">{plan.reasons.map(reason=><li key={reason}>{ui(reason)}</li>)}</ul>}
         <div className="di-register">{plan.operations.map(op=><div className="di-plan-node" key={op.id}>
@@ -507,13 +641,12 @@ export function DesignStudio({language,onHandoff,onInvalidate}:{language:Languag
           <strong>{gdtMetrics.evaluation.nist_rectified.metrics.pixels.confusion.tp} / {gdtMetrics.evaluation.nist_rectified.counts_by_type.feature_control_frame}</strong></div>
         <div className="di-row"><span>{language==='id'?'Simbol, toleransi, dan datum terbaca persis · uji Cadsy':t('Exact symbol, tolerance and datum fields · Cadsy test','記号・公差・データムの完全一致 · Cadsy 評価')}</span>
           <strong>{gdtFields.test.allFieldsExact} / {gdtFields.test.total}</strong></div>
-        <small>{language==='id'?'Pembaca offline dilatih untuk potongan frame satu baris dengan kosakata terbatas. Pencarian frame pada lembar penuh dan transkripsi NIST belum dievaluasi.'
-          :t('The offline reader handles single-row crops with a fixed vocabulary. Full-sheet detection and NIST transcription remain unevaluated.',
-            'オフラインの読み取りは固定語彙の単一行画像が対象です。図面全体での検出と NIST の文字読み取りは未評価です。')}</small>
+        <div className="di-row"><span>{language==='id'?'Model sel baru · huruf datum pada area NIST yang sudah diluruskan':t('New cell reader · datum letters in rectified NIST regions','セル読み取りモデル · 補正済み NIST 領域のデータム文字')}</span>
+          <strong>{cellMetrics.nistRectifiedDatum.correct} / {cellMetrics.nistRectifiedDatum.total}</strong></div>
         <div className="di-row"><span>{language==='id'?'Pengenalan fitur STEP 3D · MFCAD sintetis':t('3D STEP feature recognition · synthetic MFCAD','3D STEP 加工特徴認識 · 合成 MFCAD')}</span>
-          <strong>{new Intl.NumberFormat(language).format(mfcadMetrics.data.train.faces)} {language==='id'?'permukaan latih':t('training faces','学習面')}</strong></div>
-        <div className="di-row"><span>{language==='id'?'Macro F1 pada model CAD yang dipisahkan untuk uji':t('Macro F1 on held-out CAD models','未学習の CAD モデルでのマクロ F1')}</span>
-          <strong>{new Intl.NumberFormat(language,{style:'percent',maximumFractionDigits:2}).format(mfcadMetrics.metrics.test.model.macroF1)}</strong></div>
+          <strong>{new Intl.NumberFormat(language).format(mfcadMetrics.partitions.train.faces)} {language==='id'?'permukaan latih':t('training faces','学習面')}</strong></div>
+        <div className="di-row"><span>{language==='id'?'Macro-F1 pada STEP yang diputar · uji MFCAD':t('Macro-F1 on rotated held-out STEP models','回転した未学習 STEP モデルのマクロ F1')}</span>
+          <strong>{new Intl.NumberFormat(language,{style:'percent',maximumFractionDigits:2}).format(mfcadMetrics.test.rotated.candidate.macroF1)}</strong></div>
         {designSources.map(d=><div className="di-row" key={d.id}><span>{d.title} · {d.purpose}</span>
           {d.url?<a href={d.url} target="_blank" rel="noreferrer">{d.access} ↗</a>:<small>{d.access}</small>}</div>)}
       </details>

@@ -1,0 +1,351 @@
+{
+  "model_id": "gdt-frame-crop-ridge-v1",
+  "task": "Binary classification of an already localized feature-control frame",
+  "published_cadsy": {
+    "original_step_parts": 65,
+    "published_sheets": 130,
+    "published_boxes": 8220,
+    "published_boxes_by_type": {
+      "callout": 505,
+      "datum_definition": 76,
+      "dimension": 1170,
+      "feature_control_frame": 290,
+      "label": 3640,
+      "projection_first_angle": 65,
+      "projection_third_angle": 65,
+      "title_block_label": 1560,
+      "title_block_value": 845,
+      "view_heading": 2,
+      "view_reference": 2
+    },
+    "published_frames_by_characteristic": {
+      "cylindricity": 150,
+      "flatness": 28,
+      "parallelism": 50,
+      "perpendicularity": 58,
+      "position": 4
+    },
+    "generated_augmentation_instances": 0
+  },
+  "cadsy_selected": {
+    "part_groups": 65,
+    "sheets": 130,
+    "crop_instances": 2041,
+    "unique_grayscale_crop_hashes": 2040,
+    "counts_by_type": {
+      "callout": 505,
+      "datum_definition": 76,
+      "dimension": 1170,
+      "feature_control_frame": 290
+    }
+  },
+  "cadsy_training": {
+    "part_groups": 52,
+    "sheets": 104,
+    "crop_instances": 1608,
+    "unique_grayscale_crop_hashes": 1608,
+    "counts_by_type": {
+      "callout": 405,
+      "datum_definition": 59,
+      "dimension": 927,
+      "feature_control_frame": 217
+    }
+  },
+  "split_method": "Sort UUIDs by SHA-256 of greenos-gdt-v1:<uuid>. First floor(n/5) are test.",
+  "provenance": {
+    "cadsy_revision": "01a38048c5eaf09b777d7929df8e3c8a03e36965",
+    "cadsy_manifest_sha256": "128fd15f403f8f4dd6aabd0c62d2587d33bab62a4904df44ab62f420743e38d2",
+    "nist_roi_manifest_sha256": "cb28a0358bc1ff9058a9116593c2031a5a7981e729edfb8443d1117cfb4da9cf",
+    "nist_archive_sha256": "43aaecfd2879474939337d0a7655b7c4c8556b1e1faae2cc022b7876005ad0ad",
+    "python": "3.11.9",
+    "dependencies": {
+      "numpy": "2.4.6",
+      "Pillow": "13.0.0",
+      "pypdfium2": "5.13.0"
+    }
+  },
+  "evaluation": {
+    "cadsy_test": {
+      "part_groups": 13,
+      "sheets": 26,
+      "crop_instances": 433,
+      "unique_grayscale_crop_hashes": 433,
+      "counts_by_type": {
+        "callout": 100,
+        "datum_definition": 17,
+        "dimension": 243,
+        "feature_control_frame": 73
+      },
+      "metrics": {
+        "pixels": {
+          "confusion": {
+            "tn": 360,
+            "fp": 0,
+            "fn": 0,
+            "tp": 73
+          },
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "frame_precision": 1.0,
+          "frame_recall": 1.0,
+          "frame_f1": 1.0,
+          "macro_f1": 1.0,
+          "average_precision": 1.0,
+          "roc_auc": 1.0
+        },
+        "box_size": {
+          "confusion": {
+            "tn": 320,
+            "fp": 40,
+            "fn": 0,
+            "tp": 73
+          },
+          "accuracy": 0.9076212471131639,
+          "balanced_accuracy": 0.9444444444444444,
+          "frame_precision": 0.6460176991150443,
+          "frame_recall": 1.0,
+          "frame_f1": 0.7849462365591398,
+          "macro_f1": 0.8630613535736875,
+          "average_precision": 1.0,
+          "roc_auc": 1.0
+        },
+        "majority": {
+          "confusion": {
+            "tn": 360,
+            "fp": 0,
+            "fn": 73,
+            "tp": 0
+          },
+          "accuracy": 0.8314087759815243,
+          "balanced_accuracy": 0.5,
+          "frame_precision": 0.0,
+          "frame_recall": 0.0,
+          "frame_f1": 0.0,
+          "macro_f1": 0.45397225725094575,
+          "average_precision": 0.16859122401847576,
+          "roc_auc": 0.5
+        }
+      },
+      "without_exact_train_pixel_matches": {
+        "part_groups": 13,
+        "sheets": 26,
+        "crop_instances": 432,
+        "unique_grayscale_crop_hashes": 432,
+        "counts_by_type": {
+          "callout": 100,
+          "datum_definition": 16,
+          "dimension": 243,
+          "feature_control_frame": 73
+        },
+        "metrics": {
+          "pixels": {
+            "confusion": {
+              "tn": 359,
+              "fp": 0,
+              "fn": 0,
+              "tp": 73
+            },
+            "accuracy": 1.0,
+            "balanced_accuracy": 1.0,
+            "frame_precision": 1.0,
+            "frame_recall": 1.0,
+            "frame_f1": 1.0,
+            "macro_f1": 1.0,
+            "average_precision": 1.0,
+            "roc_auc": 1.0
+          },
+          "box_size": {
+            "confusion": {
+              "tn": 320,
+              "fp": 39,
+              "fn": 0,
+              "tp": 73
+            },
+            "accuracy": 0.9097222222222222,
+            "balanced_accuracy": 0.9456824512534818,
+            "frame_precision": 0.6517857142857143,
+            "frame_recall": 1.0,
+            "frame_f1": 0.7891891891891892,
+            "macro_f1": 0.8658758906181587,
+            "average_precision": 1.0,
+            "roc_auc": 1.0
+          },
+          "majority": {
+            "confusion": {
+              "tn": 359,
+              "fp": 0,
+              "fn": 73,
+              "tp": 0
+            },
+            "accuracy": 0.8310185185185185,
+            "balanced_accuracy": 0.5,
+            "frame_precision": 0.0,
+            "frame_recall": 0.0,
+            "frame_f1": 0.0,
+            "macro_f1": 0.4538558786346397,
+            "average_precision": 0.16898148148148148,
+            "roc_auc": 0.5
+          }
+        }
+      },
+      "metrics_by_style": {
+        "asme": {
+          "confusion": {
+            "tn": 180,
+            "fp": 0,
+            "fn": 0,
+            "tp": 36
+          },
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "frame_precision": 1.0,
+          "frame_recall": 1.0,
+          "frame_f1": 1.0,
+          "macro_f1": 1.0,
+          "average_precision": 1.0,
+          "roc_auc": 1.0
+        },
+        "iso": {
+          "confusion": {
+            "tn": 180,
+            "fp": 0,
+            "fn": 0,
+            "tp": 37
+          },
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "frame_precision": 1.0,
+          "frame_recall": 1.0,
+          "frame_f1": 1.0,
+          "macro_f1": 1.0,
+          "average_precision": 1.0,
+          "roc_auc": 1.0
+        }
+      }
+    },
+    "nist_axis_aligned": {
+      "part_groups": 4,
+      "sheets": 4,
+      "crop_instances": 60,
+      "unique_grayscale_crop_hashes": 60,
+      "counts_by_type": {
+        "callout": 12,
+        "datum_definition": 13,
+        "dimension": 5,
+        "feature_control_frame": 30
+      },
+      "metrics": {
+        "pixels": {
+          "confusion": {
+            "tn": 30,
+            "fp": 0,
+            "fn": 24,
+            "tp": 6
+          },
+          "accuracy": 0.6,
+          "balanced_accuracy": 0.6,
+          "frame_precision": 1.0,
+          "frame_recall": 0.2,
+          "frame_f1": 0.3333333333333333,
+          "macro_f1": 0.5238095238095238,
+          "average_precision": 0.8007294498005799,
+          "roc_auc": 0.7544444444444445
+        },
+        "box_size": {
+          "confusion": {
+            "tn": 1,
+            "fp": 29,
+            "fn": 0,
+            "tp": 30
+          },
+          "accuracy": 0.5166666666666667,
+          "balanced_accuracy": 0.5166666666666667,
+          "frame_precision": 0.5084745762711864,
+          "frame_recall": 1.0,
+          "frame_f1": 0.6741573033707865,
+          "macro_f1": 0.3693367162015223,
+          "average_precision": 0.8567579488226301,
+          "roc_auc": 0.8455555555555556
+        },
+        "majority": {
+          "confusion": {
+            "tn": 30,
+            "fp": 0,
+            "fn": 30,
+            "tp": 0
+          },
+          "accuracy": 0.5,
+          "balanced_accuracy": 0.5,
+          "frame_precision": 0.0,
+          "frame_recall": 0.0,
+          "frame_f1": 0.0,
+          "macro_f1": 0.3333333333333333,
+          "average_precision": 0.5,
+          "roc_auc": 0.5
+        }
+      }
+    },
+    "nist_rectified": {
+      "part_groups": 4,
+      "sheets": 4,
+      "crop_instances": 60,
+      "unique_grayscale_crop_hashes": 60,
+      "counts_by_type": {
+        "callout": 12,
+        "datum_definition": 13,
+        "dimension": 5,
+        "feature_control_frame": 30
+      },
+      "metrics": {
+        "pixels": {
+          "confusion": {
+            "tn": 30,
+            "fp": 0,
+            "fn": 14,
+            "tp": 16
+          },
+          "accuracy": 0.7666666666666667,
+          "balanced_accuracy": 0.7666666666666666,
+          "frame_precision": 1.0,
+          "frame_recall": 0.5333333333333333,
+          "frame_f1": 0.6956521739130435,
+          "macro_f1": 0.7532314923619272,
+          "average_precision": 0.9989247311827956,
+          "roc_auc": 0.9988888888888889
+        },
+        "box_size": {
+          "confusion": {
+            "tn": 16,
+            "fp": 14,
+            "fn": 0,
+            "tp": 30
+          },
+          "accuracy": 0.7666666666666667,
+          "balanced_accuracy": 0.7666666666666666,
+          "frame_precision": 0.6818181818181818,
+          "frame_recall": 1.0,
+          "frame_f1": 0.8108108108108109,
+          "macro_f1": 0.7532314923619272,
+          "average_precision": 0.8874718140862825,
+          "roc_auc": 0.9255555555555556
+        },
+        "majority": {
+          "confusion": {
+            "tn": 30,
+            "fp": 0,
+            "fn": 30,
+            "tp": 0
+          },
+          "accuracy": 0.5,
+          "balanced_accuracy": 0.5,
+          "frame_precision": 0.0,
+          "frame_recall": 0.0,
+          "frame_f1": 0.0,
+          "macro_f1": 0.3333333333333333,
+          "average_precision": 0.5,
+          "roc_auc": 0.5
+        }
+      }
+    }
+  }
+}

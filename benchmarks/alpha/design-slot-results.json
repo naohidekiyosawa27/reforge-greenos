@@ -1,0 +1,116 @@
+{
+  "scope": "Frozen synthetic and public conformance fixtures, tested with the local static and offline builds.",
+  "node": "v24.12.0",
+  "sourceSha256": {
+    "DesignStudio.tsx": "f92f9036ac86f15066eb729fff3cfeb67a8d9731838e2c9e5249b50ba6ab354b",
+    "DesignCad.tsx": "15522876ed0b44d9f41aa875daf408bf97b92682e27463fbca16bc3b3ec3ecde",
+    "DesignDatumReview.tsx": "cf8bd106206dc17811a1115645f563e033489c56eec936849fc96813b0f0f815",
+    "designDatumBrowser.mjs": "5f30db36790877e2a999c4cdb6fdc1241a1a362ce53fc5fa1ebeca52dcad3de7",
+    "designGdtCompositeBrowser.mjs": "bdb8a9da7ea8f6545f97774cc5be58f20ebcc8347ebcdf59f574a2d4e0eb32bd",
+    "designAlphaBrowser.mjs": "7e3920f000afaace7e6570caca1d0bcb8fa72a6319b8e3fdc91194cc74216d4e",
+    "design-fixtures/independent-verification/expected.json": "3b50fa02e6b745ade12645df25d173bf8275847e05c83454f0303ed59bfa0a5d",
+    "design-fixtures/nist-datums/expected.json": "796de32c04c9bfd01dd1bf2ae68fb459660aa92cdc031f6a61aa7ad22a847e56",
+    "design-fixtures/nist-ctc03/expected.json": "23ea1879ed8bddc7670eb1354aa65bc346715c1160cf389f3282fb9904998d03"
+  },
+  "buildSha256": {
+    "dist/index.html": "3a76a2f8290c1174c999aac1b8873fa9b1644240e00079ecee23a8df1e6099ab",
+    "Buka-GreenOS.html": "5141949daa307dfa592cac824438ed559ed19fd2dff417530c914b75114700f1"
+  },
+  "passed": 10,
+  "total": 10,
+  "results": [
+    {
+      "id": "DI-51 vector composite",
+      "script": "designGdtCompositeBrowser.mjs",
+      "args": [],
+      "passed": true,
+      "output": "Verified vector CAD PDF: three exact rows, one common symbol, four exact bore faces, and pending review."
+    },
+    {
+      "id": "DI-51 raster composite",
+      "script": "designGdtCompositeBrowser.mjs",
+      "args": [
+        "--ocr"
+      ],
+      "passed": true,
+      "output": "Verified raster OCR: three exact rows, one common symbol, four exact bore faces, and pending review."
+    },
+    {
+      "id": "FTC-08 original datum A/B/C",
+      "script": "designDatumBrowser.mjs",
+      "args": [
+        "--original"
+      ],
+      "passed": true,
+      "output": "NIST FTC-08 original: OCR A/B/C verified at their source cells, exact AP242 faces and visible 3D rendering."
+    },
+    {
+      "id": "FTC-08 raster datum A/B/C",
+      "script": "designDatumBrowser.mjs",
+      "args": [
+        "--scan"
+      ],
+      "passed": true,
+      "output": "NIST FTC-08 raster: OCR A/B/C verified at their source cells, exact AP242 faces and visible 3D rendering."
+    },
+    {
+      "id": "FTC-08 tilted composite and wrong STEP control",
+      "script": "designDatumBrowser.mjs",
+      "args": [
+        "--original",
+        "--upload",
+        "--static",
+        "--tilted"
+      ],
+      "passed": true,
+      "output": "FTC-08 page 2 tilted drawing frame matched AP242 composite #61 with ten controlled faces.\nA different STEP with the same filename did not inherit the drawing or datum links."
+    },
+    {
+      "id": "CTC-03 original datum A/B/C",
+      "script": "designDatumBrowser.mjs",
+      "args": [
+        "--ctc03",
+        "--original"
+      ],
+      "passed": true,
+      "output": "NIST CTC-03 original: OCR A/B/C verified at their source cells, exact AP242 faces and visible 3D rendering."
+    },
+    {
+      "id": "CTC-03 raster datum A/B/C",
+      "script": "designDatumBrowser.mjs",
+      "args": [
+        "--ctc03",
+        "--scan"
+      ],
+      "passed": true,
+      "output": "NIST CTC-03 raster: OCR A/B/C verified at their source cells, exact AP242 faces and visible 3D rendering."
+    },
+    {
+      "id": "CTC-03 AP203 geometry-only control",
+      "script": "designDatumBrowser.mjs",
+      "args": [
+        "--ctc03",
+        "--scan",
+        "--geometry-only"
+      ],
+      "passed": true,
+      "output": "NIST CTC-03 geometry-only control: A/B/C recovered by OCR with no inferred face links."
+    },
+    {
+      "id": "STEP Alpha 2 static",
+      "script": "designAlphaBrowser.mjs",
+      "args": [],
+      "passed": true,
+      "output": "Static PDF/STEP upload verified: 13 labels and scores match Python before and after rotation. Highlighting and complex CAD import work."
+    },
+    {
+      "id": "STEP Alpha 2 offline",
+      "script": "designAlphaBrowser.mjs",
+      "args": [
+        "--offline"
+      ],
+      "passed": true,
+      "output": "Offline PDF/STEP upload verified: 13 labels and scores match Python before and after rotation. Highlighting and complex CAD import work."
+    }
+  ]
+}

@@ -1,0 +1,484 @@
+{
+  "schemaVersion": 1,
+  "status": "frozen local candidate for engineering acceptance",
+  "releasePublished": false,
+  "integratedProcess": "synthetic 3-axis CNC DI-01",
+  "baselineCommit": "4931ea61cc2c52a0f963d42a832c45e0f593beb4",
+  "sourceState": "working tree",
+  "builds": [
+    "offline",
+    "static"
+  ],
+  "unitTests": {
+    "passed": 109,
+    "failed": 0
+  },
+  "browserRegression": [
+    "Manufacturing Review / DI-01 and DI-12",
+    "Setup Studio desktop and mobile",
+    "CNC Studio 1280, 1920 and 390 px",
+    "Schedule Planner"
+  ],
+  "evidence": {
+    "benchmark": "DI-01",
+    "sourceHashes": [
+      "422058db1c72e5221e8f771d96026dffd3ef4926d3b9ad9b39a973c00179374a",
+      "55aafe14be44b5df62c48e5fa43e276743c161fe132a4b150a04214001c58b54"
+    ],
+    "first": {
+      "revision": 2,
+      "setup": {
+        "time": 420,
+        "energy": 0.2333333333333333
+      },
+      "runs": [
+        {
+          "order": [
+            "FACE",
+            "F-H1",
+            "F-H2",
+            "F-H3",
+            "F-H4"
+          ],
+          "events": 38,
+          "cycleS": 221.75973547376609,
+          "cycleKWh": 0.11857368520111895,
+          "totalS": 641.7597354737661,
+          "totalKWh": 0.3519070185344523,
+          "removedMm3": 9080,
+          "electricityIdr": 527.8605278016784
+        },
+        {
+          "order": [
+            "FACE",
+            "F-H1",
+            "F-H3",
+            "F-H4",
+            "F-H2"
+          ],
+          "events": 38,
+          "cycleS": 221.2470249199305,
+          "cycleKWh": 0.11831020894428679,
+          "totalS": 641.2470249199305,
+          "totalKWh": 0.35164354227762007,
+          "removedMm3": 9080,
+          "electricityIdr": 527.4653134164301
+        }
+      ]
+    },
+    "revised": {
+      "revision": 3,
+      "setup": {
+        "time": 450,
+        "energy": 0.24999999999999997
+      },
+      "runs": [
+        {
+          "order": [
+            "FACE",
+            "F-H1",
+            "F-H2",
+            "F-H3",
+            "F-H4"
+          ],
+          "events": 38,
+          "cycleS": 221.75973547376609,
+          "cycleKWh": 0.11857368520111895,
+          "totalS": 671.7597354737661,
+          "totalKWh": 0.36857368520111894,
+          "removedMm3": 9080,
+          "electricityIdr": 552.8605278016784
+        },
+        {
+          "order": [
+            "FACE",
+            "F-H1",
+            "F-H3",
+            "F-H4",
+            "F-H2"
+          ],
+          "events": 38,
+          "cycleS": 221.2470249199305,
+          "cycleKWh": 0.11831020894428679,
+          "totalS": 671.2470249199305,
+          "totalKWh": 0.3683102089442868,
+          "removedMm3": 9080,
+          "electricityIdr": 552.4653134164301
+        }
+      ]
+    },
+    "replayControls": true,
+    "setupInvalidation": true,
+    "designInvalidation": true,
+    "productionExportLocked": true,
+    "pageErrors": [],
+    "exportHashes": [
+      {
+        "file": "static-report.json",
+        "bytes": 73598,
+        "sha256": "dfe5e90b1359b1e6cc1eb5ee7e42b0573230cceab5fe337988d2bf4396920e94"
+      },
+      {
+        "file": "static-revised-report.json",
+        "bytes": 73604,
+        "sha256": "ea7300976ca41a636db92be8c9d57262dff2b504f2661daad8b3a4013f8729fe"
+      },
+      {
+        "file": "offline-report.json",
+        "bytes": 73598,
+        "sha256": "b4ba6326db1f4e530691ab2b87555af3764f35b845bb7ab4508762c50c4e76ec"
+      },
+      {
+        "file": "offline-revised-report.json",
+        "bytes": 73604,
+        "sha256": "71f2af69424077df5eee5d8f42419520479e44bcc65394680097a087dfac5a44"
+      }
+    ]
+  },
+  "frozenArtifacts": [
+    {
+      "file": "Buka-GreenOS.html",
+      "bytes": 59910831,
+      "sha256": "13a1a64cadf4e2b9e07315670602634188c4b6c7c920966fe1f502521a320ffd"
+    },
+    {
+      "file": "REFORGE-Alpha-Static.zip",
+      "bytes": 19946021,
+      "sha256": "3c10484ba439f3a7bef260835f84cae9ba4b3905ef92219dde2869f2b6ac17dc"
+    }
+  ],
+  "distFiles": [
+    {
+      "file": "THIRD-PARTY.txt",
+      "bytes": 706215,
+      "sha256": "d084ddc877cf7754ce6689f32e58215259aed6f52d15f281262c993b9420a3a6"
+    },
+    {
+      "file": "_headers",
+      "bytes": 314,
+      "sha256": "53a7b39c6bcad8b8be400d75f0300a092ec64964096d89e0fe43b41011b0f9f3"
+    },
+    {
+      "file": "assets/FTC-08-C2oEshBY.step",
+      "bytes": 4722264,
+      "sha256": "7b9283b4288d152fd181d76c39285d7c79fbba34fda1e14a41ac4a983f6d68b3"
+    },
+    {
+      "file": "assets/FTC-08-DzEq2DTt.pdf",
+      "bytes": 240361,
+      "sha256": "db962fc2527457ef5226a1f9d0083b898e86f6622f63b91e9ffa42b1df6b30bf"
+    },
+    {
+      "file": "assets/FTC-08-raster-Dged6uod.pdf",
+      "bytes": 711224,
+      "sha256": "5956c10526eae6904ade72f85f923bd1b1c25581d4e475e666187e9a2124ed31"
+    },
+    {
+      "file": "assets/barlow-condensed-latin-700-normal-Dmwat-ge.woff",
+      "bytes": 18824,
+      "sha256": "bd414ee6698edb13ec58b3084b68c1804eeb55acb6b65f628822320dcd1e5431"
+    },
+    {
+      "file": "assets/barlow-condensed-latin-700-normal-v1xN8_Wq.woff2",
+      "bytes": 22444,
+      "sha256": "3787a5a419171630e6890cfa47c4da067474d005cd0ff8dc11ec090fdc3ee2b8"
+    },
+    {
+      "file": "assets/barlow-condensed-latin-ext-700-normal-BIHFfxf0.woff",
+      "bytes": 11988,
+      "sha256": "8d78002905fb21f0e72ec892f8d6d435a793991c480eb421901fd15046500470"
+    },
+    {
+      "file": "assets/barlow-condensed-latin-ext-700-normal-CwuXbfVR.woff2",
+      "bytes": 14640,
+      "sha256": "9d351bd9222bfab90f943850f8039aa73cdb40e0a6cfe4127308a48bef59d5f5"
+    },
+    {
+      "file": "assets/barlow-condensed-vietnamese-700-normal-DYeBwlKR.woff2",
+      "bytes": 7636,
+      "sha256": "6c554f2decc277ef760244c5ee6b5a85840862966e2ad4d02a1bdcdfefb9afa2"
+    },
+    {
+      "file": "assets/barlow-condensed-vietnamese-700-normal-DhIzd8Tb.woff",
+      "bytes": 6096,
+      "sha256": "48655769b329d1902e1bb76a6af596323ae438ec293bb149289ec7d6da12453f"
+    },
+    {
+      "file": "assets/dm-sans-latin-400-normal-BwCSEQnW.woff",
+      "bytes": 18356,
+      "sha256": "38702875fe179437d200e7ba6f7fab4d497ffe48117ef332029b2081751186ad"
+    },
+    {
+      "file": "assets/dm-sans-latin-400-normal-CW0RaeGs.woff2",
+      "bytes": 14200,
+      "sha256": "4ab51eb2cd7305d177187908d6397474d4520663f6c6e572feb0a64f4fa80006"
+    },
+    {
+      "file": "assets/dm-sans-latin-600-normal-Aqo67rzb.woff2",
+      "bytes": 14144,
+      "sha256": "6bb2b2645ba5eeaecf56322c543fa3a75b87b927977b9c03b1dabc4205089120"
+    },
+    {
+      "file": "assets/dm-sans-latin-600-normal-BmdmIIQ2.woff",
+      "bytes": 18320,
+      "sha256": "e7351257e49400eff05aca30a2007289194a900860d30c30770d8b8732897564"
+    },
+    {
+      "file": "assets/dm-sans-latin-ext-400-normal-BjWJ59Pq.woff",
+      "bytes": 9976,
+      "sha256": "3d63423c3204f61bb196d1ae3729b7f2871d87abd4403d198f4810923888c016"
+    },
+    {
+      "file": "assets/dm-sans-latin-ext-400-normal-BtiwyxMk.woff2",
+      "bytes": 7364,
+      "sha256": "962730c6ff7595f9499b0d963a3bccb2139d793f0fb31fbd87aed1881c020e0a"
+    },
+    {
+      "file": "assets/dm-sans-latin-ext-600-normal-4vooXBpG.woff2",
+      "bytes": 7420,
+      "sha256": "6406eb05e2eb50779cb95ee8745c98ad23cce7e67d752822782453da7f6b4491"
+    },
+    {
+      "file": "assets/dm-sans-latin-ext-600-normal-DRtaDpgU.woff",
+      "bytes": 10024,
+      "sha256": "f70e6bb2170e2ab7bfc23a021af0663dce4df0b502173c9c5135015d7fed457a"
+    },
+    {
+      "file": "assets/index-CEqiUelH.css",
+      "bytes": 40301,
+      "sha256": "4f8fcea5f3bdba543e4a65332f0cc98894b193e4663a1d4cee3ec541469cc1ae"
+    },
+    {
+      "file": "assets/index-CbLynqKY.js",
+      "bytes": 16980263,
+      "sha256": "f355fee9b7d7f3530172e3a56c6d038e4a1e114b1fd59e4a6d2a2aab4208ffd2"
+    },
+    {
+      "file": "assets/ocr/eng.traineddata.gz",
+      "bytes": 2952873,
+      "sha256": "45b4cb346724ac1774f1c36f42f182b887bcdb28ebe63e6fff90ac41f3fcff91"
+    },
+    {
+      "file": "assets/startup-logo-vvWjIVAM.jpg",
+      "bytes": 1802251,
+      "sha256": "95e1242f24f70a7754aa639015fefe9085883a8def8a54905b53aa6cfb7ad0ac"
+    },
+    {
+      "file": "assets/tesseract-core-lstm.wasm-DhgzXyTR.js",
+      "bytes": 3896484,
+      "sha256": "eef5f8b2f8e20e150680b20adaec4a60babafee3adbe8a94583c81fee46e8680"
+    },
+    {
+      "file": "assets/worker.min-32WLk7pY.js",
+      "bytes": 111307,
+      "sha256": "576b7df7e3393e137e51849357c9adb53fe7ac1bb69bfa06cf3d61520f182c6d"
+    },
+    {
+      "file": "design-licenses/CADSY-LICENSE.txt",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "file": "design-licenses/MFCAD-LICENSE.txt",
+      "bytes": 1062,
+      "sha256": "b76f1af80ee958ded2d2f5413673b9b966f8ba2795f5b01102f8239fc0c7c258"
+    },
+    {
+      "file": "design-licenses/OCCT-LGPL-Exception.txt",
+      "bytes": 663,
+      "sha256": "04580a884ea6cea294402649ff7b5cbb167d47462d1340a4ed33e550db10a81b"
+    },
+    {
+      "file": "design-licenses/PDF.js-Apache-2.0.txt",
+      "bytes": 10174,
+      "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+    },
+    {
+      "file": "design-licenses/README.md",
+      "bytes": 1910,
+      "sha256": "3db732e9794d84a46a3f5c565a81c32556dd12d67fe37b9e4ac3c18366eda6b8"
+    },
+    {
+      "file": "design-licenses/Tesseract-core-LICENSE.txt",
+      "bytes": 11358,
+      "sha256": "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08"
+    },
+    {
+      "file": "design-licenses/Tesseract.js-LICENSE.md",
+      "bytes": 11357,
+      "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1"
+    },
+    {
+      "file": "design-licenses/occt-import-js-LGPL-2.1.txt",
+      "bytes": 27030,
+      "sha256": "7ffe1954587c77dfba1cf8eb9b2ea743671fa6e63f9e7a2f258119d42e14eefe"
+    },
+    {
+      "file": "index.html",
+      "bytes": 2195,
+      "sha256": "0f3682fba85605924bfbe8aeed48941c4185dfe26d790b2f37056d2c85468627"
+    },
+    {
+      "file": "industrial/circular.glb",
+      "bytes": 1646496,
+      "sha256": "d07ec21a9a78667a5760720927c88c7d2eeab102a2e4e67404826b2e91d78524"
+    },
+    {
+      "file": "industrial/circular.jpg",
+      "bytes": 133289,
+      "sha256": "ac592af88c3c84c2f8cba0f9a290a625e07208bdda5f7d2403590f49740a22f9"
+    },
+    {
+      "file": "industrial/design.glb",
+      "bytes": 992724,
+      "sha256": "681d823fa83a72b67b9180e4710d3b8a9345f573b523a7cad653e5009929dbfe"
+    },
+    {
+      "file": "industrial/design.jpg",
+      "bytes": 112611,
+      "sha256": "c4277bbf060c0b62b3ec4b9999c9fd238448230418421fa1b5d0085a32948c73"
+    },
+    {
+      "file": "industrial/edge.glb",
+      "bytes": 252004,
+      "sha256": "a803e78e2e2db0e76600b5985b00adb8988253b35a8ac95bf525f0f801358988"
+    },
+    {
+      "file": "industrial/edge.png",
+      "bytes": 278325,
+      "sha256": "b0aed312e13a96a9a446e7094a6644abfa8c27b3a8500c1dbc6c0cf27a472e74"
+    },
+    {
+      "file": "industrial/fixtures.glb",
+      "bytes": 2131024,
+      "sha256": "1527cba888bb1c58e01f28cbe6674fc9089e45aca53c7ea2fbee0b1a17e7f5d7"
+    },
+    {
+      "file": "industrial/fixtures.jpg",
+      "bytes": 127362,
+      "sha256": "2f51b5684e0b9c2fb414cb22cd82318169ece7a64626b77ffe820b140f441349"
+    },
+    {
+      "file": "industrial/laser.glb",
+      "bytes": 4771744,
+      "sha256": "d49cff589788fbd28b448981a51a6ef4858c33d56b00be6eb780960b052d60e1"
+    },
+    {
+      "file": "industrial/laser.jpg",
+      "bytes": 179525,
+      "sha256": "e8074793dffebce2389debef640b97b78a5a8218be4197d1bfd7edf730438ce9"
+    },
+    {
+      "file": "industrial/lathe.glb",
+      "bytes": 954012,
+      "sha256": "e9354cfd90d244467af6baad86a66dc703790e3e6d33b718c8cecf1f0226852f"
+    },
+    {
+      "file": "industrial/lathe.jpg",
+      "bytes": 146156,
+      "sha256": "b6a43994557e81072128c7c4950d9db02575a1ef85539a641c7e38139663f703"
+    },
+    {
+      "file": "industrial/milling.glb",
+      "bytes": 1233216,
+      "sha256": "d65214f68191c843d63b9531218f6663c49581552fb7dd5ca308c1091f1753f4"
+    },
+    {
+      "file": "industrial/milling.jpg",
+      "bytes": 132953,
+      "sha256": "93a06dd96089c28875f09b75503716c3d2b2955f5d5236b0d68da191528ef0c6"
+    },
+    {
+      "file": "industrial/tools.glb",
+      "bytes": 1828036,
+      "sha256": "41f461eaaebb3c57072746e86c58949b29176cec741945b8b51b02b749bd5a74"
+    },
+    {
+      "file": "industrial/tools.jpg",
+      "bytes": 124381,
+      "sha256": "267f77de90bf38ef39ea2c2329e71a95e1e544643accb312958e47b58387a8ab"
+    },
+    {
+      "file": "industrial/welding.glb",
+      "bytes": 2365760,
+      "sha256": "278e72084c294bbccba7ba210588ffaae4366768c0f1a5429d5fd87b0dfcb2da"
+    },
+    {
+      "file": "industrial/welding.jpg",
+      "bytes": 137749,
+      "sha256": "9f19eaac6a7df299bd5fa5b580a657890cf4e9e91e86b5bd3effa15ec0cb394f"
+    }
+  ],
+  "integrationSources": [
+    {
+      "file": "cncEngine.ts",
+      "bytes": 25772,
+      "sha256": "161b280eaf339435d252106a0550154ec7b9756d3522ae12dee12033de664bea"
+    },
+    {
+      "file": "cncSetup.ts",
+      "bytes": 894,
+      "sha256": "49dbeeffdfa8e39c50dccbf84f64dd62131f1a1a499bd7ed9aa34b3108aee2dc"
+    },
+    {
+      "file": "DesignHandoffPanel.tsx",
+      "bytes": 1666,
+      "sha256": "929791aebfbbbc0def817ccdd4ba4bfe5c20c848f90a1d7ba5bb34f7576ee362"
+    },
+    {
+      "file": "ManufacturingReview.tsx",
+      "bytes": 17323,
+      "sha256": "f1b99ca74619ac9e3c07823fa0a74d6221d7472a0514d59f4461e376ae47fbf2"
+    },
+    {
+      "file": "SetupStudio.tsx",
+      "bytes": 33206,
+      "sha256": "ed7b6ea4f7c2a505fdb025a63f57863994bdd4dfb4294432b112c69c4f53a3d4"
+    },
+    {
+      "file": "locale.ts",
+      "bytes": 20699,
+      "sha256": "7fc7f5a867b288af95e38d379871bb8650176381d9426cf45d446c95c296b7f4"
+    },
+    {
+      "file": "locale-id.json",
+      "bytes": 64193,
+      "sha256": "debe3d18083bccfd24fefefad1e3b6bb4e004f535c192dd8224404a57421aebc"
+    },
+    {
+      "file": "manufacturing.worker.ts",
+      "bytes": 454,
+      "sha256": "5392c8785ca08e0e87e4bd9a627c665689a65e3241540c3bcd0ef789cbd0aa4f"
+    },
+    {
+      "file": "manufacturingEngine.ts",
+      "bytes": 24582,
+      "sha256": "f5a24cbec243e52e02920c950d46093882d785e31e85cdd0f09159345c44c684"
+    },
+    {
+      "file": "manufacturingAcceptance.test.mjs",
+      "bytes": 14301,
+      "sha256": "3952e306043bc921896990ac0632e083adb077b9f91561319ae3a0013f1d1390"
+    },
+    {
+      "file": "src.tsx",
+      "bytes": 34956,
+      "sha256": "27bb1662210a61b679689ceaf50763d78e6e81a9cfa256d702a04433acc0f842"
+    },
+    {
+      "file": "integratedAlphaBrowser.mjs",
+      "bytes": 11143,
+      "sha256": "7373405a727e6d7156b327cc5cfaa449178e3017ea1d33b5e1056415423ed333"
+    },
+    {
+      "file": "package.json",
+      "bytes": 2798,
+      "sha256": "59a32b24e909841fba14413558b01b2beb7afc60290cb17e96790a27b6b9d607"
+    },
+    {
+      "file": "package-lock.json",
+      "bytes": 133415,
+      "sha256": "f7a881935bc947fe48901b42944ae0b2c8ec9cf6b16a17c37c9135942d0744c3"
+    }
+  ]
+}

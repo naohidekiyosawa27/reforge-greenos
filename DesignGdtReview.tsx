@@ -28,6 +28,7 @@ interface Props {
   onScan:()=>void;onStop:()=>void;onSelect:(f:GdtFrame)=>void;onCandidate:(id:string)=>void;onAdd:()=>void;existing:boolean
   alignment:GdtAlignment;registered:boolean;pick:GdtPick|null;onAlign:(next:GdtAlignment)=>void;onPick:(target:GdtPick|null)=>void
   page:number;onOcrText:(annotation:Annotation)=>void
+  tierDatums?:{label:string;faceIds:string[]}[];onDatum:(label:string)=>void
 }
 
 const kindNames:Record<string,[string,string]>={position:['Posisi','位置度'],flatness:['Kerataan','平面度'],
@@ -79,15 +80,22 @@ export function DesignGdtReview(props:Props){
             '各段で記号と形状の対応を共有します。複合公差枠は全体をレビューしてください。')}</small></p>}
         <p>{t('Ordered datums','Urutan datum','データムの順序')} · {selected.datumRefs.join(' → ')||'—'}
           {selected.modifierTokens.length>0&&<> · {selected.modifierTokens.join(', ')}</>}</p>
+        {props.tierDatums?.some(d=>d.faceIds.length)&&<div className="di-controls">
+          {props.tierDatums.map((d,i)=><button className="compact" key={i} disabled={!d.faceIds.length} onClick={()=>props.onDatum(d.label)}>
+            {d.label} · {d.faceIds.join(', ')||t('Unresolved','Belum terhubung','未解決')}
+          </button>)}
+        </div>}
         <p><small>{selected.source==='vector'?t('PDF text','Teks PDF','PDFテキスト'):
           selected.annotation.method==='ocr'?t('OCR and symbol recognition','OCR dan pengenalan simbol','OCR と記号認識'):
           t('Image-assisted reading','Pembacaan dari gambar','画像を使用した読み取り')} · {selected.annotation.raw}</small></p>
+        {!!selected.cellModel?.usedColumns.length&&<p><small>{t('Learned cell reading','Pembacaan sel dengan model','学習モデルによるセル認識')} · {selected.cellModel.id}</small></p>}
         {selected.notes.map(note=><p key={note} className="di-warn"><small>{note}</small></p>)}
         {selected.tolerance!==null&&!unit&&<p className="di-warn">{t('Confirm the drawing unit in source metadata.','Konfirmasi satuan drawing pada metadata sumber.','ソース情報で図面の単位を確認してください。')}</p>}
         {link&&<p className={link.status==='candidate'?'di-good':'di-warn'}>{link.status==='candidate'
           ?t('STEP candidate highlighted. Confirm before approval.','Kandidat STEP disorot. Konfirmasi sebelum menyetujui.','STEP の候補を強調表示しています。承認前に確認してください。')
           :link.status==='ambiguous'?t('Several features match. Choose a candidate or align the view.','Beberapa fitur cocok. Pilih kandidat atau selaraskan tampak.','候補が複数あります。候補を選ぶか投影図を合わせてください。')
             :t('A unique STEP match is still unresolved.','Padanan STEP belum dapat ditentukan.','一意の STEP 対応先が見つかりません。')}</p>}
+        {!!link?.stepControlId&&<p><small>{t('Matching AP242 control','Toleransi AP242 yang cocok','対応する AP242 公差')} {link.stepControlId} · {link.directFaceIds?.join(', ')}</small></p>}
         {!!link?.featureIds.length&&<div className="di-controls">{link.featureIds.slice(0,12).map(id=><button className="compact" type="button" key={id} onClick={()=>props.onCandidate(id)}>{id}</button>)}</div>}
         <div className="di-controls">
           {pickedFeature&&<button className="compact" type="button" onClick={()=>props.onCandidate(pickedFeature.id)}>{t('Use selected CAD face','Gunakan muka CAD terpilih','選択中の CAD 面を使用')}</button>}

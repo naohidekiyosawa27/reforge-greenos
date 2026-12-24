@@ -1,0 +1,85 @@
+{
+  "scope": "Synthetic VMC single-machine scheduling with fixed durations from browser replay.",
+  "ortools": "9.15.6755",
+  "browserEvidenceSha256": {
+    "offline": "cdce36b8a4557089cd109b2bc676c69c8575a3bf908b087d56d042afe01119f9",
+    "static": "4c3769456528501083eea3093e9b0c338770b6c849bba7bcb5f0c3bce55e5afc"
+  },
+  "runnerSha256": "79ee4005b5b32cdb7925bc3dbcbe521e6bc3086ecb52410cec88abdf6784d017",
+  "cases": [
+    {
+      "id": "DI-01",
+      "results": [
+        {
+          "run": "baseline",
+          "operations": 5,
+          "browser_cycle_ms": 221759.73547376608,
+          "rounded_machine_window_ms": 221763,
+          "schedule": {
+            "status": "OPTIMAL",
+            "makespan_ms": 221763
+          },
+          "capacity_one_tick_short": {
+            "status": "INFEASIBLE"
+          },
+          "circular_dependency": {
+            "status": "INFEASIBLE"
+          }
+        },
+        {
+          "run": "candidate",
+          "operations": 5,
+          "browser_cycle_ms": 221247.0249199305,
+          "rounded_machine_window_ms": 221250,
+          "schedule": {
+            "status": "OPTIMAL",
+            "makespan_ms": 221250
+          },
+          "capacity_one_tick_short": {
+            "status": "INFEASIBLE"
+          },
+          "circular_dependency": {
+            "status": "INFEASIBLE"
+          }
+        }
+      ]
+    },
+    {
+      "id": "DI-12",
+      "results": [
+        {
+          "run": "baseline",
+          "operations": 2,
+          "browser_cycle_ms": 450623.8262704594,
+          "rounded_machine_window_ms": 450625,
+          "schedule": {
+            "status": "OPTIMAL",
+            "makespan_ms": 450625
+          },
+          "capacity_one_tick_short": {
+            "status": "INFEASIBLE"
+          },
+          "circular_dependency": {
+            "status": "INFEASIBLE"
+          }
+        },
+        {
+          "run": "candidate",
+          "operations": 2,
+          "browser_cycle_ms": 450623.8262704594,
+          "rounded_machine_window_ms": 450625,
+          "schedule": {
+            "status": "OPTIMAL",
+            "makespan_ms": 450625
+          },
+          "capacity_one_tick_short": {
+            "status": "INFEASIBLE"
+          },
+          "circular_dependency": {
+            "status": "INFEASIBLE"
+          }
+        }
+      ]
+    }
+  ]
+}

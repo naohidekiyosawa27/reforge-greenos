@@ -1,0 +1,312 @@
+{
+  "build": "offline",
+  "cases": [
+    {
+      "id": "DI-01",
+      "inputHashes": [
+        "422058db1c72e5221e8f771d96026dffd3ef4926d3b9ad9b39a973c00179374a",
+        "55aafe14be44b5df62c48e5fa43e276743c161fe132a4b150a04214001c58b54"
+      ],
+      "machine": "demo-vmc",
+      "reviewState": "review-only",
+      "runs": [
+        {
+          "id": "baseline",
+          "cycle_s": 221.75973547376609,
+          "energy_kwh": 0.11857368520111895,
+          "removed_mm3": 9080,
+          "operations": [
+            {
+              "id": "OP-F-A",
+              "replayOperationId": "FACE",
+              "rule": "CAPP-3AXIS-2P5D-1/M01",
+              "after": [],
+              "featureIds": [
+                "F-A"
+              ],
+              "requirementIds": [],
+              "tool": "T01",
+              "start_s": 0,
+              "end_s": 187.10925851140976,
+              "eventCount": 17
+            },
+            {
+              "id": "OP-F-H1",
+              "replayOperationId": "F-H1",
+              "rule": "CAPP-3AXIS-2P5D-1/H02",
+              "after": [
+                "OP-F-A"
+              ],
+              "featureIds": [
+                "F-H1"
+              ],
+              "requirementIds": [
+                "REQ-01",
+                "REQ-02"
+              ],
+              "tool": "T12",
+              "start_s": 187.10925851140976,
+              "end_s": 199.83834270721619,
+              "eventCount": 8
+            },
+            {
+              "id": "OP-F-H2",
+              "replayOperationId": "F-H2",
+              "rule": "CAPP-3AXIS-2P5D-1/H02",
+              "after": [
+                "OP-F-A"
+              ],
+              "featureIds": [
+                "F-H2"
+              ],
+              "requirementIds": [
+                "REQ-01",
+                "REQ-02"
+              ],
+              "tool": "T12",
+              "start_s": 199.83834270721619,
+              "end_s": 206.80769575845846,
+              "eventCount": 4
+            },
+            {
+              "id": "OP-F-H3",
+              "replayOperationId": "F-H3",
+              "rule": "CAPP-3AXIS-2P5D-1/H02",
+              "after": [
+                "OP-F-A"
+              ],
+              "featureIds": [
+                "F-H3"
+              ],
+              "requirementIds": [
+                "REQ-01",
+                "REQ-02"
+              ],
+              "tool": "T12",
+              "start_s": 206.80769575845846,
+              "end_s": 213.82795464938312,
+              "eventCount": 4
+            },
+            {
+              "id": "OP-F-H4",
+              "replayOperationId": "F-H4",
+              "rule": "CAPP-3AXIS-2P5D-1/H02",
+              "after": [
+                "OP-F-A"
+              ],
+              "featureIds": [
+                "F-H4"
+              ],
+              "requirementIds": [
+                "REQ-01",
+                "REQ-02"
+              ],
+              "tool": "T12",
+              "start_s": 213.82795464938312,
+              "end_s": 221.75973547376609,
+              "eventCount": 5
+            }
+          ]
+        },
+        {
+          "id": "candidate",
+          "cycle_s": 221.2470249199305,
+          "energy_kwh": 0.11831020894428679,
+          "removed_mm3": 9080,
+          "operations": [
+            {
+              "id": "OP-F-A",
+              "replayOperationId": "FACE",
+              "rule": "CAPP-3AXIS-2P5D-1/M01",
+              "after": [],
+              "featureIds": [
+                "F-A"
+              ],
+              "requirementIds": [],
+              "tool": "T01",
+              "start_s": 0,
+              "end_s": 187.10925851140976,
+              "eventCount": 17
+            },
+            {
+              "id": "OP-F-H1",
+              "replayOperationId": "F-H1",
+              "rule": "CAPP-3AXIS-2P5D-1/H02",
+              "after": [
+                "OP-F-A"
+              ],
+              "featureIds": [
+                "F-H1"
+              ],
+              "requirementIds": [
+                "REQ-01",
+                "REQ-02"
+              ],
+              "tool": "T12",
+              "start_s": 187.10925851140976,
+              "end_s": 199.83834270721619,
+              "eventCount": 8
+            },
+            {
+              "id": "OP-F-H3",
+              "replayOperationId": "F-H3",
+              "rule": "CAPP-3AXIS-2P5D-1/H02",
+              "after": [
+                "OP-F-A"
+              ],
+              "featureIds": [
+                "F-H3"
+              ],
+              "requirementIds": [
+                "REQ-01",
+                "REQ-02"
+              ],
+              "tool": "T12",
+              "start_s": 199.83834270721619,
+              "end_s": 206.62881032025848,
+              "eventCount": 4
+            },
+            {
+              "id": "OP-F-H4",
+              "replayOperationId": "F-H4",
+              "rule": "CAPP-3AXIS-2P5D-1/H02",
+              "after": [
+                "OP-F-A"
+              ],
+              "featureIds": [
+                "F-H4"
+              ],
+              "requirementIds": [
+                "REQ-01",
+                "REQ-02"
+              ],
+              "tool": "T12",
+              "start_s": 206.62881032025848,
+              "end_s": 213.59816337150076,
+              "eventCount": 4
+            },
+            {
+              "id": "OP-F-H2",
+              "replayOperationId": "F-H2",
+              "rule": "CAPP-3AXIS-2P5D-1/H02",
+              "after": [
+                "OP-F-A"
+              ],
+              "featureIds": [
+                "F-H2"
+              ],
+              "requirementIds": [
+                "REQ-01",
+                "REQ-02"
+              ],
+              "tool": "T12",
+              "start_s": 213.59816337150076,
+              "end_s": 221.2470249199305,
+              "eventCount": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DI-12",
+      "inputHashes": [
+        "2911fccd2a96188ef7eff967cb7452e11f82c74cd5c978f1c2579abd89aa6a42",
+        "316ba7d504976a14360d7a3ed6b3211de93d6441453b373a4228ddaf0f8286e5"
+      ],
+      "machine": "demo-vmc",
+      "reviewState": "review-only",
+      "runs": [
+        {
+          "id": "baseline",
+          "cycle_s": 450.6238262704594,
+          "energy_kwh": 0.2457372440556527,
+          "removed_mm3": 27880,
+          "operations": [
+            {
+              "id": "OP-F-A",
+              "replayOperationId": "FACE",
+              "rule": "CAPP-3AXIS-2P5D-1/M01",
+              "after": [],
+              "featureIds": [
+                "F-A"
+              ],
+              "requirementIds": [],
+              "tool": "T01",
+              "start_s": 0,
+              "end_s": 189.18920950964852,
+              "eventCount": 17
+            },
+            {
+              "id": "OP-F-P",
+              "replayOperationId": "F-P",
+              "rule": "CAPP-3AXIS-2P5D-1/M03",
+              "after": [
+                "OP-F-A"
+              ],
+              "featureIds": [
+                "F-P"
+              ],
+              "requirementIds": [
+                "REQ-01",
+                "REQ-02",
+                "REQ-03"
+              ],
+              "tool": "T06",
+              "start_s": 189.18920950964852,
+              "end_s": 450.6238262704594,
+              "eventCount": 140
+            }
+          ]
+        },
+        {
+          "id": "candidate",
+          "cycle_s": 450.6238262704594,
+          "energy_kwh": 0.2457372440556527,
+          "removed_mm3": 27880,
+          "operations": [
+            {
+              "id": "OP-F-A",
+              "replayOperationId": "FACE",
+              "rule": "CAPP-3AXIS-2P5D-1/M01",
+              "after": [],
+              "featureIds": [
+                "F-A"
+              ],
+              "requirementIds": [],
+              "tool": "T01",
+              "start_s": 0,
+              "end_s": 189.18920950964852,
+              "eventCount": 17
+            },
+            {
+              "id": "OP-F-P",
+              "replayOperationId": "F-P",
+              "rule": "CAPP-3AXIS-2P5D-1/M03",
+              "after": [
+                "OP-F-A"
+              ],
+              "featureIds": [
+                "F-P"
+              ],
+              "requirementIds": [
+                "REQ-01",
+                "REQ-02",
+                "REQ-03"
+              ],
+              "tool": "T06",
+              "start_s": 189.18920950964852,
+              "end_s": 450.6238262704594,
+              "eventCount": 140
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "controls": {
+    "staleApproval": "blocked",
+    "toleranceCapacity": "blocked",
+    "obstructedFixture": "motion check failed"
+  }
+}

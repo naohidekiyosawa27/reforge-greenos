@@ -5,7 +5,7 @@ Manufacturing Review connects a reviewed Design Studio snapshot to a local CNC p
 ## Reproduce the study
 
 1. Open **Design Studio**, select **DI-01 · Rectangular plate / four holes** or **DI-12 · Pocket block**, then select **Load benchmark**.
-2. Enter a reviewer name, choose **Drawing** authority, confirm links, and approve each requirement. Approve the design snapshot and choose **Send review to Manufacturing Review**.
+2. Enter a reviewer name, choose **Drawing** authority, confirm links, and approve each requirement. Approve the design snapshot, select **Use synthetic CAPP inputs**, then choose **Send review to Manufacturing Review**.
 3. Compare **Baseline** and **Candidate**, inspect the fixture inputs and scrub the Z-map timeline. For a rejected plan, switch to the obstructed fixture envelope. For an unknown fixture gate, choose **Unknown** friction.
 4. Export the review JSON. It records the exact revision and both source hashes, rule and model versions, requirements, setup contacts, operation DAG, event sequences, metrics, modeled gates and rejected orders. Machine execution export stays disabled.
 5. Change the drawing requirement and return to Manufacturing Review to observe that the stale report is removed.
@@ -29,6 +29,8 @@ Run locally with `Buka-GreenOS.html`, or run `npm ci`, `npm run build`, and `npm
 The new TypeScript engine is in `manufacturingEngine.ts`; the worker isolates simulation from the interface. `ManufacturingReview.tsx` consumes the same operations, stock, events and measurements. Existing CAD and CNC modules are reused. [Dataset and model registry](manufacturing-datasets.json) records what was bundled and what was only referenced. Third-party notices remain in `THIRD-PARTY.txt` and `design-licenses/`. No dependencies were added.
 
 ## Verification
+
+The later CAPP replay verifies that Manufacturing Review consumes the reviewed operations and rejects blocked handoffs. [CAPP results](docs/handover/W02_CAPP.md)
 
 Baseline before editing: 62 repository tests passed. The test suite now contains 76 tests, including the 14 specification acceptance tests below.
 

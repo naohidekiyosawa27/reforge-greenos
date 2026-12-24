@@ -1,0 +1,444 @@
+{
+  "fixture_version": 1,
+  "fixture_sha256": "4948e88c6db8c19ad2e4fd57aa62f6511f10c36f482e1f8f93cd75d8636cbd8d",
+  "source_sha256": "2842b06a0049fd28eb3ba7ad227f07b73d0fa22ae6448ae9f6eb53a2aa011dba",
+  "provenance": "REFORGE synthetic fixtures, dimensions in mm and scheduling values in seconds and Wh",
+  "environment": {
+    "python": "3.11.9",
+    "os": "Windows",
+    "arch": "AMD64",
+    "ortools": "9.15.6755",
+    "shapely": "2.2.0",
+    "geos": "3.14.1"
+  },
+  "nesting": [
+    {
+      "id": "clearance-and-margin",
+      "solver_status": "OPTIMAL",
+      "grid_upper_bound_mm2": 32.0,
+      "grid_candidate_count": 14,
+      "first_fit": {
+        "violations": [],
+        "placed_area_mm2": 32.0,
+        "sheet_utilization_percent": 44.44444444444444,
+        "unplaced": [],
+        "placements": [
+          [
+            "A",
+            1,
+            1,
+            0
+          ],
+          [
+            "B",
+            6,
+            1,
+            0
+          ]
+        ]
+      },
+      "cp_sat": {
+        "violations": [],
+        "placed_area_mm2": 32.0,
+        "sheet_utilization_percent": 44.44444444444444,
+        "unplaced": [],
+        "placements": [
+          [
+            "A",
+            1,
+            1,
+            0
+          ],
+          [
+            "B",
+            6,
+            1,
+            0
+          ]
+        ]
+      },
+      "negative_controls": {
+        "spacing": [
+          "spacing"
+        ],
+        "sheet_margin": [
+          "sheet_margin"
+        ]
+      }
+    },
+    {
+      "id": "rotation-required",
+      "solver_status": "OPTIMAL",
+      "grid_upper_bound_mm2": 40.0,
+      "grid_candidate_count": 2,
+      "first_fit": {
+        "violations": [],
+        "placed_area_mm2": 40.0,
+        "sheet_utilization_percent": 50.0,
+        "unplaced": [],
+        "placements": [
+          [
+            "A",
+            1,
+            1,
+            90
+          ]
+        ]
+      },
+      "cp_sat": {
+        "violations": [],
+        "placed_area_mm2": 40.0,
+        "sheet_utilization_percent": 50.0,
+        "unplaced": [],
+        "placements": [
+          [
+            "A",
+            1,
+            1,
+            90
+          ]
+        ]
+      },
+      "negative_controls": {
+        "sheet_margin": [
+          "sheet_margin"
+        ]
+      }
+    },
+    {
+      "id": "concave-notch",
+      "solver_status": "OPTIMAL",
+      "grid_upper_bound_mm2": 70.0,
+      "grid_candidate_count": 26,
+      "first_fit": {
+        "violations": [],
+        "placed_area_mm2": 25.0,
+        "sheet_utilization_percent": 20.66115702479339,
+        "unplaced": [
+          "B"
+        ],
+        "placements": [
+          [
+            "A",
+            1,
+            1,
+            0
+          ]
+        ]
+      },
+      "cp_sat": {
+        "violations": [],
+        "placed_area_mm2": 70.0,
+        "sheet_utilization_percent": 57.85123966942149,
+        "unplaced": [],
+        "placements": [
+          [
+            "A",
+            5,
+            5,
+            0
+          ],
+          [
+            "B",
+            1,
+            1,
+            0
+          ]
+        ]
+      },
+      "negative_controls": {
+        "rotation": [
+          "rotation"
+        ]
+      }
+    },
+    {
+      "id": "hole-clearance",
+      "solver_status": "OPTIMAL",
+      "grid_upper_bound_mm2": 52.0,
+      "grid_candidate_count": 50,
+      "first_fit": {
+        "violations": [],
+        "placed_area_mm2": 52.0,
+        "sheet_utilization_percent": 52.0,
+        "unplaced": [],
+        "placements": [
+          [
+            "A",
+            1,
+            1,
+            0
+          ],
+          [
+            "B",
+            4,
+            4,
+            0
+          ]
+        ]
+      },
+      "cp_sat": {
+        "violations": [],
+        "placed_area_mm2": 52.0,
+        "sheet_utilization_percent": 52.0,
+        "unplaced": [],
+        "placements": [
+          [
+            "A",
+            1,
+            1,
+            0
+          ],
+          [
+            "B",
+            4,
+            4,
+            0
+          ]
+        ]
+      },
+      "negative_controls": {
+        "spacing": [
+          "spacing"
+        ]
+      }
+    },
+    {
+      "id": "diagonal-contact",
+      "solver_status": "OPTIMAL",
+      "grid_upper_bound_mm2": 16.0,
+      "grid_candidate_count": 4,
+      "first_fit": {
+        "violations": [],
+        "placed_area_mm2": 16.0,
+        "sheet_utilization_percent": 100.0,
+        "unplaced": [],
+        "placements": [
+          [
+            "A",
+            0,
+            0,
+            0
+          ],
+          [
+            "B",
+            0,
+            0,
+            180
+          ]
+        ]
+      },
+      "cp_sat": {
+        "violations": [],
+        "placed_area_mm2": 16.0,
+        "sheet_utilization_percent": 100.0,
+        "unplaced": [],
+        "placements": [
+          [
+            "A",
+            0,
+            0,
+            0
+          ],
+          [
+            "B",
+            0,
+            0,
+            180
+          ]
+        ]
+      },
+      "negative_controls": {
+        "interior_overlap": [
+          "interior_overlap"
+        ]
+      }
+    },
+    {
+      "id": "oversize",
+      "solver_status": "OPTIMAL",
+      "grid_upper_bound_mm2": 0.0,
+      "grid_candidate_count": 0,
+      "first_fit": {
+        "violations": [],
+        "placed_area_mm2": 0,
+        "sheet_utilization_percent": 0.0,
+        "unplaced": [
+          "A"
+        ],
+        "placements": []
+      },
+      "cp_sat": {
+        "violations": [],
+        "placed_area_mm2": 0,
+        "sheet_utilization_percent": 0.0,
+        "unplaced": [
+          "A"
+        ],
+        "placements": []
+      },
+      "negative_controls": {}
+    }
+  ],
+  "capp": [
+    {
+      "id": "capacity-tradeoff",
+      "time_status": "OPTIMAL",
+      "energy_status": "OPTIMAL",
+      "greedy": {
+        "violations": [],
+        "makespan_s": 6,
+        "energy_wh": 18,
+        "assignments": [
+          [
+            "A",
+            "M1",
+            0,
+            2
+          ],
+          [
+            "B",
+            "M1",
+            2,
+            6
+          ]
+        ]
+      },
+      "cp_sat": {
+        "violations": [],
+        "makespan_s": 4,
+        "energy_wh": 15,
+        "assignments": [
+          [
+            "A",
+            "M2",
+            0,
+            3
+          ],
+          [
+            "B",
+            "M1",
+            0,
+            4
+          ]
+        ]
+      },
+      "negative_controls": {
+        "machine_overlap": [
+          "machine_overlap"
+        ]
+      }
+    },
+    {
+      "id": "energy-tie",
+      "time_status": "OPTIMAL",
+      "energy_status": "OPTIMAL",
+      "greedy": {
+        "violations": [],
+        "makespan_s": 4,
+        "energy_wh": 10,
+        "assignments": [
+          [
+            "A",
+            "M1",
+            0,
+            4
+          ]
+        ]
+      },
+      "cp_sat": {
+        "violations": [],
+        "makespan_s": 4,
+        "energy_wh": 4,
+        "assignments": [
+          [
+            "A",
+            "M2",
+            0,
+            4
+          ]
+        ]
+      },
+      "negative_controls": {}
+    },
+    {
+      "id": "precedence-chain",
+      "time_status": "OPTIMAL",
+      "energy_status": "OPTIMAL",
+      "greedy": {
+        "violations": [],
+        "makespan_s": 7,
+        "energy_wh": 11,
+        "assignments": [
+          [
+            "A",
+            "M1",
+            0,
+            2
+          ],
+          [
+            "B",
+            "M2",
+            2,
+            5
+          ],
+          [
+            "C",
+            "M1",
+            5,
+            7
+          ]
+        ]
+      },
+      "cp_sat": {
+        "violations": [],
+        "makespan_s": 7,
+        "energy_wh": 11,
+        "assignments": [
+          [
+            "A",
+            "M1",
+            0,
+            2
+          ],
+          [
+            "B",
+            "M2",
+            2,
+            5
+          ],
+          [
+            "C",
+            "M1",
+            5,
+            7
+          ]
+        ]
+      },
+      "negative_controls": {
+        "precedence": [
+          "precedence"
+        ],
+        "ineligible_machine": [
+          "ineligible_machine"
+        ]
+      }
+    },
+    {
+      "id": "cycle",
+      "time_status": "INFEASIBLE",
+      "energy_status": null,
+      "greedy": null,
+      "cp_sat": null,
+      "negative_controls": {}
+    },
+    {
+      "id": "insufficient-horizon",
+      "time_status": "INFEASIBLE",
+      "energy_status": null,
+      "greedy": null,
+      "cp_sat": null,
+      "negative_controls": {}
+    }
+  ]
+}

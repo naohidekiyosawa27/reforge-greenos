@@ -8,12 +8,12 @@ Ekstrak ZIP ke sebuah folder. Klik dua kali **Buka-GreenOS.html** di Chrome atau
 2. Klik Compare, lalu Play. Kedua lintasan memakai detik simulasi yang sama. Geser timeline ke akhir untuk melihat jalur optimasi selesai lebih dahulu. Pilih kecepatan hingga 8×.
 3. Baca penurunan jarak rapid, selisih waktu siklus dan konsumsi energi per komponen lolos. Grafik memisahkan waktu proses dan perjalanan. Buka ikon pengaturan Monthly outlook lalu ubah tarif atau volume bulanan.
 4. Ganti Laser cutting lalu Robotic welding. Mode las menampilkan lintasan ujung torch pada delapan sambungan crossmember–rail pada chassis tangga sintetis sepanjang sekitar 4,2 m untuk konteks sel 6-axis. Gerak sendi, orientasi torch, termal, percepatan, kerf, penghilangan material dan tabrakan belum dimodelkan.
-5. Buka Universal Compiler. Edit contoh untuk melihat RMIR per baris. Coba G2 untuk melihat penolakan. Edge telemetry menampilkan daya model saat playback. Circular materials memilih offcut persegi panjang terkecil yang sesuai material, dimensi dan rotasi 90°.
+5. Buka Universal Compiler untuk melihat RMIR per baris. Di Edge telemetry, pilih skenario sensor dan tinjau selisih daya terhadap job atau impor rekaman CSV. Circular materials memilih offcut persegi panjang terkecil yang sesuai material, dimensi dan rotasi 90°. [Panduan Physical AI Edge Observer](PHYSICAL-AI-IMPLEMENTATION.md)
 6. Klik Export report untuk menyimpan JSON perbandingan job demo yang aktif beserta asumsi. Editor NC hanya untuk inspeksi dan tidak mengubah job demo.
 
 ## Dasar kalkulasi
-Semua angka adalah **hasil simulasi sintetis**, bukan pengukuran atau target pilot. Kiyometa KK memiliki tiga jenis mesin; profil controller dan telemetri aktual belum tersedia.
-- Delapan operasi independen per job, posisi awal/akhir tetap dan retract milling ke Z18, laser ke Z12 dan chassis ke Z260. Optimizer deterministik memakai nearest-neighbor lalu 2-opt pada urutan operasi. Arah dan semua titik di dalam setiap operasi dipertahankan. Kandidat awal dibandingkan dengan baseline. Model tidak dilatih pada data mesin.
+Angka job demo berasal dari **simulasi sintetis**. Edge menandai sumber CSV yang diimpor dan menghitung energi dari sampel valid. Profil controller dan telemetri aktual Kiyometa KK masih menunggu verifikasi pilot.
+- Posisi awal dan akhir tetap, dengan retract mengikuti job sintetis. Untuk maksimal 13 operasi independen, optimizer mencari rute travel minimum secara eksak. Job yang lebih besar memakai nearest-neighbor dan 2-opt. Urutan titik dan arah pada setiap operasi dipertahankan.
 - Segmen lurus dalam mm. Waktu = panjang / kecepatan konstan (mm/s). Daya proses dan daya travel (kW) konstan sesuai profil di engine.ts. Energi = jumlah daya × durasi detik / 3600.
 - Satu job menghasilkan satu kandidat part. kWh per accepted part = kWh/job / fraksi lolos. CO₂e = konsumsi tersebut × faktor emisi input. Faktor, yield dan tarif awal adalah asumsi pitch.
 - Penghematan bulanan = selisih kWh/job × jumlah job diluncurkan × tarif. Simple payback = investasi / penghematan bulanan. Model hanya memasukkan biaya listrik.
@@ -25,6 +25,15 @@ Deklarasikan G21 dan G90 pada baris terpisah sebelum gerak. Setiap baris gerak m
 
 ## Untuk pengembang
 Gunakan Node.js 24, buka terminal di folder ini. Jalankan `npm ci`, lalu `npm run dev` dan buka alamat lokal yang ditampilkan. `npm run build` memeriksa tipe TypeScript, membuat build Vite, dan mengemas demo satu file. `npm run preview` menyajikan folder dist.
+
+## Jadwal Produksi
+
+1. Di Studio Penyiapan, pilih **Simpan kandidat dan jadwalkan**. Kalender membuka formulir dengan geometri, job, jenis proses, dan revisi setup terisi. Untuk menjadwalkan part tanpa setup, buka **Jadwal Produksi → Tambah operasi**.
+2. Isi nomor job, part, nama operasi, ID mesin, tanggal, jam mulai dan jam selesai. Untuk meneruskan part dari CNC ke welding, pakai nomor job yang sama dan pilih operasi CNC pada **Setelah operasi dalam job ini**.
+3. Gunakan tampilan **Hari** atau **Minggu** dan filter proses untuk melihat alokasi mesin. Klik operasi untuk mengubah jam, memperbarui status, atau membuka kembali revisi setup yang ditautkan. Kalender menolak jam bertumpuk untuk ID mesin yang sama dan memeriksa urutan operasi yang ditautkan.
+4. Pada kalender kosong, pilih **Muat contoh jadwal** untuk melihat alur laser, milling, welding, dan lathe. Nama hari mengikuti pilihan ID, EN, atau 日本語.
+
+Jadwal memakai jam setempat di lokasi produksi, dengan satu tanggal per slot. Pecah shift yang melewati tengah malam menjadi dua slot. Status diisi oleh pengguna. Entri dan revisi setup tersimpan pada browser dan alamat aplikasi yang dipakai untuk membuatnya. Build lokal tidak memindahkan jadwal ke alamat Netlify.
 
 ## Pustaka
 React, Vite, Three.js, React Three Fiber, Drei, Tailwind CSS dan Recharts menggunakan MIT; TypeScript Apache-2.0; ikon Lucide ISC, termasuk ikon turunan Feather MIT. Font DM Sans dan Barlow Condensed memakai SIL Open Font License. Pemberitahuan lisensi dependensi disertakan dalam THIRD-PARTY.txt.
@@ -83,7 +92,7 @@ Di **Benchmark case → Complex GD&T studies**, pilih **DI-51** blok mesin, **DI
 
 ## Manufacturing Review · P0
 
-Di Design Studio, muat **DI-01** atau **DI-12**, tinjau persyaratan, lalu pilih **Approve design snapshot** dan **Send review to Manufacturing Review**. Gunakan **Baseline** dan **Candidate** untuk melihat replay stok, waktu, listrik, dan gate yang menggunakan event yang sama. Pilih **Obstructed envelope** untuk melihat alasan penolakan, lalu gunakan **Export manufacturing review** untuk menyimpan laporan JSON. Detail pengujian dan batas cakupan ada di [laporan implementasi](MANUFACTURING-REVIEW-IMPLEMENTATION.md).
+Di Design Studio, muat **DI-01** atau **DI-12** dan setujui persyaratan serta snapshot. Pilih **Use synthetic CAPP inputs** pada bagian Process plan, lalu **Send review to Manufacturing Review**. Gunakan **Baseline** dan **Candidate** untuk melihat replay stok, waktu, listrik, dan pemeriksaan dari event yang sama. Pilih **Obstructed envelope** untuk melihat alasan penolakan. **Export manufacturing review** menyimpan rencana, dependensi, event, dan biaya listrik siklus berdasarkan tarif Path Studio. [Bukti pengujian CAPP](docs/handover/W02_CAPP.md) · [Rekonsiliasi event dan biaya](docs/handover/W03_PHYSICS_ECONOMICS.md)
 
 ## Layar muat dan bahasa
 

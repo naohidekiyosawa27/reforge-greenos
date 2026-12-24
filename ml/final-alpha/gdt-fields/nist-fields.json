@@ -1,0 +1,406 @@
+{
+  "source": "Four NIST drawing sheets with existing human-selected regions",
+  "scope": "Single-row symbol and first numeric value only. Datum order is scored where explicit in the notes.",
+  "includedModifiers": false,
+  "wholeSheetLocalization": false,
+  "sourceAnnotationsSha256": "cb28a0358bc1ff9058a9116593c2031a5a7981e729edfb8443d1117cfb4da9cf",
+  "modelSha256": "6a21f5a033181a206cb05e7820416e1bbdf5d4f0f1ec89f5bc01f0b8f71c3163",
+  "summaries": {
+    "axis_aligned": {
+      "frames": 30,
+      "anyPrediction": 0,
+      "stackedFrames": 3,
+      "stackedAbstained": 3,
+      "singleRowScorable": 27,
+      "symbolCorrect": 0,
+      "firstNumericCorrect": 0,
+      "bothCorrect": 0,
+      "explicitDatumSequences": 9,
+      "datumSequenceCorrect": 0
+    },
+    "rectified": {
+      "frames": 30,
+      "anyPrediction": 3,
+      "stackedFrames": 3,
+      "stackedAbstained": 3,
+      "singleRowScorable": 27,
+      "symbolCorrect": 2,
+      "firstNumericCorrect": 0,
+      "bothCorrect": 0,
+      "explicitDatumSequences": 9,
+      "datumSequenceCorrect": 1
+    }
+  },
+  "predictions": [
+    {
+      "roi": "CTC-03/page-1/1",
+      "alignment": "axis_aligned",
+      "annotationNote": "Upper left position .05",
+      "fields": null
+    },
+    {
+      "roi": "CTC-03/page-1/4",
+      "alignment": "axis_aligned",
+      "annotationNote": "Left profile .03 A B C",
+      "fields": null
+    },
+    {
+      "roi": "CTC-03/page-1/7",
+      "alignment": "axis_aligned",
+      "annotationNote": "Switch mounting position .05",
+      "fields": null
+    },
+    {
+      "roi": "CTC-03/page-1/8",
+      "alignment": "axis_aligned",
+      "annotationNote": "Lower left perpendicularity .01 E",
+      "fields": null
+    },
+    {
+      "roi": "CTC-03/page-1/11",
+      "alignment": "axis_aligned",
+      "annotationNote": "Lower parallelism .04 A",
+      "fields": null
+    },
+    {
+      "roi": "CTC-03/page-1/12",
+      "alignment": "axis_aligned",
+      "annotationNote": "Lower flatness .005/.25 X .25",
+      "fields": null
+    },
+    {
+      "roi": "CTC-03/page-1/13",
+      "alignment": "axis_aligned",
+      "annotationNote": "Lower profile .06 A B C",
+      "fields": null
+    },
+    {
+      "roi": "CTC-03/page-1/15",
+      "alignment": "axis_aligned",
+      "annotationNote": "Middle upper position .06",
+      "fields": null
+    },
+    {
+      "roi": "CTC-03/page-1/16",
+      "alignment": "axis_aligned",
+      "annotationNote": "Right upper profile .01",
+      "fields": null
+    },
+    {
+      "roi": "CTC-03/page-1/19",
+      "alignment": "axis_aligned",
+      "annotationNote": "Right middle position .02",
+      "fields": null
+    },
+    {
+      "roi": "CTC-03/page-1/21",
+      "alignment": "axis_aligned",
+      "annotationNote": "Right lower perpendicularity .01",
+      "fields": null
+    },
+    {
+      "roi": "CTC-03/page-1/23",
+      "alignment": "axis_aligned",
+      "annotationNote": "Bottom left position .03",
+      "fields": null
+    },
+    {
+      "roi": "CTC-03/page-1/24",
+      "alignment": "axis_aligned",
+      "annotationNote": "Bottom right position .08",
+      "fields": null
+    },
+    {
+      "roi": "FTC-06/page-1/2",
+      "alignment": "axis_aligned",
+      "annotationNote": "General note profile .05",
+      "fields": null
+    },
+    {
+      "roi": "FTC-06/page-1/4",
+      "alignment": "axis_aligned",
+      "annotationNote": "Left upper position .015",
+      "fields": null
+    },
+    {
+      "roi": "FTC-06/page-1/5",
+      "alignment": "axis_aligned",
+      "annotationNote": "Left lower position .025",
+      "fields": null
+    },
+    {
+      "roi": "FTC-06/page-1/6",
+      "alignment": "axis_aligned",
+      "annotationNote": "Front left position .025",
+      "fields": null
+    },
+    {
+      "roi": "FTC-06/page-1/7",
+      "alignment": "axis_aligned",
+      "annotationNote": "Front flatness .01",
+      "fields": null
+    },
+    {
+      "roi": "FTC-06/page-1/9",
+      "alignment": "axis_aligned",
+      "annotationNote": "Front position .015 E A B",
+      "fields": null
+    },
+    {
+      "roi": "FTC-06/page-1/13",
+      "alignment": "axis_aligned",
+      "annotationNote": "Upper right position spherical .025",
+      "fields": null
+    },
+    {
+      "roi": "FTC-06/page-1/14",
+      "alignment": "axis_aligned",
+      "annotationNote": "Right stacked profile and flatness",
+      "fields": null
+    },
+    {
+      "roi": "FTC-06/page-1/16",
+      "alignment": "axis_aligned",
+      "annotationNote": "Right lower position .02 F",
+      "fields": null
+    },
+    {
+      "roi": "FTC-08/page-1/1",
+      "alignment": "axis_aligned",
+      "annotationNote": "General note profile .06",
+      "fields": null
+    },
+    {
+      "roi": "FTC-08/page-1/2",
+      "alignment": "axis_aligned",
+      "annotationNote": "Left position .020 A B",
+      "fields": null
+    },
+    {
+      "roi": "FTC-08/page-1/6",
+      "alignment": "axis_aligned",
+      "annotationNote": "Top position .023 A B C",
+      "fields": null
+    },
+    {
+      "roi": "FTC-08/page-1/7",
+      "alignment": "axis_aligned",
+      "annotationNote": "Upper right stacked flatness",
+      "fields": null
+    },
+    {
+      "roi": "FTC-08/page-1/9",
+      "alignment": "axis_aligned",
+      "annotationNote": "Right stacked parallelism and profile",
+      "fields": null
+    },
+    {
+      "roi": "FTC-08/page-1/10",
+      "alignment": "axis_aligned",
+      "annotationNote": "Bottom perpendicularity .015",
+      "fields": null
+    },
+    {
+      "roi": "FTC-11/page-1/1",
+      "alignment": "axis_aligned",
+      "annotationNote": "Left runout 1.2 A B",
+      "fields": null
+    },
+    {
+      "roi": "FTC-11/page-1/2",
+      "alignment": "axis_aligned",
+      "annotationNote": "Upper circularity 1.2",
+      "fields": null
+    },
+    {
+      "roi": "CTC-03/page-1/1",
+      "alignment": "rectified",
+      "annotationNote": "Upper left position .05",
+      "fields": null
+    },
+    {
+      "roi": "CTC-03/page-1/4",
+      "alignment": "rectified",
+      "annotationNote": "Left profile .03 A B C",
+      "fields": null
+    },
+    {
+      "roi": "CTC-03/page-1/7",
+      "alignment": "rectified",
+      "annotationNote": "Switch mounting position .05",
+      "fields": null
+    },
+    {
+      "roi": "CTC-03/page-1/8",
+      "alignment": "rectified",
+      "annotationNote": "Lower left perpendicularity .01 E",
+      "fields": null
+    },
+    {
+      "roi": "CTC-03/page-1/11",
+      "alignment": "rectified",
+      "annotationNote": "Lower parallelism .04 A",
+      "fields": [
+        "parallelism",
+        "\u23000.2",
+        "A"
+      ]
+    },
+    {
+      "roi": "CTC-03/page-1/12",
+      "alignment": "rectified",
+      "annotationNote": "Lower flatness .005/.25 X .25",
+      "fields": [
+        "flatness",
+        "0.2"
+      ]
+    },
+    {
+      "roi": "CTC-03/page-1/13",
+      "alignment": "rectified",
+      "annotationNote": "Lower profile .06 A B C",
+      "fields": null
+    },
+    {
+      "roi": "CTC-03/page-1/15",
+      "alignment": "rectified",
+      "annotationNote": "Middle upper position .06",
+      "fields": null
+    },
+    {
+      "roi": "CTC-03/page-1/16",
+      "alignment": "rectified",
+      "annotationNote": "Right upper profile .01",
+      "fields": null
+    },
+    {
+      "roi": "CTC-03/page-1/19",
+      "alignment": "rectified",
+      "annotationNote": "Right middle position .02",
+      "fields": null
+    },
+    {
+      "roi": "CTC-03/page-1/21",
+      "alignment": "rectified",
+      "annotationNote": "Right lower perpendicularity .01",
+      "fields": null
+    },
+    {
+      "roi": "CTC-03/page-1/23",
+      "alignment": "rectified",
+      "annotationNote": "Bottom left position .03",
+      "fields": null
+    },
+    {
+      "roi": "CTC-03/page-1/24",
+      "alignment": "rectified",
+      "annotationNote": "Bottom right position .08",
+      "fields": null
+    },
+    {
+      "roi": "FTC-06/page-1/2",
+      "alignment": "rectified",
+      "annotationNote": "General note profile .05",
+      "fields": null
+    },
+    {
+      "roi": "FTC-06/page-1/4",
+      "alignment": "rectified",
+      "annotationNote": "Left upper position .015",
+      "fields": null
+    },
+    {
+      "roi": "FTC-06/page-1/5",
+      "alignment": "rectified",
+      "annotationNote": "Left lower position .025",
+      "fields": null
+    },
+    {
+      "roi": "FTC-06/page-1/6",
+      "alignment": "rectified",
+      "annotationNote": "Front left position .025",
+      "fields": null
+    },
+    {
+      "roi": "FTC-06/page-1/7",
+      "alignment": "rectified",
+      "annotationNote": "Front flatness .01",
+      "fields": null
+    },
+    {
+      "roi": "FTC-06/page-1/9",
+      "alignment": "rectified",
+      "annotationNote": "Front position .015 E A B",
+      "fields": null
+    },
+    {
+      "roi": "FTC-06/page-1/13",
+      "alignment": "rectified",
+      "annotationNote": "Upper right position spherical .025",
+      "fields": null
+    },
+    {
+      "roi": "FTC-06/page-1/14",
+      "alignment": "rectified",
+      "annotationNote": "Right stacked profile and flatness",
+      "fields": null
+    },
+    {
+      "roi": "FTC-06/page-1/16",
+      "alignment": "rectified",
+      "annotationNote": "Right lower position .02 F",
+      "fields": null
+    },
+    {
+      "roi": "FTC-08/page-1/1",
+      "alignment": "rectified",
+      "annotationNote": "General note profile .06",
+      "fields": null
+    },
+    {
+      "roi": "FTC-08/page-1/2",
+      "alignment": "rectified",
+      "annotationNote": "Left position .020 A B",
+      "fields": null
+    },
+    {
+      "roi": "FTC-08/page-1/6",
+      "alignment": "rectified",
+      "annotationNote": "Top position .023 A B C",
+      "fields": null
+    },
+    {
+      "roi": "FTC-08/page-1/7",
+      "alignment": "rectified",
+      "annotationNote": "Upper right stacked flatness",
+      "fields": null
+    },
+    {
+      "roi": "FTC-08/page-1/9",
+      "alignment": "rectified",
+      "annotationNote": "Right stacked parallelism and profile",
+      "fields": null
+    },
+    {
+      "roi": "FTC-08/page-1/10",
+      "alignment": "rectified",
+      "annotationNote": "Bottom perpendicularity .015",
+      "fields": null
+    },
+    {
+      "roi": "FTC-11/page-1/1",
+      "alignment": "rectified",
+      "annotationNote": "Left runout 1.2 A B",
+      "fields": null
+    },
+    {
+      "roi": "FTC-11/page-1/2",
+      "alignment": "rectified",
+      "annotationNote": "Upper circularity 1.2",
+      "fields": [
+        "flatness",
+        "\u23000.2"
+      ]
+    }
+  ]
+}

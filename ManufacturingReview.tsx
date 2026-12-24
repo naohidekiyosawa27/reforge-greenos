@@ -1,10 +1,13 @@
 import {useInterfaceText} from './locale'
 import {useEffect,useMemo,useState} from 'react'
-import {Download,Play,Pause} from 'lucide-react'
+import {Download,Play,Pause,Radio} from 'lucide-react'
 import type {DesignHandoff} from './designContracts'
-import {bilingualText,type Language} from './locale'
+import type {Setup} from './setupEngine'
+import {bilingualText,presentation,type Language} from './locale'
 import {CncViewer} from './CncViewer'
 import {retrieveCases,manufacturingVersion,laserPanel,weldHeat,weldGasLiters,processScopes,type ManufacturingResult,type SetupOptions} from './manufacturingEngine'
+import {createReviewedEdgePlan,type ReviewedManufacturingJob} from './edgeReview'
+import type {EdgePlan} from './physicalAi'
 import ManufacturingWorker from './manufacturing.worker?worker&inline'
 import './manufacturingReview.css'
 
@@ -16,14 +19,18 @@ function download(name:string,data:unknown){
 const format=(value:number|null,d=2)=>value===null?'N/A':value.toFixed(d)
 const defaultOptions:SetupOptions={scenario:'clearance',friction:.25,acceptedParts:null}
 
-export function ManufacturingReview({packet,language,onDesign,onPath}:{packet:DesignHandoff|null;language:Language;onDesign:()=>void;onPath:(mode:'Laser'|'Welding')=>void}){
+export function ManufacturingReview({packet,setupLink,language,electricityIdrKWh,onDesign,onSetup,onPath,onEdge}:{
+  packet:DesignHandoff|null;setupLink:Setup|null|undefined;language:Language;
+  electricityIdrKWh:number;onDesign:()=>void;onSetup:()=>void;onPath:(mode:'Laser'|'Welding')=>void;
+  onEdge:(plan:EdgePlan)=>void}){
   const ui=useInterfaceText()
 
   const t=(en:string,ja:string)=>bilingualText(language,en,ja)
   const [options,setOptions]=useState(defaultOptions),[search,searchCases]=useState('')
   const [view,setView]=useState<'baseline'|'candidate'>('candidate'),[time,setTime]=useState(0),[playing,play]=useState(false)
   const [completed,finish]=useState<{key:string;data?:ManufacturingResult;error?:string}|null>(null)
-  const key=packet?packet.snapshot.id+'|'+JSON.stringify(options):''
+  const awaitingSetup=setupLink===null
+  const key=packet&&!awaitingSetup?JSON.stringify([packet.snapshot.id,options,setupLink?.id,setupLink?.revision]):''
   const result=completed?.key===key?completed.data:undefined
   const error=completed?.key===key?completed.error:undefined
   const cases=useMemo(()=>retrieveCases('',packet),[packet])
@@ -32,20 +39,38 @@ export function ManufacturingReview({packet,language,onDesign,onPath}:{packet:De
     [record.id,record.name,ui(record.name),record.process,ui(record.process)].join(' ').toLocaleLowerCase(language).includes(query))
   const laser=useMemo(laserPanel,[])
   useEffect(()=>{
-    if(!packet)return
+    if(!packet||setupLink===null)return
     let active=true
     let worker:Worker
     try{
       worker=new ManufacturingWorker()
       worker.onmessage=({data})=>{if(active)finish({key,data:data.result,error:data.error})}
       worker.onerror=()=>{if(active)finish({key,error:'The local simulation worker could not start.'})}
-      worker.postMessage({packet,options})
+      worker.postMessage({packet,options,setup:setupLink})
     }catch{finish({key,error:'The local simulation worker could not start.'});return}
     return ()=>{active=false;worker.terminate()}
-  },[packet,key,options])
+  },[packet,key,options,setupLink])
   const program=result?.result?.[view==='baseline'?'baseline':'optimized']
   const job=result?.job
+  const [edge,setEdge]=useState<{job:ReviewedManufacturingJob;plan:EdgePlan|null}|null>(null)
+  const eligible=!!job?.linkedSetup&&!job.checks.some(check=>check.status==='fail')
+  useEffect(()=>{
+    if(!job||!eligible)return
+    let active=true
+    void createReviewedEdgePlan(job).then(plan=>{if(active)setEdge({job,plan})})
+      .catch(()=>{if(active)setEdge({job,plan:null})})
+    return ()=>{active=false}
+  },[job,eligible])
   const run=job?.[view]
+  const linked=job?.linkedSetup
+  const setupEvidence=job?.setups[0]
+  const display=presentation(language)
+  const electricity=job&&{currency:'IDR',ratePerKWh:electricityIdrKWh,basis:'simulated cycle electricity',
+    baseline:job.baseline.summary.kwh===null?null:job.baseline.summary.kwh*electricityIdrKWh,
+    candidate:job.candidate.summary.kwh===null?null:job.candidate.summary.kwh*electricityIdrKWh}
+  const totalElectricity=job?.totals&&{currency:'IDR',ratePerKWh:electricityIdrKWh,basis:'one setup and one simulated cycle',
+    baseline:job.totals[0].energyKWh===null?null:job.totals[0].energyKWh*electricityIdrKWh,
+    candidate:job.totals[1].energyKWh===null?null:job.totals[1].energyKWh*electricityIdrKWh}
   const elapsed=program?Math.min(time,program.time):0
   const activeEvent=run?.events.find(e=>elapsed<e.t1_s)??run?.events.at(-1)
   useEffect(()=>{
@@ -62,7 +87,12 @@ export function ManufacturingReview({packet,language,onDesign,onPath}:{packet:De
       <p>{packet?packet.snapshot.projectId+' · r'+packet.snapshot.version+' · '+packet.snapshot.reviewer+' · '+packet.snapshot.sourceKind:
         ui("Approve the DI-01 plate or DI-12 pocket in Design Studio, then select Send review to Manufacturing Review.")}</p>
       <button className="compact" onClick={onDesign}>{t('Open Design Studio','設計スタジオを開く')}</button>
-      {packet&&!result&&!error&&<p role="status">{ui("Evaluating the approved snapshot…")}</p>}
+      {eligible&&edge?.job===job&&edge?.plan&&<button className="outline mf-edge-action" onClick={()=>onEdge(edge.plan!)}>
+        <Radio size={15}/> {ui("Review candidate in Edge")}</button>}
+      {eligible&&edge?.job===job&&!edge?.plan&&<p role="alert">{ui("Could not prepare the Edge reference for this replay.")}</p>}
+      {packet&&awaitingSetup&&<><p role="alert">{ui("Review and send the current setup from Setup Studio to run this job.")}</p>
+        <button className="compact" onClick={onSetup}>{ui("Open Setup Studio")}</button></>}
+      {packet&&!awaitingSetup&&!result&&!error&&<p role="status">{ui("Evaluating the approved snapshot…")}</p>}
       {error&&<p role="alert">{ui(error)}</p>}
       {result&&!job&&<p role="alert">{result.reasons.filter((reason):reason is string=>Boolean(reason)).map(ui).join(' · ')}{ui(". This snapshot remains available in Design Studio for manual review.")}</p>}
       {result?.result?.valid==='FAIL'&&<p role="status">{ui("No candidate passed the modeled gates. The baseline replay is retained as evidence.")}</p>}
@@ -84,27 +114,37 @@ export function ManufacturingReview({packet,language,onDesign,onPath}:{packet:De
         <section className="panel pad">
           <h2>{ui("Setup and assumptions")}</h2>
           <div className="mf-tools mf-start">
-            <label className="field">{ui("Fixture scenario")}<select value={options.scenario} onChange={e=>edit({scenario:e.target.value as SetupOptions['scenario']})}>
+            {!linked&&<><label className="field">{ui("Fixture scenario")}<select value={options.scenario} onChange={e=>edit({scenario:e.target.value as SetupOptions['scenario']})}>
               <option value="clearance">{ui("Clearance envelope")}</option><option value="interference">{ui("Obstructed envelope")}</option></select></label>
             <label className="field">{ui("Friction coefficient")}<select value={options.friction??''} onChange={e=>edit({friction:e.target.value?Number(e.target.value):null})}>
-              <option value="">{ui("Unknown")}</option><option value="0.1">0.10</option><option value="0.25">0.25</option><option value="0.35">0.35</option></select></label>
+              <option value="">{ui("Unknown")}</option><option value="0.1">0.10</option><option value="0.25">0.25</option><option value="0.35">0.35</option></select></label></>}
             <label className="field">{ui("Accepted parts assumption")}<select value={options.acceptedParts??''} onChange={e=>edit({acceptedParts:e.target.value===''?null:Number(e.target.value)})}>
               <option value="">{ui("Unmeasured")}</option><option value="0">{ui("0 scenario")}</option><option value="1">{ui("1 scenario")}</option></select></label>
           </div>
           <div className="row">{ui("Blank · mm")}<b>{job.initialStock&&[job.initialStock.width,job.initialStock.depth,job.initialStock.height].join(' × ')}</b></div>
-          <div className="row">{ui("Locator rank")}<b>{job.setups[0].rank} / 6</b></div>
-          <div className="row">{ui("Friction capacity / demand")}<b>{format(job.setups[0].friction.availableN,1)} / {job.setups[0].lateralN} N</b></div>
-          <div className="row">{ui("Overturning / resisting moment")}<b>{format(job.setups[0].loadMomentNm)} / {format(job.setups[0].restoringMomentNm)} N·m</b></div>
+          {linked&&<>
+            <div className="row">{ui("Setup Studio revision")}<b>{linked.setup.id} / R{linked.setup.revision}</b></div>
+            <div className="row">{ui("Stock origin in planning frame · mm")}<b>{linked.setup.workpiecePose.translationMm.map(v=>format(v,1)).join(' / ')}</b></div>
+            <div className="row">{ui("Assumed setup time and energy")}<b>{format(linked.setupSummary.durationS,0)} s · {format(linked.setupSummary.energyKWh,4)} kWh</b></div>
+            <details className="mf-details"><summary>{ui("Linked setup events and constraints")}</summary>
+              {linked.setupEvents.map(event=><div className="row" key={event.id}>{ui(event.type)}<b>{format(event.durationS,0)} s</b></div>)}
+              {linked.constraints.map(check=><div className="row" key={check.id}>{ui(check.scope)}<b>{ui(check.status.toUpperCase())}</b></div>)}
+            </details>
+          </>}
+          {setupEvidence?.contacts&&setupEvidence.friction&&setupEvidence.referenceStrip&&<>
+          <div className="row">{ui("Locator rank")}<b>{setupEvidence.rank} / 6</b></div>
+          <div className="row">{ui("Friction capacity / demand")}<b>{format(setupEvidence.friction.availableN,1)} / {setupEvidence.lateralN} N</b></div>
+          <div className="row">{ui("Overturning / resisting moment")}<b>{format(setupEvidence.loadMomentNm??null)} / {format(setupEvidence.restoringMomentNm??null)} N·m</b></div>
           <details className="mf-details"><summary>{ui("3-2-1 contact sheet")}</summary>
-            {job.setups[0].contacts.map((c,i)=><div className="row" key={i}>{ui("Contact")} {i+1} <b>({c.pointLocalMm.map(n=>n.toFixed(1)).join(', ')}) · normal ({c.normalLocal.join(', ')})</b></div>)}
-            <p>{ui("Reference strip deflection")} {format(job.setups[0].referenceStrip.deflectionMm,5)} {ui("mm under the synthetic beam load.")}</p>
-          </details>
+            {setupEvidence.contacts.map((c,i)=><div className="row" key={i}>{ui("Contact")} {i+1} <b>({c.pointLocalMm.map(n=>n.toFixed(1)).join(', ')}) · normal ({c.normalLocal.join(', ')})</b></div>)}
+            <p>{ui("Reference strip deflection")} {format(setupEvidence.referenceStrip.deflectionMm,5)} {ui("mm under the synthetic beam load.")}</p>
+          </details></>}
         </section>
       </div>
       <div className="mf-grid">
         <section className="panel pad"><h2>{ui("Process plan")}</h2>
           <small>{result.result.evaluated} {ui("evaluated ·")} {result.result.rejected} {ui("rejected")}</small>
-          {run.operations.map(op=><div className="row" key={op.id}><span>{op.id} · {op.ruleId}<small className="mf-line">{op.requirementIds.join(', ')||ui('Datum preparation')} {ui("· after")} {op.predecessors.join(', ')||ui('start')}</small></span>
+          {run.operations.map(op=><div className="row" key={op.id}><span>{op.id} · {op.ruleId}<small className="mf-line">{op.planOperationId} · {op.requirementIds.join(', ')||ui('Datum preparation')} {ui("· after")} {op.predecessors.join(', ')||ui('start')}</small></span>
             <b>{op.toolId}<small className="mf-line">{format(op.stockBeforeMm3,0)} → {format(op.stockAfterMm3,0)} mm³</small></b></div>)}
           {job.rejectedAlternatives.length>0&&<details className="mf-details" open><summary>{ui("Rejected alternatives")}</summary>{job.rejectedAlternatives.map((x,i)=><p key={i}>{x.order.join(' → ')} · {x.reasons.map(ui).join(', ')}</p>)}</details>}
         </section>
@@ -113,13 +153,22 @@ export function ManufacturingReview({packet,language,onDesign,onPath}:{packet:De
             const a=job.metrics[0][field],b=job.metrics[1][field]
             return <div className="row" key={field}><span>{ui({cycle:'Cycle time',energy:'Electricity',removed:'Removed stock',specific:'Specific energy'}[field])}<small className="mf-line">{ui(b.origin)} · {b.unit}</small></span><b>{format(a.value,field==='energy'||field==='specific'?4:2)} → {format(b.value,field==='energy'||field==='specific'?4:2)}</b></div>
           })}
-          <small>{ui("Baseline → candidate. Energy excludes setup and rework. Uncertainty and measured quality are unavailable.")}</small>
+          {electricity&&<div className="row"><span>{t('Cycle electricity cost','サイクル電力費')}
+            <small className="mf-line">{t('Path Studio rate','ツールパススタジオの電力単価')} · {display.money(electricity.ratePerKWh)} / kWh</small></span>
+            <b>{electricity.baseline===null?'N/A':display.money(electricity.baseline)} → {electricity.candidate===null?'N/A':display.money(electricity.candidate)}</b></div>}
+          {job.totals&&totalElectricity&&<>
+            <div className="row">{ui("Setup + cycle time")}<b>{format(job.totals[0].durationS)} → {format(job.totals[1].durationS)} s</b></div>
+            <div className="row">{ui("Setup + cycle electricity")}<b>{format(job.totals[0].energyKWh,4)} → {format(job.totals[1].energyKWh,4)} kWh</b></div>
+            <div className="row">{ui("Setup + cycle electricity cost")}<b>{totalElectricity.baseline===null?'N/A':display.money(totalElectricity.baseline)} → {totalElectricity.candidate===null?'N/A':display.money(totalElectricity.candidate)}</b></div>
+          </>}
+          <small>{ui(job.totals?"Totals allocate one assumed setup to one simulated part attempt. Measured quality is unavailable.":
+            "Baseline → candidate. Energy excludes setup and rework. Uncertainty and measured quality are unavailable.")}</small>
         </section>
       </div>
       <section className="panel pad"><h2>{ui("Verification and RMIR events")}</h2>
         {job.checks.map(check=><div className="row" key={check.id}><span>{ui(check.id.replaceAll('_',' '))}<small className="mf-line">{ui(check.reason)}</small></span><b>{ui(check.status.toUpperCase())}</b></div>)}
         <details className="mf-details"><summary>{ui("Event at playhead")}</summary><pre>{JSON.stringify(activeEvent,null,2)}</pre></details>
-        <div className="mf-tools mf-start"><button className="outline" onClick={()=>download(job.id+'-manufacturing-review.json',job)}><Download size={14}/> {ui("Export manufacturing review")}</button>
+        <div className="mf-tools mf-start"><button className="outline" onClick={()=>download(job.id+'-manufacturing-review.json',{...job,electricityCost:electricity,totalElectricityCost:totalElectricity??null})}><Download size={14}/> {ui("Export manufacturing review")}</button>
           <button className="compact" disabled>{ui("Machine export locked")}</button></div>
       </section>
     </>}

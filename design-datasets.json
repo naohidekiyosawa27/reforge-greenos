@@ -76,7 +76,7 @@
     {
       "id": "design-cadsy-gdt",
       "title": "Cadsy synthetic GD&T drawings and STEP",
-      "purpose": "Offline feature-control-frame crop classifier",
+      "purpose": "Feature-control-frame classification and learned GD&T cell reading",
       "url": "https://huggingface.co/datasets/cadsy/cad-technical-drawings",
       "access": "65 public parts · 130 ASME/ISO sheets · image, JSON and STEP",
       "license": "Apache-2.0 on pinned release",
@@ -85,10 +85,11 @@
       "split": "52 training and 13 test CAD parent models; additional manually cropped NIST drawings used only for external evaluation",
       "training": true,
       "artifactsBundled": false,
-      "labelSchema": "Published feature control frame, datum definition, dimension and callout boxes and transcriptions; training task uses binary frame labels",
+      "labelSchema": "Published feature-control-frame and datum boxes with text, plus separately labeled letters and dimensions for datum and digit training",
       "transformations": ["Crop the published bounding boxes and summarize image gradients and grayscale pixels"],
       "caseManifest": "ml/gdt_sources.json",
-      "metricResults": "ml/gdt-run/metrics.json"
+      "metricResults": "ml/gdt-run/metrics.json",
+      "cellMetricResults": "ml/gdt-cell-run/metrics.json"
     },
     {
       "id": "design-mfcad",
@@ -106,6 +107,23 @@
       "transformations": [],
       "caseManifest": null,
       "metricResults": null
+    },
+    {
+      "id": "design-cadsynth-curved",
+      "title": "CADSynth synthetic curved-feature pilot",
+      "purpose": "Offline face classification for through holes, circular end pockets and blind holes",
+      "url": "https://zenodo.org/records/23602506",
+      "access": "Public computed B-rep graphs from CADSynth V1 · dataset DOI 10.57760/sciencedb.17011",
+      "license": "CC BY 4.0 for the original and graph release",
+      "version": "Zenodo V1 · DOI 10.5281/zenodo.23602506",
+      "sha256": "277076f382df4fedf05c3beb252e9173342506398333006096aacf295babc478",
+      "split": "4,223 train / 895 validation / 944 test CAD parts; geometry groups stay together",
+      "training": true,
+      "artifactsBundled": false,
+      "labelSchema": "Published semantic face IDs 17, 21 and 23, with remaining classes pooled as other",
+      "transformations": ["Trimmed UV-grid geometry summaries", "Shared-edge neighbor averages", "Local XGBoost classifier"],
+      "caseManifest": "ml/curved-cadsynth/part-splits.json",
+      "metricResults": "ml/curved-cadsynth/metrics.json"
     },
     {
       "id": "design-vlm",

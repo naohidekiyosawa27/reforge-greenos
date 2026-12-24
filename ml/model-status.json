@@ -9,5 +9,55 @@
     "gdt_frame_crop": {"status":"trained","source":"design-cadsy-gdt","model":"gdt-run/model.json","metrics":"gdt-run/metrics.json"},
     "gdt_fields": {"status":"trained","source":"design-cadsy-gdt","model":"gdt-run/fields/model.json","metrics":"gdt-run/fields/metrics.json"}
   },
-  "reason": "The browser performs physics and deterministic review. Offline prototypes use published benchmark data. Measured Kiyometa data has not been received."
+  "offline_alpha": {
+    "planar_step": {
+      "status": "rotation-robust alpha, local Design Studio review",
+      "source": "D09",
+      "model": "final-alpha/stock-frame/model.ubj",
+      "metrics": "final-alpha/stock-frame/metrics.json",
+      "enabledInBrowser": true,
+      "browserManifest": "final-alpha/stock-frame/forest.alpha.json",
+      "confidencePolicy": "final-alpha/step-confidence/policy.json",
+      "confidenceVerification": "final-alpha/step-confidence/verification.json",
+      "baseline": "final-alpha/step/metrics.json"
+    },
+    "gdt_frame_crop": {
+      "status": "experimental retrain",
+      "source": "design-cadsy-gdt",
+      "model": "final-alpha/gdt-crops/model.json",
+      "metrics": "final-alpha/gdt-crops/metrics.json"
+    },
+    "gdt_fields": {
+      "status": "experimental retrain",
+      "source": "design-cadsy-gdt",
+      "model": "final-alpha/gdt-fields/model.json",
+      "metrics": "final-alpha/gdt-fields/metrics.json",
+      "externalEvaluation": "final-alpha/gdt-fields/nist-fields.json"
+    },
+    "verification": "final-alpha/verification.json",
+    "report": "final-alpha/README.md"
+  },
+  "gdt_cell_alpha": {
+    "status": "experimental browser fallback for stacked GD&T cells",
+    "source": "design-cadsy-gdt",
+    "model": "gdt-cell-run/model.json",
+    "metrics": "gdt-cell-run/metrics.json"
+  },
+  "curved_cadsynth_pilot": {
+    "status": "trained offline on published CADSynth geometry descriptors",
+    "source": "design-cadsynth-curved",
+    "model": "curved-cadsynth/model.ubj",
+    "metrics": "curved-cadsynth/metrics.json",
+    "enabledInBrowser": false
+  },
+  "edge_observer": {
+    "version": "reforge-edge-observer-2",
+    "status": "local synthetic calibration and replay",
+    "model": "physicalAi.ts",
+    "method": "Three load bands for Path replay and event-relative residual scoring for reviewed CNC replay with a clock transition guard.",
+    "signals": ["active power in kW", "relative timestamps", "sample quality"],
+    "recordedInference": "awaiting machine-specific calibration and synchronized job evidence",
+    "fieldMetrics": null
+  },
+  "reason": "Design Studio applies local STEP Alpha and GD&T cell models within their supported review scope. CNC physics remains untrained. Measured Kiyometa data has not been received."
 }

@@ -19,7 +19,7 @@ import CncWorker from './cnc.worker?worker&inline'
 import './cncStudio.css'
 
 const defaults:Omit<CncInputs,'machine'>={job:jobs[0],strategy:'Zig-zag',endMill:'T06',
-  cuttingSpeed:130,chipLoad:.045,specificForce:700,efficiency:.8,stepping:.5}
+  cuttingSpeed:130,chipLoad:.045,specificForce:700,efficiency:.8,stepping:.5,densityKgM3:2700}
 const customKey='reforge.cnc.custom.v1'
 function initialCustom():MachineProfile {
   try{
@@ -219,8 +219,10 @@ export function CncStudio({language,setup}:{language:Language;setup?:SetupTransf
   function exportStudy(form:'json'|'csv'){
     if(!result)return
     const {geometry,valid,warnings,sourceKind,modelVersion}=result
-    const json=JSON.stringify({schemaVersion:2,reviewOnly:true,sourceKind,modelVersion,valid,warnings,units:{distance:'mm',duration:'s',power:'kW',energy:'kWh'},
+    const usedTools=new Set([...result.baseline.order,...result.optimized.order].map(op=>op.toolId))
+    const json=JSON.stringify({schemaVersion:2,reviewOnly:true,sourceKind,modelVersion,valid,warnings,units:{distance:'mm',duration:'s',power:'kW',energy:'kWh',cost:'IDR'},
       inputs:input,batchInputs,batchProgram:program,batchResult,geometry,
+      toolDefinitions:tools.filter(tool=>usedTools.has(tool.id)).map(({id,diameterMm})=>({id,diameterMm})),
       method:result.method,evaluated:result.evaluated,baseline:{...result.baseline,finalHeights:Array.from(result.baseline.finalHeights)},
       optimized:{...result.optimized,finalHeights:Array.from(result.optimized.finalHeights)}},null,2)
     const csv=[
@@ -354,6 +356,7 @@ export function CncStudio({language,setup}:{language:Language;setup?:SetupTransf
         {result.warnings.map(warning=><p key={warning}>{warning}</p>)}
         <details className="cnc-details"><summary>{ui("Batch time, specific energy and cost scenario")}</summary>
           <p>{ui("Quantities refer to the chosen program. Enter known zero values explicitly. Setup and rework are batch-level and machining is multiplied by attempts.")}</p>
+          <p>{t('Enter setup and rework costs excluding electricity, which the tariff already covers.','電気代は単価から計算されるため、段取りと手直しの費用には含めないでください。')}</p>
           <div className="cnc-fields">
             <NumberField label={ui("Batch attempts")} value={batch.attempts} min={1} max={100000} step={1}
               onValue={n=>setBatch({...batch,attempts:n!,accepted:batch.accepted!==null&&batch.accepted>n!?null:batch.accepted})}/>

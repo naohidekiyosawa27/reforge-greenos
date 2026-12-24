@@ -1,0 +1,136 @@
+{
+  "modelId": "reforge-gdt-cells-alpha-1",
+  "weightsSha256": "bcbddea6038d0eab63d2944c4557244e45d02d4fe1f666c7f0585b79c9a3304d",
+  "sourceLockSha256": "128fd15f403f8f4dd6aabd0c62d2587d33bab62a4904df44ab62f420743e38d2",
+  "provenance": "Published CADsy annotations, no generated glyphs",
+  "trainingGroups": 52,
+  "testGroups": 13,
+  "training": {
+    "datum": {
+      "F": 208,
+      "E": 208,
+      "D": 208,
+      "C": 212,
+      "B": 246,
+      "A": 225
+    },
+    "numeric": {
+      "8": 330,
+      "6": 284,
+      "3": 287,
+      "7": 268,
+      "5": 368,
+      "4": 421,
+      "2": 370,
+      "1": 311,
+      "0": 249,
+      ".": 82,
+      "9": 41
+    }
+  },
+  "cadsyHeldOut": {
+    "datum": {
+      "total": 329,
+      "accepted": 329,
+      "correct": 329,
+      "support": {
+        "F": 52,
+        "E": 52,
+        "D": 52,
+        "C": 52,
+        "B": 68,
+        "A": 53
+      }
+    },
+    "numeric": {
+      "total": 748,
+      "accepted": 748,
+      "correct": 748,
+      "support": {
+        "8": 81,
+        "6": 66,
+        "3": 70,
+        "7": 78,
+        "5": 84,
+        "4": 104,
+        "2": 82,
+        "1": 70,
+        "0": 77,
+        "9": 16,
+        ".": 20
+      }
+    }
+  },
+  "nistRectifiedDatum": {
+    "total": 13,
+    "correct": 10,
+    "accepted": 10,
+    "predictions": [
+      {
+        "id": "CTC-03/page-1/5",
+        "truth": "D",
+        "prediction": "D"
+      },
+      {
+        "id": "CTC-03/page-1/10",
+        "truth": "F",
+        "prediction": "F"
+      },
+      {
+        "id": "CTC-03/page-1/14",
+        "truth": "E",
+        "prediction": null
+      },
+      {
+        "id": "CTC-03/page-1/17",
+        "truth": "A",
+        "prediction": "A"
+      },
+      {
+        "id": "CTC-03/page-1/20",
+        "truth": "C",
+        "prediction": "C"
+      },
+      {
+        "id": "CTC-03/page-1/22",
+        "truth": "B",
+        "prediction": "B"
+      },
+      {
+        "id": "FTC-06/page-1/8",
+        "truth": "A",
+        "prediction": "A"
+      },
+      {
+        "id": "FTC-06/page-1/15",
+        "truth": "D",
+        "prediction": "D"
+      },
+      {
+        "id": "FTC-06/page-1/17",
+        "truth": "F",
+        "prediction": "F"
+      },
+      {
+        "id": "FTC-08/page-1/3",
+        "truth": "C",
+        "prediction": null
+      },
+      {
+        "id": "FTC-08/page-1/8",
+        "truth": "A",
+        "prediction": "A"
+      },
+      {
+        "id": "FTC-08/page-1/11",
+        "truth": "B",
+        "prediction": null
+      },
+      {
+        "id": "FTC-11/page-1/5",
+        "truth": "B",
+        "prediction": "B"
+      }
+    ]
+  }
+}

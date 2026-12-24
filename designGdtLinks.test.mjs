@@ -4,7 +4,8 @@ import {createServer} from 'vite'
 
 const server=await createServer({server:{middlewareMode:true,ws:false},optimizeDeps:{noDiscovery:true,include:[]},appType:'custom'})
 after(()=>server.close())
-const {suggestGdtLinks}=await server.ssrLoadModule('/designGdtLinks.ts')
+const {suggestGdtLinks,matchStepDrawingControl}=await server.ssrLoadModule('/designGdtLinks.ts')
+const {assessDesignPair}=await server.ssrLoadModule('/designPairing.ts')
 
 const annotation=(id,raw,box,extra={})=>({id,raw,box,sourceId:'drawing',page:1,viewId:'TOP',
   type:'vector text',method:'vector',confidence:null,...extra})
@@ -14,6 +15,50 @@ const nearby=(raw,extra={})=>annotation('dimension',raw,[.40,.373,.11,.014],extr
 const feature=(id,sizeMm,centerMm=[20,30,2],extra={})=>({id,sizeMm,centerMm,type:'through-hole',instanceId:'part',
   label:id,faceIds:[id+'-face'],depthMm:4,axis:[0,0,1],access:'top',method:'cad-kernel',note:'',...extra})
 const result=(status,reason,...featureIds)=>({status,reason,featureIds})
+
+test('a drawing confirmation is keyed to both exact files and source revisions',()=>{
+  const drawing={sha256:'drawing',partNumber:'part-5',revision:'C',originalUnits:'in'}
+  const cad={sha256:'step',partNumber:'PART-5',revision:'C',originalUnits:'mm'}
+  const pending=assessDesignPair(drawing,cad,[],null)
+  assert.equal(pending.status,'unconfirmed')
+  assert.equal(assessDesignPair(drawing,cad,[],pending.key).status,'confirmed')
+  assert.equal(assessDesignPair(drawing,{...cad,sha256:'replacement'},[],pending.key).status,'unconfirmed')
+  assert.equal(assessDesignPair(drawing,{...cad,revision:'D'},[],pending.key).status,'conflict')
+  assert.equal(assessDesignPair(drawing,{...cad,partNumber:null},[],pending.key).status,'unconfirmed')
+  assert.equal(assessDesignPair(drawing,{...cad,originalUnits:'in'},[],pending.key).status,'unconfirmed')
+})
+
+test('only the stated CAD hash is eligible for the verified sample pairing',()=>{
+  const drawing={sha256:'drawing-A',partNumber:null,revision:null}
+  const cad={sha256:'cad-A',partNumber:null,revision:null}
+  const known=[{drawingHashes:['drawing-A'],cadHashes:['cad-A']},{drawingHashes:['drawing-B'],cadHashes:['cad-B']}]
+  assert.equal(assessDesignPair(drawing,cad,known,null).status,'fixture')
+  assert.equal(assessDesignPair(drawing,{...cad,sha256:'cad-B'},known,null).status,'unconfirmed')
+})
+
+const nistRows=[.04,.02].map((tolerance,i)=>frame({tolerance,unit:'in',datumRefs:['D','B','C'],
+  modifierTokens:['Ⓜ'],stack:{id:'stack',row:i+1,total:2}}))
+const nistControl={id:'#61',faceIds:['M1-F53'],segments:[1.016,.508].map(mm=>({
+  kind:'position',mm,zone:'diameter',datums:['D','B','C'],modifier:'MMC',
+}))}
+
+test('a full AP242 composite matches exact ordered tiers, units, modifiers and datum order',()=>{
+  assert.deepEqual(matchStepDrawingControl(nistRows[1],nistRows,'in',[nistControl]),{
+    status:'candidate',reason:'ap242-control',featureIds:[],stepControlId:'#61',directFaceIds:['M1-F53'],
+  })
+  assert.equal(matchStepDrawingControl(nistRows[0],nistRows.slice(0,1),'in',[nistControl]),undefined)
+  const reversed=structuredClone(nistRows)
+  reversed[1].datumRefs.reverse()
+  assert.equal(matchStepDrawingControl(reversed[0],reversed,'in',[nistControl]),undefined)
+  const modifiers=structuredClone(nistRows)
+  modifiers[1].modifierTokens=['B: (M)']
+  assert.equal(matchStepDrawingControl(modifiers[0],modifiers,'in',[nistControl]),undefined)
+  const unresolved=structuredClone(nistRows)
+  unresolved[0].notes=['One or more cells are unresolved.']
+  assert.equal(matchStepDrawingControl(unresolved[0],unresolved,'in',[nistControl]),undefined)
+  assert.deepEqual(matchStepDrawingControl(nistRows[0],nistRows,'in',[nistControl,{...nistControl,id:'#62'}]),
+    result('ambiguous','repeated-match'))
+})
 
 test('a separate nearby diameter callout converts drawing inches to STEP millimetres',()=>{
   const features=[feature('inch',12.7),feature('metric',.5),feature('wrong-type',12.7,undefined,{type:'pocket'})]

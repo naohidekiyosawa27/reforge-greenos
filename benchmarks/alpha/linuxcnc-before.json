@@ -1,0 +1,225 @@
+{
+  "fixtureVersion": 2,
+  "fixtureSha256": "ceeac0a81c5bd03adc351f49f548692e153d60bdea227ae1707ddea612b759af",
+  "parserSha256": {
+    "engine.ts": "682caab0537ea0e0e0f39dffe9ca50dc010b7ba7908b118a29efeede3ae3c1a7",
+    "cncRmir.ts": "4fb2af5e1f0064124d0c97b66c2d148f60d79c8191e9889876028e831ac8cd1e"
+  },
+  "reference": "Debian Bookworm linuxcnc-uspace 2.9.0~pre1+git20230208.f1270d6ed7-1+deb12u2 amd64",
+  "scope": "Synthetic supported fixtures, zero offsets, no motion controller",
+  "canonicalTolerance": {
+    "lengthMm": 0.0013,
+    "feedMmMin": 0.0013,
+    "arcSweepRad": 0.002,
+    "arcLengthMm": 0.01
+  },
+  "programs": 24,
+  "checks": 34,
+  "passed": 33,
+  "results": [
+    {
+      "id": "rapid-axis",
+      "profile": "basic",
+      "passed": true,
+      "events": 1
+    },
+    {
+      "id": "rapid-axis",
+      "profile": "extended",
+      "passed": true,
+      "events": 1
+    },
+    {
+      "id": "negative-coordinates",
+      "profile": "basic",
+      "passed": true,
+      "events": 1
+    },
+    {
+      "id": "negative-coordinates",
+      "profile": "extended",
+      "passed": true,
+      "events": 1
+    },
+    {
+      "id": "linear-feed",
+      "profile": "basic",
+      "passed": true,
+      "events": 1
+    },
+    {
+      "id": "linear-feed",
+      "profile": "extended",
+      "passed": true,
+      "events": 1
+    },
+    {
+      "id": "modal-feed",
+      "profile": "basic",
+      "passed": true,
+      "events": 2
+    },
+    {
+      "id": "modal-feed",
+      "profile": "extended",
+      "passed": true,
+      "events": 2
+    },
+    {
+      "id": "modal-feed-replaced",
+      "profile": "basic",
+      "passed": true,
+      "events": 2
+    },
+    {
+      "id": "modal-feed-replaced",
+      "profile": "extended",
+      "passed": true,
+      "events": 2
+    },
+    {
+      "id": "coordinate-retention",
+      "profile": "basic",
+      "passed": true,
+      "events": 2
+    },
+    {
+      "id": "coordinate-retention",
+      "profile": "extended",
+      "passed": true,
+      "events": 2
+    },
+    {
+      "id": "rapid-after-cut",
+      "profile": "basic",
+      "passed": true,
+      "events": 2
+    },
+    {
+      "id": "rapid-after-cut",
+      "profile": "extended",
+      "passed": true,
+      "events": 2
+    },
+    {
+      "id": "semicolon-and-blank",
+      "profile": "basic",
+      "passed": true,
+      "events": 1
+    },
+    {
+      "id": "semicolon-and-blank",
+      "profile": "extended",
+      "passed": true,
+      "events": 1
+    },
+    {
+      "id": "decimal-trailing-dot",
+      "profile": "basic",
+      "passed": true,
+      "events": 1
+    },
+    {
+      "id": "decimal-trailing-dot",
+      "profile": "extended",
+      "passed": true,
+      "events": 1
+    },
+    {
+      "id": "lowercase-crlf",
+      "profile": "basic",
+      "passed": true,
+      "events": 2
+    },
+    {
+      "id": "lowercase-crlf",
+      "profile": "extended",
+      "passed": true,
+      "events": 2
+    },
+    {
+      "id": "inch-position-and-feed",
+      "profile": "extended",
+      "passed": true,
+      "events": 1
+    },
+    {
+      "id": "inch-increment",
+      "profile": "extended",
+      "passed": true,
+      "events": 2
+    },
+    {
+      "id": "metric-increment",
+      "profile": "extended",
+      "passed": true,
+      "events": 2
+    },
+    {
+      "id": "modal-motion",
+      "profile": "extended",
+      "passed": true,
+      "events": 2
+    },
+    {
+      "id": "tool-and-spindle",
+      "profile": "extended",
+      "passed": true,
+      "events": 2
+    },
+    {
+      "id": "parenthesis-comment",
+      "profile": "extended",
+      "passed": true,
+      "events": 1
+    },
+    {
+      "id": "xy-quarter-ccw",
+      "profile": "extended",
+      "passed": true,
+      "events": 2
+    },
+    {
+      "id": "xy-quarter-cw",
+      "profile": "extended",
+      "passed": true,
+      "events": 2
+    },
+    {
+      "id": "full-circle-helix",
+      "profile": "extended",
+      "passed": true,
+      "events": 2
+    },
+    {
+      "id": "yz-quarter-ccw",
+      "profile": "extended",
+      "passed": true,
+      "events": 2
+    },
+    {
+      "id": "xz-quarter-ccw",
+      "profile": "extended",
+      "passed": true,
+      "events": 2
+    },
+    {
+      "id": "modal-feed-survives-unit-switch",
+      "profile": "extended",
+      "passed": true,
+      "events": 3
+    },
+    {
+      "id": "feed-precedes-units-on-same-block",
+      "profile": "extended",
+      "passed": false,
+      "detail": "motion 1 feed in mm/min expected 100, got 2540"
+    },
+    {
+      "id": "feed-and-repeated-unit",
+      "profile": "extended",
+      "passed": true,
+      "events": 1
+    }
+  ]
+}

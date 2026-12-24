@@ -1,0 +1,710 @@
+{
+  "version": 2,
+  "supported": [
+    {
+      "id": "rapid-axis",
+      "profiles": [
+        "basic",
+        "extended"
+      ],
+      "source": "G21\nG90\nG0 X12",
+      "records": [
+        {
+          "line": 3,
+          "motion": "rapid",
+          "to": [
+            12,
+            0,
+            0
+          ],
+          "feed": null
+        }
+      ]
+    },
+    {
+      "id": "negative-coordinates",
+      "profiles": [
+        "basic",
+        "extended"
+      ],
+      "source": "G21\nG90\nG0 X-1 Y-2 Z-3",
+      "records": [
+        {
+          "line": 3,
+          "motion": "rapid",
+          "to": [
+            -1,
+            -2,
+            -3
+          ],
+          "feed": null
+        }
+      ]
+    },
+    {
+      "id": "linear-feed",
+      "profiles": [
+        "basic",
+        "extended"
+      ],
+      "source": "G21\nG90\nG1 X30 F120",
+      "records": [
+        {
+          "line": 3,
+          "motion": "linear",
+          "to": [
+            30,
+            0,
+            0
+          ],
+          "feed": 120
+        }
+      ]
+    },
+    {
+      "id": "modal-feed",
+      "profiles": [
+        "basic",
+        "extended"
+      ],
+      "source": "G21\nG90\nG1 X5 F90\nG1 Y6",
+      "records": [
+        {
+          "line": 3,
+          "motion": "linear",
+          "to": [
+            5,
+            0,
+            0
+          ],
+          "feed": 90
+        },
+        {
+          "line": 4,
+          "motion": "linear",
+          "to": [
+            5,
+            6,
+            0
+          ],
+          "feed": 90
+        }
+      ]
+    },
+    {
+      "id": "modal-feed-replaced",
+      "profiles": [
+        "basic",
+        "extended"
+      ],
+      "source": "G21\nG90\nG1 X4 F90\nG1 Z3 F60",
+      "records": [
+        {
+          "line": 3,
+          "motion": "linear",
+          "to": [
+            4,
+            0,
+            0
+          ],
+          "feed": 90
+        },
+        {
+          "line": 4,
+          "motion": "linear",
+          "to": [
+            4,
+            0,
+            3
+          ],
+          "feed": 60
+        }
+      ]
+    },
+    {
+      "id": "coordinate-retention",
+      "profiles": [
+        "basic",
+        "extended"
+      ],
+      "source": "G21\nG90\nG0 X5 Y4 Z2\nG1 Y0 F200",
+      "records": [
+        {
+          "line": 3,
+          "motion": "rapid",
+          "to": [
+            5,
+            4,
+            2
+          ],
+          "feed": null
+        },
+        {
+          "line": 4,
+          "motion": "linear",
+          "to": [
+            5,
+            0,
+            2
+          ],
+          "feed": 200
+        }
+      ]
+    },
+    {
+      "id": "rapid-after-cut",
+      "profiles": [
+        "basic",
+        "extended"
+      ],
+      "source": "G21\nG90\nG1 Z-2 F50\nG0 Z5",
+      "records": [
+        {
+          "line": 3,
+          "motion": "linear",
+          "to": [
+            0,
+            0,
+            -2
+          ],
+          "feed": 50
+        },
+        {
+          "line": 4,
+          "motion": "rapid",
+          "to": [
+            0,
+            0,
+            5
+          ],
+          "feed": null
+        }
+      ]
+    },
+    {
+      "id": "semicolon-and-blank",
+      "profiles": [
+        "basic",
+        "extended"
+      ],
+      "source": "G21\nG90\n; synthetic\n\nG0 X.25 ; traverse",
+      "records": [
+        {
+          "line": 5,
+          "motion": "rapid",
+          "to": [
+            0.25,
+            0,
+            0
+          ],
+          "feed": null
+        }
+      ]
+    },
+    {
+      "id": "decimal-trailing-dot",
+      "profiles": [
+        "basic",
+        "extended"
+      ],
+      "source": "G21\nG90\nG1 X2. Y-.5 F12.5",
+      "records": [
+        {
+          "line": 3,
+          "motion": "linear",
+          "to": [
+            2,
+            -0.5,
+            0
+          ],
+          "feed": 12.5
+        }
+      ]
+    },
+    {
+      "id": "lowercase-crlf",
+      "profiles": [
+        "basic",
+        "extended"
+      ],
+      "source": "G21\nG90\ng0 x2\r\ng1 y3 f15",
+      "records": [
+        {
+          "line": 3,
+          "motion": "rapid",
+          "to": [
+            2,
+            0,
+            0
+          ],
+          "feed": null
+        },
+        {
+          "line": 4,
+          "motion": "linear",
+          "to": [
+            2,
+            3,
+            0
+          ],
+          "feed": 15
+        }
+      ]
+    },
+    {
+      "id": "inch-position-and-feed",
+      "profiles": [
+        "extended"
+      ],
+      "source": "G20\nG90\nG1 X1 Y.5 F2",
+      "records": [
+        {
+          "line": 3,
+          "motion": "linear",
+          "to": [
+            25.4,
+            12.7,
+            0
+          ],
+          "feed": 50.8
+        }
+      ]
+    },
+    {
+      "id": "inch-increment",
+      "profiles": [
+        "extended"
+      ],
+      "source": "G20\nG91\nG0 X1\nG1 X-.5 F4",
+      "records": [
+        {
+          "line": 3,
+          "motion": "rapid",
+          "to": [
+            25.4,
+            0,
+            0
+          ],
+          "feed": null
+        },
+        {
+          "line": 4,
+          "motion": "linear",
+          "to": [
+            12.7,
+            0,
+            0
+          ],
+          "feed": 101.6
+        }
+      ]
+    },
+    {
+      "id": "metric-increment",
+      "profiles": [
+        "extended"
+      ],
+      "source": "G21\nG90\nG0 X10\nG91\nG1 X5 Y-3 F120",
+      "records": [
+        {
+          "line": 3,
+          "motion": "rapid",
+          "to": [
+            10,
+            0,
+            0
+          ],
+          "feed": null
+        },
+        {
+          "line": 5,
+          "motion": "linear",
+          "to": [
+            15,
+            -3,
+            0
+          ],
+          "feed": 120
+        }
+      ]
+    },
+    {
+      "id": "modal-motion",
+      "profiles": [
+        "extended"
+      ],
+      "source": "G21 G90\nG1 X2 F60\nY4",
+      "records": [
+        {
+          "line": 2,
+          "motion": "linear",
+          "to": [
+            2,
+            0,
+            0
+          ],
+          "feed": 60
+        },
+        {
+          "line": 3,
+          "motion": "linear",
+          "to": [
+            2,
+            4,
+            0
+          ],
+          "feed": 60
+        }
+      ]
+    },
+    {
+      "id": "tool-and-spindle",
+      "profiles": [
+        "extended"
+      ],
+      "source": "G21 G90\nT3 M6 S2400\nG1 Z-5 F120",
+      "records": [
+        {
+          "line": 2,
+          "motion": "tool change",
+          "to": [
+            0,
+            0,
+            0
+          ],
+          "feed": null,
+          "tool": 3,
+          "rpm": 2400
+        },
+        {
+          "line": 3,
+          "motion": "linear",
+          "to": [
+            0,
+            0,
+            -5
+          ],
+          "feed": 120,
+          "tool": 3,
+          "rpm": 2400
+        }
+      ]
+    },
+    {
+      "id": "parenthesis-comment",
+      "profiles": [
+        "extended"
+      ],
+      "source": "G21 G90 (unit and mode)\nG0 X3 (synthetic move)",
+      "records": [
+        {
+          "line": 2,
+          "motion": "rapid",
+          "to": [
+            3,
+            0,
+            0
+          ],
+          "feed": null
+        }
+      ]
+    },
+    {
+      "id": "xy-quarter-ccw",
+      "profiles": [
+        "extended"
+      ],
+      "source": "G21 G90 G17\nG0 X10\nG3 X0 Y10 I-10 J0 F100",
+      "records": [
+        {
+          "line": 2,
+          "motion": "rapid",
+          "to": [
+            10,
+            0,
+            0
+          ],
+          "feed": null
+        },
+        {
+          "line": 3,
+          "motion": "arc",
+          "to": [
+            0,
+            10,
+            0
+          ],
+          "feed": 100,
+          "arc": {
+            "plane": "G17",
+            "center": [
+              0,
+              0,
+              0
+            ],
+            "sweep": 0.5,
+            "radius": 10,
+            "delta": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "xy-quarter-cw",
+      "profiles": [
+        "extended"
+      ],
+      "source": "G21 G90 G17\nG0 X10\nG2 X0 Y-10 I-10 J0 F100",
+      "records": [
+        {
+          "line": 2,
+          "motion": "rapid",
+          "to": [
+            10,
+            0,
+            0
+          ],
+          "feed": null
+        },
+        {
+          "line": 3,
+          "motion": "arc",
+          "to": [
+            0,
+            -10,
+            0
+          ],
+          "feed": 100,
+          "arc": {
+            "plane": "G17",
+            "center": [
+              0,
+              0,
+              0
+            ],
+            "sweep": -0.5,
+            "radius": 10,
+            "delta": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "full-circle-helix",
+      "profiles": [
+        "extended"
+      ],
+      "source": "G21 G90 G17\nG0 X3\nG3 Z4 I-3 J0 F40",
+      "records": [
+        {
+          "line": 2,
+          "motion": "rapid",
+          "to": [
+            3,
+            0,
+            0
+          ],
+          "feed": null
+        },
+        {
+          "line": 3,
+          "motion": "arc",
+          "to": [
+            3,
+            0,
+            4
+          ],
+          "feed": 40,
+          "arc": {
+            "plane": "G17",
+            "center": [
+              0,
+              0,
+              0
+            ],
+            "sweep": 2,
+            "radius": 3,
+            "delta": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "yz-quarter-ccw",
+      "profiles": [
+        "extended"
+      ],
+      "source": "G21 G90 G19\nG0 Y5\nG3 Y0 Z5 J-5 K0 F60",
+      "records": [
+        {
+          "line": 2,
+          "motion": "rapid",
+          "to": [
+            0,
+            5,
+            0
+          ],
+          "feed": null
+        },
+        {
+          "line": 3,
+          "motion": "arc",
+          "to": [
+            0,
+            0,
+            5
+          ],
+          "feed": 60,
+          "arc": {
+            "plane": "G19",
+            "center": [
+              0,
+              0,
+              0
+            ],
+            "sweep": 0.5,
+            "radius": 5,
+            "delta": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "xz-quarter-ccw",
+      "profiles": ["extended"],
+      "source": "G21 G90 G18\nG0 Z5\nG3 Z0 X5 K-5 I0 F100",
+      "records": [
+        {"line": 2, "motion": "rapid", "to": [0, 0, 5], "feed": null},
+        {"line": 3, "motion": "arc", "to": [5, 0, 0], "feed": 100,
+          "arc": {"plane": "G18", "center": [0, 0, 0], "sweep": 0.5, "radius": 5, "delta": 0}}
+      ]
+    },
+    {
+      "id": "modal-feed-survives-unit-switch",
+      "profiles": ["extended"],
+      "source": "G21 G90\nG1 X10 F100\nG20\nG1 Y.5\nG21\nG1 Z-2",
+      "records": [
+        {"line": 2, "motion": "linear", "to": [10, 0, 0], "feed": 100},
+        {"line": 4, "motion": "linear", "to": [10, 12.7, 0], "feed": 100},
+        {"line": 6, "motion": "linear", "to": [10, 12.7, -2], "feed": 100}
+      ]
+    },
+    {
+      "id": "feed-precedes-units-on-same-block",
+      "profiles": ["extended"],
+      "source": "G21 G90\nG20 G1 X1 F100\nG21 G1 Y2 F2",
+      "records": [
+        {"line": 2, "motion": "linear", "to": [25.4, 0, 0], "feed": 100},
+        {"line": 3, "motion": "linear", "to": [25.4, 2, 0], "feed": 50.8}
+      ]
+    },
+    {
+      "id": "feed-and-repeated-unit",
+      "profiles": ["extended"],
+      "source": "G20 G90\nG20 G1 X1 F2",
+      "records": [
+        {"line": 2, "motion": "linear", "to": [25.4, 0, 0], "feed": 50.8}
+      ]
+    }
+  ],
+  "rejected": [
+    {
+      "id": "missing-units",
+      "profiles": [
+        "basic",
+        "extended"
+      ],
+      "source": "G90\nG0 X3",
+      "diagnostic": {
+        "basic": "G21",
+        "extended": "Declare units"
+      }
+    },
+    {
+      "id": "missing-feed",
+      "profiles": [
+        "basic",
+        "extended"
+      ],
+      "source": "G21\nG90\nG1 X2",
+      "diagnostic": {
+        "basic": "needs a feed",
+        "extended": "Feed is unknown"
+      }
+    },
+    {
+      "id": "canned-cycle",
+      "profiles": [
+        "basic",
+        "extended"
+      ],
+      "source": "G21\nG90\nG81 X5 Y5 Z-10",
+      "diagnostic": {
+        "basic": "G81",
+        "extended": "G81"
+      }
+    },
+    {
+      "id": "work-offset",
+      "profiles": [
+        "basic",
+        "extended"
+      ],
+      "source": "G21\nG90\nG54",
+      "diagnostic": {
+        "basic": "G54",
+        "extended": "G54"
+      }
+    },
+    {
+      "id": "duplicate-axis",
+      "profiles": [
+        "basic",
+        "extended"
+      ],
+      "source": "G21\nG90\nG0 X1 X2",
+      "diagnostic": {
+        "basic": "repeated",
+        "extended": "repeated"
+      }
+    },
+    {
+      "id": "arc-no-plane",
+      "profiles": [
+        "extended"
+      ],
+      "source": "G21 G90\nG2 X2 I1 F40",
+      "diagnostic": {
+        "extended": "explicit plane"
+      }
+    },
+    {
+      "id": "arc-mismatched-radii",
+      "profiles": [
+        "extended"
+      ],
+      "source": "G21 G90 G17\nG3 X5 I1 F40",
+      "diagnostic": {
+        "extended": "radii"
+      }
+    },
+    {
+      "id": "tool-change-no-tool",
+      "profiles": [
+        "extended"
+      ],
+      "source": "G21 G90\nM6",
+      "diagnostic": {
+        "extended": "selected tool"
+      }
+    },
+    {
+      "id": "feed-before-initial-unit-is-ambiguous",
+      "profiles": ["extended"],
+      "source": "G20 G90 G1 X1 F2",
+      "diagnostic": {
+        "extended": "Declare units in an earlier block"
+      }
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "jobId": "CNC-PILOT-01",
+  "machineId": "SIM-CNC-01",
+  "observations": 53,
+  "cycleS": 26,
+  "energyKWh": 0.017805555555555564,
+  "coverage": 1,
+  "connectionRecovered": true,
+  "readOnlyRequests": true,
+  "writeRequestsRejected": true,
+  "csvRoundTrip": true,
+  "mobileIdJa": true,
+  "pageErrors": [],
+  "automaticTests": 116,
+  "integratedRegression": [
+    "offline",
+    "static"
+  ],
+  "archive": {
+    "name": "REFORGE-Edge-CNC-Lab.zip",
+    "bytes": 19975937,
+    "sha256": "5fdf9df14c436f35d7e063440fe3ec633452825181f08d13c06281b276fda892",
+    "verifiedFiles": 59,
+    "ranFromExtractedArchive": true
+  },
+  "independentCsvEnergyKWh": 0.017805555555555564
+}

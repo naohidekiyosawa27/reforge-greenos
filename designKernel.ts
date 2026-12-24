@@ -4,7 +4,8 @@ import wasm from 'occt-import-js/dist/occt-import-js.wasm?url&inline'
 import type {CADMesh,CADModel,Component} from './designContracts'
 import {faceVertices,triangleLimit} from './designImport'
 import {pointsBox,unite} from './designAuthored'
-import {stepDatumBindings,stepModelLengthUnit} from './designStepDatums'
+import {stepDatumBindings,stepEntities,stepModelLengthUnit} from './designStepDatums'
+import {stepToleranceBindings} from './designStepTolerances'
 
 interface KernelNode {name:string;meshes:number[];children:KernelNode[]}
 interface KernelSolid {
@@ -37,9 +38,11 @@ export async function readStep(bytes:Uint8Array):Promise<CADModel>{
     return {id,name:node.name||id,meshIds:node.meshes.map(i=>meshes[i]?.id).filter(Boolean),transform:null,
       children:node.children.map((c,i)=>hierarchy(c,id+'.'+(i+1)))}
   }
-  const datums=stepDatumBindings(data,meshes)
+  const rows=meshes.length===1&&/\bAP242(?:\b|_)/i.test(data.slice(0,6000))?stepEntities(data):undefined
+  const datums=stepDatumBindings(data,meshes,rows)
+  const tolerances=rows?stepToleranceBindings(rows,meshes[0]):[]
   return {kind:'tessellated B-rep',meshes,bounds:unite(meshes.map(m=>pointsBox(m.positions))),hierarchy:hierarchy(result.root,'ROOT'),
-    topologyValidation:'unavailable',pmi:{graphic:'unavailable',semantic:datums.some(datum=>datum.status==='matched')?'datum-face-subset':'unsupported',datums,
+    topologyValidation:'unavailable',pmi:{graphic:'unavailable',semantic:tolerances.length?'tolerance-face-subset':datums.some(datum=>datum.status==='matched')?'datum-face-subset':'unsupported',datums,tolerances,
       detectedTokens:(data.match(/\b(?:GEOMETRIC_TOLERANCE|DRAUGHTING_CALLOUT|DIMENSIONAL_SIZE|POSITION_TOLERANCE|FLATNESS_TOLERANCE|DATUM_FEATURE)\s*\(/gi)??[]).length}}
 }
 

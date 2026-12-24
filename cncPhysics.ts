@@ -54,6 +54,8 @@ export function summarizeBatch(job:{time:number;energyKWh:number|null;toolingIdr
   const timeSeconds=sum([job.time*a.attempts,a.setupSeconds,a.reworkSeconds])
   const energy=sum([job.energyKWh===null?null:job.energyKWh*a.attempts,a.setupEnergyKWh,a.reworkEnergyKWh])
   const electricity=energy===null||a.electricityIdrKWh===null?null:energy*a.electricityIdrKWh
+  const costBreakdownIdr={electricity,tooling:job.toolingIdr===null?null:job.toolingIdr*a.attempts,
+    material:a.materialIdr,labor:a.laborIdr,rework:a.reworkIdr,setup:a.setupIdr}
   return {timeSeconds,energyKWh:energy,secKWh:energy!==null&&a.accepted?energy/a.accepted:null,
-    costIdr:sum([electricity,job.toolingIdr===null?null:job.toolingIdr*a.attempts,a.materialIdr,a.laborIdr,a.reworkIdr,a.setupIdr])}
+    costIdr:sum(Object.values(costBreakdownIdr)),costBreakdownIdr}
 }

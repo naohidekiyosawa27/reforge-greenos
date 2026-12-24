@@ -20,13 +20,13 @@ export function matchDrawingDatums(definitions:Annotation[],refs:string[],refere
   }))
 }
 
-export function DesignDatumReview({language,rows,selected,onSelect,loading,hasCad}:{language:Language;rows:DatumReviewRow[];
-  selected:string;onSelect:(label:string)=>void;loading:boolean;hasCad:boolean}){
+export function DesignDatumReview({language,rows,selected,allVisible,onSelect,loading,hasCad}:{language:Language;rows:DatumReviewRow[];
+  selected:string;allVisible:boolean;onSelect:(label:string)=>void;loading:boolean;hasCad:boolean}){
   const t=(en:string,id:string,ja:string)=>language==='id'?id:language==='ja'?ja:en
   const heading=t('Datum faces','Muka datum','データム面')
   return <section className="panel pad di-panel" aria-label={heading}>
     <div className="di-row"><h2>{heading}</h2>{rows.length>0&&<button type="button" className="compact"
-      aria-pressed={!selected} onClick={()=>onSelect('')}>{t('Show all datum faces','Tampilkan semua muka datum','全データム面を表示')}</button>}</div>
+      aria-pressed={allVisible} onClick={()=>onSelect('')}>{t('Show all datum faces','Tampilkan semua muka datum','全データム面を表示')}</button>}</div>
     {rows.length===0?<p>{loading?t('Reading drawing symbols…','Membaca simbol drawing…','図面記号を読み取り中…'):
       t('Select a GD&T reference or scan a drawing with boxed datum symbols.',
         'Pilih referensi GD&T atau pindai drawing yang memiliki simbol datum dalam kotak.',

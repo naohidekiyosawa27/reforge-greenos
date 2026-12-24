@@ -34,6 +34,8 @@ html=html.replace('</body>',`<script type="application/json" id="industrial-visu
 writeFileSync('Buka-GreenOS.html',html)
 cpSync('THIRD-PARTY.txt',resolve(root,'THIRD-PARTY.txt'))
 cpSync('design-licenses',resolve(root,'design-licenses'),{recursive:true})
+cpSync('ml/final-alpha/step/MFCAD-LICENSE.txt',resolve(root,'design-licenses','MFCAD-LICENSE.txt'))
+cpSync('ml/final-alpha/CADSY-LICENSE.txt',resolve(root,'design-licenses','CADSY-LICENSE.txt'))
 cpSync('node_modules/tesseract.js/LICENSE.md',resolve(root,'design-licenses','Tesseract.js-LICENSE.md'))
 cpSync('node_modules/tesseract.js-core/LICENSE',resolve(root,'design-licenses','Tesseract-core-LICENSE.txt'))
 const headers=JSON.parse(readFileSync('hosting-headers.json','utf8'))

@@ -1,0 +1,55 @@
+{
+  "task": "Closed-vocabulary symbol, tolerance and optional single datum from prelocalized rectified frames",
+  "source": "CADsy synthetic drawing images",
+  "trainFrames": 217,
+  "trainSegmentedFrames": 180,
+  "trainTokenCounts": [
+    180,
+    180,
+    42
+  ],
+  "vocabularies": [
+    [
+      "cylindricity",
+      "flatness",
+      "parallelism",
+      "perpendicularity"
+    ],
+    [
+      "0,05",
+      "0,1",
+      "0,2",
+      "0,5",
+      "0.05",
+      "0.1",
+      "0.2",
+      "0.5",
+      "⌀0,05",
+      "⌀0,1",
+      "⌀0,2",
+      "⌀0.1",
+      "⌀0.2"
+    ],
+    [
+      "A",
+      "B"
+    ]
+  ],
+  "test": {
+    "total": 73,
+    "sameFieldCount": 59,
+    "symbolExact": 59,
+    "toleranceExact": 57,
+    "allFieldsExact": 57,
+    "datumExpected": 19,
+    "datumExact": 19
+  },
+  "failureCounts": {
+    "unsupported or mis-segmented": 14,
+    "at least one wrong field": 2
+  },
+  "sourceManifestSha256": "128fd15f403f8f4dd6aabd0c62d2587d33bab62a4904df44ab62f420743e38d2",
+  "modelSha256": "6a21f5a033181a206cb05e7820416e1bbdf5d4f0f1ec89f5bc01f0b8f71c3163",
+  "fullSheetDetection": false,
+  "externalTranscriptionTest": false
+}

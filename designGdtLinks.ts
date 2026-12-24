@@ -1,4 +1,4 @@
-import type {Annotation, Bounds2, Feature, LengthUnit} from './designContracts'
+import type {Annotation, Bounds2, Feature, LengthUnit, StepToleranceControl} from './designContracts'
 import {isNumber, toMm} from './designEngine'
 import type {DrawingPoint, GdtFrame, GdtLinkResult, GdtRegistration} from './designGdtTypes'
 
@@ -104,6 +104,29 @@ function projectedMatches(features: Feature[], registration: GdtRegistration, ta
 
 function link(status: GdtLinkResult['status'], reason: GdtLinkResult['reason'], features: Feature[] = []): GdtLinkResult {
   return {status, reason, featureIds: features.map(feature => feature.id)}
+}
+
+export function matchStepDrawingControl(frame:GdtFrame,frames:GdtFrame[],unit:LengthUnit|null,controls:StepToleranceControl[]):GdtLinkResult|undefined{
+  if(!unit||!controls.length)return
+  const stack=frame.stack
+  const rows=stack?frames.filter(member=>member.stack?.id===stack.id&&member.annotation.page===frame.annotation.page&&
+    member.annotation.sourceId===frame.annotation.sourceId).sort((a,b)=>a.stack!.row-b.stack!.row):[frame]
+  if(stack&&(rows.length!==stack.total||rows.some((row,i)=>row.stack?.row!==i+1||row.stack.total!==stack.total)))return
+  const keys=rows.map(row=>{
+    if(row.tolerance===null||!row.zone||row.notes.some(note=>/^(?:Unparsed|One or more cells|Repeated application)/.test(note)))return null
+    const modifier=row.modifierTokens.length===0?null:row.modifierTokens.length===1&&/^(?:Ⓜ|\(M\)|MMC)$/i.test(row.modifierTokens[0])?'MMC':undefined
+    if(modifier===undefined)return null
+    return {kind:row.kind,mm:toMm(row.tolerance,row.unit??unit),zone:row.zone,datums:row.datumRefs,modifier}
+  })
+  if(keys.some(key=>key===null))return
+  const matches=controls.filter(control=>control.segments.length===keys.length&&control.segments.every((segment,i)=>{
+    const key=keys[i]!
+    return segment.kind===key.kind&&Math.abs(segment.mm-key.mm)<1e-7&&segment.zone===key.zone&&
+      segment.modifier===key.modifier&&segment.datums.join('|')===key.datums.join('|')
+  }))
+  if(matches.length>1)return {status:'ambiguous',reason:'repeated-match',featureIds:[]}
+  if(matches.length===1)return {status:'candidate',reason:'ap242-control',featureIds:[],
+    stepControlId:matches[0].id,directFaceIds:matches[0].faceIds}
 }
 
 /** Suggest links for review using only separately identified drawing evidence and STEP feature estimates. */

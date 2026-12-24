@@ -1,6 +1,7 @@
 import { supportedStrategies, tools, type CuttingTool, type MachineProfile, type Strategy } from './cncCatalog'
 import { legacyGeometry,runnableGeometry,type Geometry,type RecipeFeature,type Rect,type Stock } from './cncGeometry'
 import {chipMassKg, drilling, energyKWh, helixLength, helixPoint, taylorWear, type TaylorAssumptions} from './cncPhysics'
+import {transformPoint,type Pose} from './setupMath'
 
 export type XYZ=[number,number,number]
 export const stock=legacyGeometry[0].stock!
@@ -21,7 +22,8 @@ export interface CncInputs {
   machine:MachineProfile;job:JobName;strategy:Strategy;endMill:'T02'|'T06';cuttingSpeed:number;chipLoad:number
   specificForce:number;efficiency:number;stepping:number
   densityKgM3?:number;taylor?:TaylorAssumptions|null
-  setup?:{id:string;revision:number;setupEnergyKWh:number|null;fixtures:NonNullable<MachineProfile['fixture_envelope']>[]}
+  setup?:{id:string;revision:number;setupEnergyKWh:number|null;fixtures:NonNullable<MachineProfile['fixture_envelope']>[];
+    frame?:{stockPose:Pose;travelMm:XYZ}}
 }
 export type CncResults=ReturnType<typeof simulateCnc>
 
@@ -173,10 +175,12 @@ function circular(center:XYZ,radius:number) {
   const slices=Math.max(24,Math.ceil(Math.PI/Math.acos(Math.max(-1,1-.08/radius))))
   return Array.from({length:slices+1},(_,i)=>helixPoint(center,radius,0,i/slices*2*Math.PI))
 }
-function lineHitsBox(a:XYZ,b:XYZ,min:XYZ,max:XYZ,r:number) {
+function lineHitsBox(a:XYZ,b:XYZ,min:XYZ,max:XYZ,r:number,bodyAboveTipMm?:number) {
   let entry=0,exit=1
   for(let i=0;i<3;i++){
-    const low=min[i]-r,high=max[i]+r,v=b[i]-a[i]
+    // In the linked upright 3-axis model the cutter body extends along +Z from its tip.
+    const low=min[i]-(i===2?(bodyAboveTipMm??r):r)
+    const high=max[i]+(i===2&&bodyAboveTipMm!==undefined?0:r),v=b[i]-a[i]
     if(v===0){if(a[i]<low||a[i]>high)return false;continue}
     const p=(low-a[i])/v,q=(high-a[i])/v
     entry=Math.max(entry,Math.min(p,q));exit=Math.min(exit,Math.max(p,q))
@@ -199,7 +203,8 @@ function build(order:Feature[],input:CncInputs,grid:Stock){
     const energy=base===null?null:base+chipEnergy
     const radius=active?.envelope.radiusMm??0
     const fixtures=input.setup?.fixtures??(machine.fixture_envelope?[machine.fixture_envelope]:[])
-    const collision=fixtures.some(fixture=>lineHitsBox(position,end,fixture.min,fixture.max,radius))
+    const bodyAboveTip=input.setup?.frame?(active?.overallMm??0):undefined
+    const collision=fixtures.some(fixture=>lineHitsBox(position,end,fixture.min,fixture.max,radius,bodyAboveTip))
     const rapidIntoStock=type==='rapid'&&active&&Math.min(position[2],end[2])<grid.height&&
       removeStock(heights,position,end,radius,grid,toolSurface(active),false).volume>1e-6
     segments.push({segment_id:segments.length+1,operation_id:feature.id,tool_id:active?.id??null,motion_type:type,
@@ -330,6 +335,12 @@ function build(order:Feature[],input:CncInputs,grid:Stock){
   const points=[exchange,...segments.map(s=>s.end_position)]
   const minimum=([0,1,2] as const).map(i=>Math.min(...points.map(p=>p[i])))
   const available=machine.axis_travel_mm
+  const frame=input.setup?.frame
+  if(frame)for(const segment of segments){
+    if([segment.start_position,segment.end_position].some(point=>
+      transformPoint(frame.stockPose,point).some((v,i)=>v < -1e-7 || v > frame.travelMm[i]+1e-7)))
+      segment.collision_check_status='outside profile span'
+  }
   if(available)for(const segment of segments){
     if(available.some((span,i)=>Math.max(segment.start_position[i],segment.end_position[i])-minimum[i]>span))
       segment.collision_check_status='outside profile span'

@@ -1,5 +1,6 @@
 import cropModel from './ml/gdt-run/model.json'
 import fieldModel from './ml/gdt-run/fields/model.json'
+import {readGdtCell} from './designGdtCellModel'
 import type {Bounds2} from './designContracts'
 import {glyphMatcher,glyphSteps as steps,isDiameterGlyph,ring,type GlyphPoint as Point} from './designGdtShapes'
 
@@ -13,7 +14,7 @@ export type RasterGdtFrame = {
   raw: string
   complete: boolean
   valueBoxes?:Bounds2[]
-  stack?: {box:Bounds2; symbolBox:Bounds2; cells:Bounds2[]; values:(string|null)[]; inkDiameter:boolean; row:number; total:number}
+  stack?: {box:Bounds2; symbolBox:Bounds2; cells:Bounds2[]; values:(string|null)[]; learned:(string|null)[]; inkDiameter:boolean; row:number; total:number}
 }
 
 type Page = { width: number; height: number; gray: Uint8Array; paper: number; lineInk: number; glyphInk: number }
@@ -335,6 +336,34 @@ function diameterCrop(page:Page,cell:Bounds,glyph:Bounds|null):Bounds|null{
   return {...cell,left:split}
 }
 
+function rectifiedTolerance(page:Page,cell:Bounds){
+  const glyph=tightInk(page,cell)
+  if(!glyph)return
+  const pieces:Bounds[]=[]
+  let active:Bounds|undefined
+  for(let x=glyph.left;x<glyph.right;x++){
+    const column=tightInk(page,{...glyph,left:x,right:x+1})
+    if(!column)active=undefined
+    else if(active){active.right=x+1;active.top=Math.min(active.top,column.top);active.bottom=Math.max(active.bottom,column.bottom)}
+    else{active=column;pieces.push(column)}
+  }
+  if(pieces.length<2)return
+  const first=pieces[0],last=pieces.at(-1)!
+  const diameterMatch=glyphMatcher(widthOf(first),heightOf(first),glyphInk(page,first))
+  const diameter=widthOf(first)/heightOf(first)>.60&&widthOf(first)/heightOf(first)<1.35&&!!diameterMatch&&
+    [.33,.38,.43].some(radius=>diameterMatch([...steps.map(t=>[.08+.84*t,1-t] as Point),
+      ...ring(.47).map(([x,y])=>[x,.5+(y-.5)*radius/.47] as Point)]))
+  const modifierMatch=glyphMatcher(widthOf(last),heightOf(last),glyphInk(page,last))
+  const m:Point[]=[[.29,.76],[.29,.24],[.50,.66],[.71,.24],[.71,.76]]
+  const strokes=m.slice(1).flatMap(([x,y],i)=>steps.map(t=>[m[i][0]+(x-m[i][0])*t,m[i][1]+(y-m[i][1])*t] as Point))
+  const mmc=widthOf(last)/heightOf(last)>.75&&widthOf(last)/heightOf(last)<1.25&&!!modifierMatch&&modifierMatch([...ring(.47),...strokes])
+  if(!diameter&&!mmc)return
+  const numeric={...cell,left:diameter?first.right:cell.left,right:mmc?last.left:cell.right}
+  const value=readGdtCell(page.gray,page.width,numeric,'numeric')
+  if(!value)return
+  return {value:(diameter?'⌀ ':'')+value+(mmc?' Ⓜ':''),diameter}
+}
+
 const normalized = (page:Page,{left,top,right,bottom}:Bounds):Bounds2 =>
   [left/page.width,top/page.height,(right-left)/page.width,(bottom-top)/page.height]
 
@@ -352,7 +381,7 @@ function stackRow(page:Page,top:Rail,bottom:Rail,divider:number,slop:number):Can
   return {top,bottom,dividers,bounds:{left:dividers[0].start,right:dividers.at(-1)!.end,top:top.top,bottom:bottom.bottom}}
 }
 
-function compositeFrames(page:Page,rails:Rail[],maxHeight:number,slop:number):RasterGdtFrame[] {
+function compositeFrames(page:Page,rails:Rail[],maxHeight:number,slop:number,localized:boolean):RasterGdtFrame[] {
   const frames:RasterGdtFrame[]=[]
   for(const [index,top] of rails.entries()){
     for(let middle=index+1;middle<rails.length;middle++){
@@ -377,6 +406,7 @@ function compositeFrames(page:Page,rails:Rail[],maxHeight:number,slop:number):Ra
         if(!closes&&Math.abs(rail.left-divider)>slack)continue
         const row=stackRow(page,previous,rail,divider,slack)
         if(!row){if(closes)break;continue}
+        if(localized&&closes&&row.bounds.right<top.right-slack)continue
         rows.push(row)
         if(!closes){previous=rail;continue}
         const walls=verticalDividers(page,Math.max(0,top.left-slack),Math.ceil(divider+slack+1),top.bottom,rail.top)
@@ -394,6 +424,7 @@ function compositeFrames(page:Page,rails:Rail[],maxHeight:number,slop:number):Ra
           }))
           const glyphs=cells.map(cell=>tightInk(page,cell))
           const diameter=diameterCrop(page,cells[0],glyphs[0])
+          const rectified=localized?rectifiedTolerance(page,cells[0]):undefined
           const token=readToken(page,glyphs[0],1,.72,.62)
           const toleranceText=token&&glyphs[0]&&toleranceHasGlyphs(page,glyphs[0],token)?token:null
           const datums=glyphs.slice(1).map(glyph=>readToken(page,glyph,2,.37,.74))
@@ -402,7 +433,8 @@ function compositeFrames(page:Page,rails:Rail[],maxHeight:number,slop:number):Ra
             valueBoxes:cells.map((cell,i)=>normalized(page,i===0&&diameter?diameter:cell)),
             raw:[characteristic,...values].map(v=>v??'?').join('|'),complete:!!characteristic&&values.every(Boolean),
             stack:{box:normalized(page,all),symbolBox,cells:cells.map(cell=>normalized(page,cell)),
-              values,inkDiameter:!!diameter,row:index+1,total:rows.length}})
+              values,learned:cells.map((cell,i)=>i===0&&rectified?rectified.value:readGdtCell(page.gray,page.width,i===0&&diameter?diameter:cell,i===0?'numeric':'datum')),
+              inkDiameter:!!diameter||!!rectified?.diameter,row:index+1,total:rows.length}})
         }
         break
       }
@@ -418,15 +450,15 @@ function sameBox(a: RasterGdtFrame['box'], b: RasterGdtFrame['box']): boolean {
 }
 
 /** Find horizontal feature-control frames and read supported fields in top-left page coordinates. */
-export function scanRasterGdt(image: ImageData): RasterGdtFrame[] {
+export function scanRasterGdt(image: ImageData,localized=false): RasterGdtFrame[] {
   if (image.width < 16 || image.height < 8) return []
   const page = toGray(image)
   const shortSide = Math.min(page.width, page.height)
   const minHeight = 7
-  const maxHeight = Math.min(240, Math.max(30, Math.ceil(shortSide * .07)))
+  const maxHeight = Math.min(240, Math.max(30, Math.ceil(shortSide * (localized ? .85 : .07))))
   const gap = Math.max(1, Math.min(4, Math.round(shortSide / 1000)))
   const rails = horizontalRails(page, 13, maxHeight * 11, gap)
-  const frames: RasterGdtFrame[] = compositeFrames(page,rails,maxHeight,gap+2)
+  const frames: RasterGdtFrame[] = compositeFrames(page,rails,maxHeight,gap+2,localized)
   for (let i = 0; i < rails.length; i++) {
     const top = rails[i]
     for (let j = i + 1; j < rails.length; j++) {

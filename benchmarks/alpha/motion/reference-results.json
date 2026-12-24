@@ -1,0 +1,43 @@
+{
+  "fixture_sha256": "92085b8eb8826359ef574cde48161e4e5f9010b85542342c6484737f20dbde67",
+  "source_sha256": "3bb8476f4e2adee7d2f52e92b78d07bca9a4eb99474f609b0b644df6590455d8",
+  "provenance": "Synthetic scalar rest-to-rest trajectories. Positions and derivatives expressed in mm-based units.",
+  "environment": {
+    "python": "3.11.9",
+    "os": "Windows",
+    "arch": "AMD64",
+    "ruckig": "0.19.4"
+  },
+  "results": [
+    {
+      "id": "four-jerk-ramps",
+      "analytical_jerk_limited_s": 2,
+      "ruckig_s": 2.0,
+      "acceleration_only_s": 0.4472135954999579,
+      "peak_sampled_velocity_mm_s": 0.5,
+      "peak_sampled_acceleration_mm_s2": 1.0,
+      "peak_interval_mean_abs_jerk_mm_s3": 2.000000000000046,
+      "sampled_intervals": 1200
+    },
+    {
+      "id": "constant-acceleration-sections",
+      "analytical_jerk_limited_s": 6,
+      "ruckig_s": 6.0,
+      "acceleration_only_s": 4.898979485566356,
+      "peak_sampled_velocity_mm_s": 4.0,
+      "peak_sampled_acceleration_mm_s2": 2.0,
+      "peak_interval_mean_abs_jerk_mm_s3": 2.0000000000003126,
+      "sampled_intervals": 1200
+    },
+    {
+      "id": "cruise-section",
+      "analytical_jerk_limited_s": 8,
+      "ruckig_s": 8.0,
+      "acceleration_only_s": 7.0,
+      "peak_sampled_velocity_mm_s": 4.0,
+      "peak_sampled_acceleration_mm_s2": 2.0,
+      "peak_interval_mean_abs_jerk_mm_s3": 2.000000000000046,
+      "sampled_intervals": 1200
+    }
+  ]
+}

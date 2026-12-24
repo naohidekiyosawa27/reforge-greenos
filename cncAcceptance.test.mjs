@@ -73,7 +73,8 @@ test('A08 base and energy unknown propagation',()=>{
     electricityIdrKWh:1500,materialIdr:500,laborIdr:150,reworkIdr:75,setupIdr:25}
   const job={time:60,energyKWh:.25,toolingIdr:125}
   const summary=p.summarizeBatch(job,batch)
-  assert.deepEqual(summary,{timeSeconds:180,energyKWh:2,secKWh:2,costIdr:4000})
+  assert.deepEqual(summary,{timeSeconds:180,energyKWh:2,secKWh:2,costIdr:4000,
+    costBreakdownIdr:{electricity:3000,tooling:250,material:500,labor:150,rework:75,setup:25}})
   assert.equal(p.summarizeBatch(job,{...batch,accepted:0}).secKWh,null)
   assert.equal(p.summarizeBatch(job,{...batch,reworkEnergyKWh:null}).energyKWh,null)
 })

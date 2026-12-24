@@ -1,0 +1,424 @@
+{
+  "dataset": {
+    "originalDoi": "10.57760/sciencedb.17011",
+    "graphReleaseDoi": "10.5281/zenodo.23602506",
+    "license": "CC-BY-4.0",
+    "archiveSha256": "277076f382df4fedf05c3beb252e9173342506398333006096aacf295babc478",
+    "scope": "Synthetic graph descriptors and face labels; no raw STEP in this archive."
+  },
+  "versions": {
+    "python": "3.11.9",
+    "numpy": "2.4.6",
+    "scikitLearn": "1.9.0",
+    "xgboost": "3.2.0"
+  },
+  "classes": {
+    "other": null,
+    "through hole": 17,
+    "circular end pocket": 21,
+    "blind hole": 23
+  },
+  "splitRule": "70/15/15 hash buckets by rounded ordering-independent geometry descriptors",
+  "partsBySplit": {
+    "train": {
+      "parts": 4223,
+      "faces": 117687,
+      "support": {
+        "other": 112624,
+        "through hole": 988,
+        "circular end pocket": 2817,
+        "blind hole": 1258
+      }
+    },
+    "validation": {
+      "parts": 895,
+      "faces": 25287,
+      "support": {
+        "other": 24251,
+        "through hole": 209,
+        "circular end pocket": 559,
+        "blind hole": 268
+      }
+    },
+    "test": {
+      "parts": 944,
+      "faces": 26589,
+      "support": {
+        "other": 25361,
+        "through hole": 226,
+        "circular end pocket": 702,
+        "blind hole": 300
+      }
+    }
+  },
+  "distinctGeometryGroups": 6057,
+  "otherOnlyTest": {
+    "accuracy": 0.9538154876076573,
+    "macroF1": 0.24409047160731473,
+    "classes": {
+      "other": {
+        "precision": 0.9538154876076573,
+        "recall": 1.0,
+        "f1-score": 0.9763618864292589,
+        "support": 25361.0
+      },
+      "through hole": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 226.0
+      },
+      "circular end pocket": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 702.0
+      },
+      "blind hole": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 300.0
+      }
+    },
+    "confusionMatrix": [
+      [
+        25361,
+        0,
+        0,
+        0
+      ],
+      [
+        226,
+        0,
+        0,
+        0
+      ],
+      [
+        702,
+        0,
+        0,
+        0
+      ],
+      [
+        300,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "candidates": {
+    "face": {
+      "validation": {
+        "accuracy": 0.9561830189425397,
+        "macroF1": 0.6624352884614848,
+        "classes": {
+          "other": {
+            "precision": 0.98953807213668,
+            "recall": 0.9672590820997072,
+            "f1-score": 0.9782717491033447,
+            "support": 24251.0
+          },
+          "through hole": {
+            "precision": 0.48525469168900803,
+            "recall": 0.8660287081339713,
+            "f1-score": 0.6219931271477663,
+            "support": 209.0
+          },
+          "circular end pocket": {
+            "precision": 0.5848056537102474,
+            "recall": 0.592128801431127,
+            "f1-score": 0.5884444444444444,
+            "support": 559.0
+          },
+          "blind hole": {
+            "precision": 0.3265940902021773,
+            "recall": 0.7835820895522388,
+            "f1-score": 0.4610318331503842,
+            "support": 268.0
+          }
+        },
+        "confusionMatrix": [
+          [
+            23457,
+            149,
+            235,
+            410
+          ],
+          [
+            5,
+            181,
+            0,
+            23
+          ],
+          [
+            228,
+            0,
+            331,
+            0
+          ],
+          [
+            15,
+            43,
+            0,
+            210
+          ]
+        ]
+      },
+      "test": {
+        "accuracy": 0.9548309451276844,
+        "macroF1": 0.6709970160189889,
+        "classes": {
+          "other": {
+            "precision": 0.9872547442907688,
+            "recall": 0.9682189188123497,
+            "f1-score": 0.9776441781299146,
+            "support": 25361.0
+          },
+          "through hole": {
+            "precision": 0.4973958333333333,
+            "recall": 0.8451327433628318,
+            "f1-score": 0.6262295081967213,
+            "support": 226.0
+          },
+          "circular end pocket": {
+            "precision": 0.6104477611940299,
+            "recall": 0.5826210826210826,
+            "f1-score": 0.5962099125364432,
+            "support": 702.0
+          },
+          "blind hole": {
+            "precision": 0.3514328808446455,
+            "recall": 0.7766666666666666,
+            "f1-score": 0.48390446521287644,
+            "support": 300.0
+          }
+        },
+        "confusionMatrix": [
+          [
+            24555,
+            145,
+            261,
+            400
+          ],
+          [
+            7,
+            191,
+            0,
+            28
+          ],
+          [
+            291,
+            0,
+            409,
+            2
+          ],
+          [
+            19,
+            48,
+            0,
+            233
+          ]
+        ]
+      }
+    },
+    "face-and-neighbors": {
+      "validation": {
+        "accuracy": 0.9918139755605647,
+        "macroF1": 0.9164622669398212,
+        "classes": {
+          "other": {
+            "precision": 0.9990867958988834,
+            "recall": 0.9924951548389757,
+            "f1-score": 0.9957800670224649,
+            "support": 24251.0
+          },
+          "through hole": {
+            "precision": 0.8680851063829788,
+            "recall": 0.9760765550239234,
+            "f1-score": 0.918918918918919,
+            "support": 209.0
+          },
+          "circular end pocket": {
+            "precision": 0.971830985915493,
+            "recall": 0.9874776386404294,
+            "f1-score": 0.9795918367346939,
+            "support": 559.0
+          },
+          "blind hole": {
+            "precision": 0.648854961832061,
+            "recall": 0.9514925373134329,
+            "f1-score": 0.7715582450832073,
+            "support": 268.0
+          }
+        },
+        "confusionMatrix": [
+          [
+            24069,
+            28,
+            16,
+            138
+          ],
+          [
+            5,
+            204,
+            0,
+            0
+          ],
+          [
+            7,
+            0,
+            552,
+            0
+          ],
+          [
+            10,
+            3,
+            0,
+            255
+          ]
+        ]
+      },
+      "test": {
+        "accuracy": 0.9916130730753319,
+        "macroF1": 0.9189113307550458,
+        "classes": {
+          "other": {
+            "precision": 0.9988886683865846,
+            "recall": 0.9923504593667443,
+            "f1-score": 0.9956088298124852,
+            "support": 25361.0
+          },
+          "through hole": {
+            "precision": 0.8671875,
+            "recall": 0.9823008849557522,
+            "f1-score": 0.921161825726141,
+            "support": 226.0
+          },
+          "circular end pocket": {
+            "precision": 0.9694444444444444,
+            "recall": 0.9943019943019943,
+            "f1-score": 0.9817158931082982,
+            "support": 702.0
+          },
+          "blind hole": {
+            "precision": 0.6674641148325359,
+            "recall": 0.93,
+            "f1-score": 0.7771587743732591,
+            "support": 300.0
+          }
+        },
+        "confusionMatrix": [
+          [
+            25167,
+            33,
+            22,
+            139
+          ],
+          [
+            4,
+            222,
+            0,
+            0
+          ],
+          [
+            4,
+            0,
+            698,
+            0
+          ],
+          [
+            20,
+            1,
+            0,
+            279
+          ]
+        ]
+      }
+    }
+  },
+  "selectedOnValidation": "face-and-neighbors",
+  "targetThresholdRule": "First validation threshold with precision >= 0.90 and at least 25 emissions per target class.",
+  "selectiveTargetMetrics": {
+    "through hole": {
+      "threshold": 0.7,
+      "validation": {
+        "emitted": 220,
+        "correct": 200,
+        "support": 209,
+        "precision": 0.9090909090909091,
+        "recall": 0.9569377990430622
+      },
+      "test": {
+        "emitted": 229,
+        "correct": 213,
+        "support": 226,
+        "precision": 0.9301310043668122,
+        "recall": 0.9424778761061947
+      }
+    },
+    "circular end pocket": {
+      "threshold": 0.5,
+      "validation": {
+        "emitted": 568,
+        "correct": 552,
+        "support": 559,
+        "precision": 0.971830985915493,
+        "recall": 0.9874776386404294
+      },
+      "test": {
+        "emitted": 720,
+        "correct": 698,
+        "support": 702,
+        "precision": 0.9694444444444444,
+        "recall": 0.9943019943019943
+      }
+    },
+    "blind hole": {
+      "threshold": 0.95,
+      "validation": {
+        "emitted": 158,
+        "correct": 148,
+        "support": 268,
+        "precision": 0.9367088607594937,
+        "recall": 0.5522388059701493
+      },
+      "test": {
+        "emitted": 169,
+        "correct": 156,
+        "support": 300,
+        "precision": 0.9230769230769231,
+        "recall": 0.52
+      }
+    }
+  },
+  "modelSha256": "443df505bb61ce0617e2f398290f21cb7de40a304d0b912322efd625fa441c05",
+  "featureColumns": [
+    "surface_type",
+    "area",
+    "loop_count",
+    "degree",
+    "trimmed_uv_fraction",
+    "normal_concentration",
+    "point_eigen_min",
+    "point_eigen_mid",
+    "point_eigen_max",
+    "normal_eigen_min",
+    "normal_eigen_mid",
+    "normal_eigen_max",
+    "adjacent_face_count",
+    "neighbor_mean_surface_type",
+    "neighbor_mean_area",
+    "neighbor_mean_loop_count",
+    "neighbor_mean_degree",
+    "neighbor_mean_trimmed_uv_fraction",
+    "neighbor_mean_normal_concentration",
+    "neighbor_mean_point_eigen_min",
+    "neighbor_mean_point_eigen_mid",
+    "neighbor_mean_point_eigen_max",
+    "neighbor_mean_normal_eigen_min",
+    "neighbor_mean_normal_eigen_mid",
+    "neighbor_mean_normal_eigen_max"
+  ]
+}

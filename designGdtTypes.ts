@@ -23,6 +23,8 @@ export interface GdtFrame {
   unit?:LengthUnit
   target?:DrawingPoint
   stack?:GdtStack
+  cellModel?: {id:string;candidates:(string|null)[];usedColumns:number[]}
+  rectification?:[DrawingPoint,DrawingPoint,DrawingPoint]
 }
 
 export interface GdtRegistration {
@@ -37,5 +39,7 @@ export interface GdtRegistration {
 export interface GdtLinkResult {
   status:'candidate'|'ambiguous'|'unmatched'
   featureIds:string[]
-  reason:'registered-view'|'nearby-nominal'|'repeated-match'|'needs-registration'|'no-features'|'unit-required'
+  reason:'registered-view'|'nearby-nominal'|'repeated-match'|'needs-registration'|'no-features'|'unit-required'|'ap242-control'
+  stepControlId?:string
+  directFaceIds?:string[]
 }

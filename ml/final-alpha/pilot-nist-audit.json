@@ -1,0 +1,196 @@
+{
+  "archive": {
+    "url": "https://www.nist.gov/system/files/documents/noindex/2024/06/19/NIST-PMI-STEP-Files.zip",
+    "sha256": "8fa78429e6d8d9b0d7681d223b6aa9ec98c3772185c55b1a0e3679b21c181911"
+  },
+  "scope": "Static browser upload and parsed control coverage. End-to-end verified composite is FTC-08 page 2 control #61.",
+  "cases": [
+    {
+      "id": "nist_ctc_02",
+      "hasDrawing": true,
+      "sourcePair": "unconfirmed",
+      "pdfPages": 3,
+      "scannedFrameCandidates": 0,
+      "ocrErrorPages": [],
+      "faces": 637,
+      "toleranceControls": 0,
+      "compositeControls": 0,
+      "mappedDatums": 0,
+      "sourceFiles": [
+        {
+          "name": "nist_ctc_02_asme1_ap242-e2.stp",
+          "bytes": 1981342,
+          "sha256": "99a0a2079ddeb64d05c2432cbe931fa17c89da60d8b0bcb0b11bd0ed94fa2e68"
+        },
+        {
+          "name": "nist_ctc_02_asme1_rc.pdf",
+          "bytes": 210564,
+          "sha256": "e9aabbf22d9f05b6d3ee40288b10ff99837af203033afbd80a3bcc5754159672"
+        }
+      ]
+    },
+    {
+      "id": "nist_ctc_03",
+      "hasDrawing": true,
+      "sourcePair": "fixture",
+      "pdfPages": 1,
+      "scannedFrameCandidates": 0,
+      "ocrErrorPages": [],
+      "faces": 120,
+      "toleranceControls": 6,
+      "compositeControls": 0,
+      "mappedDatums": 4,
+      "sourceFiles": [
+        {
+          "name": "nist_ctc_03_asme1_ap242-e2.stp",
+          "bytes": 673846,
+          "sha256": "196b665776e759282f80fc8fb27d7bceb995df77cf78b7ce48347535a4d6cb5f"
+        },
+        {
+          "name": "nist_ctc_03_asme1_rc.pdf",
+          "bytes": 94974,
+          "sha256": "675698e729f756659fa99f04ceb065bc3f1445e1219f16841a2877b2499f5491"
+        }
+      ]
+    },
+    {
+      "id": "nist_ftc_06",
+      "hasDrawing": true,
+      "sourcePair": "unconfirmed",
+      "pdfPages": 3,
+      "scannedFrameCandidates": 1,
+      "ocrErrorPages": [],
+      "faces": 187,
+      "toleranceControls": 13,
+      "compositeControls": 0,
+      "mappedDatums": 2,
+      "sourceFiles": [
+        {
+          "name": "nist_ftc_06_asme1_ap242-e2.stp",
+          "bytes": 1971192,
+          "sha256": "b87afb7f25adc0d44d12e182209d50f0b085b533c0742fb8ffd58f4c87403447"
+        },
+        {
+          "name": "nist_ftc_06_asme1_rd.pdf",
+          "bytes": 167608,
+          "sha256": "501a976013cb1e2c13bfc998b5dfa010b064945a1f0a1eaa303a59d96ddc893c"
+        }
+      ]
+    },
+    {
+      "id": "nist_ftc_07",
+      "hasDrawing": true,
+      "sourcePair": "unconfirmed",
+      "pdfPages": 4,
+      "scannedFrameCandidates": 1,
+      "ocrErrorPages": [],
+      "faces": 306,
+      "toleranceControls": 0,
+      "compositeControls": 0,
+      "mappedDatums": 0,
+      "sourceFiles": [
+        {
+          "name": "nist_ftc_07_asme1_ap242-e2.stp",
+          "bytes": 1478375,
+          "sha256": "aa8115c12e12a99cc439477cbfd222916f9ec629fbb3c9002b18e0c264c9a892"
+        },
+        {
+          "name": "nist_ftc_07_asme1_rd.pdf",
+          "bytes": 720347,
+          "sha256": "fcb214aa1aee70040b11eed88b65ebe42104f2ce1d0e94cb06668a75f8ec2456"
+        }
+      ]
+    },
+    {
+      "id": "nist_ftc_08",
+      "hasDrawing": true,
+      "sourcePair": "fixture",
+      "pdfPages": 4,
+      "scannedFrameCandidates": 1,
+      "ocrErrorPages": [],
+      "faces": 247,
+      "toleranceControls": 10,
+      "compositeControls": 5,
+      "mappedDatums": 10,
+      "sourceFiles": [
+        {
+          "name": "nist_ftc_08_asme1_ap242-e2.stp",
+          "bytes": 4722264,
+          "sha256": "7b9283b4288d152fd181d76c39285d7c79fbba34fda1e14a41ac4a983f6d68b3"
+        },
+        {
+          "name": "nist_ftc_08_asme1_rc.pdf",
+          "bytes": 240361,
+          "sha256": "db962fc2527457ef5226a1f9d0083b898e86f6622f63b91e9ffa42b1df6b30bf"
+        }
+      ]
+    },
+    {
+      "id": "nist_ftc_10",
+      "hasDrawing": true,
+      "sourcePair": "unconfirmed",
+      "pdfPages": 5,
+      "scannedFrameCandidates": 1,
+      "ocrErrorPages": [],
+      "faces": 282,
+      "toleranceControls": 0,
+      "compositeControls": 0,
+      "mappedDatums": 0,
+      "sourceFiles": [
+        {
+          "name": "nist_ftc_10_asme1_ap242-e2.stp",
+          "bytes": 1879881,
+          "sha256": "9d7711f48e81831c5d1838fdac5c11c0de1aa9b61f3c1d67930a7638b3b25e69"
+        },
+        {
+          "name": "nist_ftc_10_asme1_rb.pdf",
+          "bytes": 369659,
+          "sha256": "fdb17aa687bde85db25899e4110588586e228e0a186ea160045095a3009be482"
+        }
+      ]
+    },
+    {
+      "id": "nist_ftc_11",
+      "hasDrawing": true,
+      "sourcePair": "unconfirmed",
+      "pdfPages": 2,
+      "scannedFrameCandidates": 2,
+      "ocrErrorPages": [],
+      "faces": 42,
+      "toleranceControls": 0,
+      "compositeControls": 0,
+      "mappedDatums": 1,
+      "sourceFiles": [
+        {
+          "name": "nist_ftc_11_asme1_ap242-e2.stp",
+          "bytes": 1946454,
+          "sha256": "20a92edf514ae0989d556f9c7b9f065aed741cfbb361b7fe4cb7938a1eb5c232"
+        },
+        {
+          "name": "nist_ftc_11_asme1_rb.pdf",
+          "bytes": 69874,
+          "sha256": "f15690050edb2a673b92d31733be86fac207a16a8716b21f13ccd757a002392c"
+        }
+      ]
+    },
+    {
+      "id": "nist_stc_10",
+      "hasDrawing": false,
+      "sourcePair": "missing",
+      "pdfPages": 0,
+      "scannedFrameCandidates": 0,
+      "ocrErrorPages": [],
+      "faces": 256,
+      "toleranceControls": 14,
+      "compositeControls": 0,
+      "mappedDatums": 7,
+      "sourceFiles": [
+        {
+          "name": "nist_stc_10_asme1_ap242-e2.stp",
+          "bytes": 4875056,
+          "sha256": "fba4f46cab1ce1402362038036884631b4a41afe1c9efc5681d358c39db7ed5f"
+        }
+      ]
+    }
+  ]
+}

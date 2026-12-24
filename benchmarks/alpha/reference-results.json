@@ -1,0 +1,297 @@
+{
+  "fixtureVersion": 1,
+  "evidence": "synthetic analytical fixtures and synthetic path recipes",
+  "gitHead": "4931ea61cc2c52a0f963d42a832c45e0f593beb4",
+  "node": "v24.12.0",
+  "sourceSha256": {
+    "nc-fixtures.json": "0be4e12e14e8952c22f2447c61eaa43445951f488f502c1762124ba8c6315bdf",
+    "run.mjs": "161b74218237294412f70c49ec4b88b6f5fa2308b8a5c9a01050efd92dfbba8e",
+    "../../engine.ts": "68a73b1fc8dffeeecc545a032cd001432c5df6e849654da3619b355392691284",
+    "../../cncRmir.ts": "63940944619823e968707405a51996c2fee1fdf10085b8622eacfd5a4fd9a20b",
+    "../../cncPhysics.ts": "9bbf44f9e12dbd3ed4b57f460eacad792e6bfde02e4ed4335f5f9d3d201b4afd",
+    "../../audit.ts": "6e9402964495d2696940bcf3573c5fea9fbe032579bb6ecd8262e2f6ff004cd3"
+  },
+  "supportedPrograms": 20,
+  "results": [
+    {
+      "id": "rapid-axis / basic",
+      "kind": "supported",
+      "passed": true
+    },
+    {
+      "id": "rapid-axis / extended",
+      "kind": "supported",
+      "passed": true
+    },
+    {
+      "id": "negative-coordinates / basic",
+      "kind": "supported",
+      "passed": true
+    },
+    {
+      "id": "negative-coordinates / extended",
+      "kind": "supported",
+      "passed": true
+    },
+    {
+      "id": "linear-feed / basic",
+      "kind": "supported",
+      "passed": true
+    },
+    {
+      "id": "linear-feed / extended",
+      "kind": "supported",
+      "passed": true
+    },
+    {
+      "id": "modal-feed / basic",
+      "kind": "supported",
+      "passed": true
+    },
+    {
+      "id": "modal-feed / extended",
+      "kind": "supported",
+      "passed": true
+    },
+    {
+      "id": "modal-feed-replaced / basic",
+      "kind": "supported",
+      "passed": true
+    },
+    {
+      "id": "modal-feed-replaced / extended",
+      "kind": "supported",
+      "passed": true
+    },
+    {
+      "id": "coordinate-retention / basic",
+      "kind": "supported",
+      "passed": true
+    },
+    {
+      "id": "coordinate-retention / extended",
+      "kind": "supported",
+      "passed": true
+    },
+    {
+      "id": "rapid-after-cut / basic",
+      "kind": "supported",
+      "passed": true
+    },
+    {
+      "id": "rapid-after-cut / extended",
+      "kind": "supported",
+      "passed": true
+    },
+    {
+      "id": "semicolon-and-blank / basic",
+      "kind": "supported",
+      "passed": true
+    },
+    {
+      "id": "semicolon-and-blank / extended",
+      "kind": "supported",
+      "passed": true
+    },
+    {
+      "id": "decimal-trailing-dot / basic",
+      "kind": "supported",
+      "passed": true
+    },
+    {
+      "id": "decimal-trailing-dot / extended",
+      "kind": "supported",
+      "passed": true
+    },
+    {
+      "id": "lowercase-crlf / basic",
+      "kind": "supported",
+      "passed": true
+    },
+    {
+      "id": "lowercase-crlf / extended",
+      "kind": "supported",
+      "passed": true
+    },
+    {
+      "id": "inch-position-and-feed / extended",
+      "kind": "supported",
+      "passed": true
+    },
+    {
+      "id": "inch-increment / extended",
+      "kind": "supported",
+      "passed": true
+    },
+    {
+      "id": "metric-increment / extended",
+      "kind": "supported",
+      "passed": true
+    },
+    {
+      "id": "modal-motion / extended",
+      "kind": "supported",
+      "passed": true
+    },
+    {
+      "id": "tool-and-spindle / extended",
+      "kind": "supported",
+      "passed": true
+    },
+    {
+      "id": "parenthesis-comment / extended",
+      "kind": "supported",
+      "passed": true
+    },
+    {
+      "id": "xy-quarter-ccw / extended",
+      "kind": "supported",
+      "passed": true
+    },
+    {
+      "id": "xy-quarter-cw / extended",
+      "kind": "supported",
+      "passed": true
+    },
+    {
+      "id": "full-circle-helix / extended",
+      "kind": "supported",
+      "passed": true
+    },
+    {
+      "id": "yz-quarter-ccw / extended",
+      "kind": "supported",
+      "passed": true
+    },
+    {
+      "id": "missing-units / basic",
+      "kind": "rejected",
+      "passed": true
+    },
+    {
+      "id": "missing-units / extended",
+      "kind": "rejected",
+      "passed": true
+    },
+    {
+      "id": "missing-feed / basic",
+      "kind": "rejected",
+      "passed": true
+    },
+    {
+      "id": "missing-feed / extended",
+      "kind": "rejected",
+      "passed": true
+    },
+    {
+      "id": "canned-cycle / basic",
+      "kind": "rejected",
+      "passed": true
+    },
+    {
+      "id": "canned-cycle / extended",
+      "kind": "rejected",
+      "passed": true
+    },
+    {
+      "id": "work-offset / basic",
+      "kind": "rejected",
+      "passed": true
+    },
+    {
+      "id": "work-offset / extended",
+      "kind": "rejected",
+      "passed": true
+    },
+    {
+      "id": "duplicate-axis / basic",
+      "kind": "rejected",
+      "passed": true
+    },
+    {
+      "id": "duplicate-axis / extended",
+      "kind": "rejected",
+      "passed": true
+    },
+    {
+      "id": "arc-no-plane / extended",
+      "kind": "rejected",
+      "passed": true
+    },
+    {
+      "id": "arc-mismatched-radii / extended",
+      "kind": "rejected",
+      "passed": true
+    },
+    {
+      "id": "tool-change-no-tool / extended",
+      "kind": "rejected",
+      "passed": true
+    },
+    {
+      "id": "Milling",
+      "kind": "synthetic-path",
+      "passed": true,
+      "baseline": {
+        "cycle_s": 143.69701832941095,
+        "travel_mm": 985.9142346591882,
+        "energy_kwh": 0.12581515208041805
+      },
+      "candidate": {
+        "cycle_s": 122.53662404966389,
+        "travel_mm": 605.0271376237262,
+        "energy_kwh": 0.11347158875056597
+      }
+    },
+    {
+      "id": "Lathe",
+      "kind": "synthetic-path",
+      "passed": true,
+      "baseline": {
+        "cycle_s": 49.07916666666668,
+        "travel_mm": 397.9,
+        "energy_kwh": 0.036257407407407426
+      },
+      "candidate": {
+        "cycle_s": 41.91250000000001,
+        "travel_mm": 225.90000000000003,
+        "energy_kwh": 0.03307222222222223
+      }
+    },
+    {
+      "id": "Laser",
+      "kind": "synthetic-path",
+      "passed": true,
+      "baseline": {
+        "cycle_s": 75.27844238063358,
+        "travel_mm": 700.7555845899411,
+        "energy_kwh": 0.0953878024623766
+      },
+      "candidate": {
+        "cycle_s": 69.0596475883274,
+        "travel_mm": 483.0977668592252,
+        "energy_kwh": 0.09055096206836069
+      }
+    },
+    {
+      "id": "Welding",
+      "kind": "synthetic-path",
+      "passed": true,
+      "baseline": {
+        "cycle_s": 248.8299476061202,
+        "travel_mm": 22258.505902693512,
+        "energy_kwh": 0.2515982689092393
+      },
+      "candidate": {
+        "cycle_s": 186.36386744118758,
+        "travel_mm": 12263.933076304302,
+        "energy_kwh": 0.2221003977202433
+      }
+    },
+    {
+      "id": "2 kW × 90 s",
+      "kind": "analytic-physics",
+      "passed": true
+    }
+  ]
+}

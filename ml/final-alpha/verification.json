@@ -1,0 +1,87 @@
+{
+  "step": {
+    "testMetricsReproduced": true,
+    "baselineSameTest": {
+      "accuracy": 0.9824523490513031,
+      "macroF1": 0.9742067689742893
+    },
+    "sample": {
+      "cadId": "0-0-0-0-14-23",
+      "faces": 13,
+      "accepted": 13,
+      "correctAccepted": 13
+    },
+    "outOfDomainRejections": [
+      {
+        "file": "cad/nist_ctc_01_asme1_rd.stp",
+        "reason": "Expected LINE but found CIRCLE"
+      },
+      {
+        "file": "cad/nist_ctc_02_asme1_rc.stp",
+        "reason": "Expected LINE but found B_SPLINE_CURVE_WITH_KNOTS"
+      },
+      {
+        "file": "cad/nist_ctc_03_asme1_rc.stp",
+        "reason": "Expected LINE but found CIRCLE"
+      },
+      {
+        "file": "cad/nist_ctc_04_asme1_rd.stp",
+        "reason": "Expected PLANE but found CONICAL_SURFACE"
+      },
+      {
+        "file": "cad/nist_ctc_05_asme1_rd.stp",
+        "reason": "Expected LINE but found CIRCLE"
+      },
+      {
+        "file": "cad/nist_ftc_06_asme1_rd.stp",
+        "reason": "Expected LINE but found CIRCLE"
+      },
+      {
+        "file": "cad/nist_ftc_07_asme1_rd.stp",
+        "reason": "Expected PLANE but found TOROIDAL_SURFACE"
+      },
+      {
+        "file": "cad/nist_ftc_08_asme1_rc.stp",
+        "reason": "Expected PLANE but found CYLINDRICAL_SURFACE"
+      },
+      {
+        "file": "cad/nist_ftc_09_asme1_rd.stp",
+        "reason": "Expected LINE but found CIRCLE"
+      },
+      {
+        "file": "cad/nist_ftc_10_asme1_rb.stp",
+        "reason": "Expected PLANE but found CYLINDRICAL_SURFACE"
+      },
+      {
+        "file": "cad/nist_ftc_11_asme1_rb.stp",
+        "reason": "Expected PLANE but found CYLINDRICAL_SURFACE"
+      }
+    ]
+  },
+  "gdtFieldsExternal": {
+    "axis_aligned": {
+      "frames": 30,
+      "anyPrediction": 0,
+      "stackedFrames": 3,
+      "stackedAbstained": 3,
+      "singleRowScorable": 27,
+      "symbolCorrect": 0,
+      "firstNumericCorrect": 0,
+      "bothCorrect": 0,
+      "explicitDatumSequences": 9,
+      "datumSequenceCorrect": 0
+    },
+    "rectified": {
+      "frames": 30,
+      "anyPrediction": 3,
+      "stackedFrames": 3,
+      "stackedAbstained": 3,
+      "singleRowScorable": 27,
+      "symbolCorrect": 2,
+      "firstNumericCorrect": 0,
+      "bothCorrect": 0,
+      "explicitDatumSequences": 9,
+      "datumSequenceCorrect": 1
+    }
+  }
+}

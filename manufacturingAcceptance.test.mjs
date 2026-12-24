@@ -19,7 +19,7 @@ function packet(id='DI-01'){
     approvedAt:'2026-12-04T00:00:00Z',sources:['pdf','step'].map(type=>({id:type,type,partNumber:id,sha256:fixture.hashes[id+'.'+type],revision:'C',originalUnits:'mm'})),
     requirements:fixture.requirements.map(r=>({...r,critical:true,reviewState:'approved',linkReview:'confirmed',modifier:null,source:{sourceId:'pdf'}})),
     features:fixture.features.map(f=>({...f,instanceId:'M1',faceIds:['M1-F1']}))}
-  return {snapshot,stock:fixture.bounds,plan:{snapshotId:snapshot.id}}
+  return {snapshot,stock:fixture.bounds,plan:design.buildPlan(snapshot,snapshot.version,{...design.cappReplayInputs})}
 }
 const run=()=>manufacturing.runManufacturingJob(packet(),inputs)
 
@@ -75,6 +75,9 @@ test('T08 · 0.025833 Nm³ with gas on; zero during gas-off travel',()=>{
   assert.ok(panel.events.filter(e=>e.kind==='rapid').every(e=>e.gasState==='off'))
   assert.ok(panel.events.findIndex(e=>e.operationId==='OUTER')>panel.events.findLastIndex(e=>e.operationId==='INNER'))
   assert.ok(panel.gas>0)
+  const unknown=panel.events.map(e=>e.gasState==='on'?{...e,gasFlowNm3H:null}:e)
+  assert.equal(manufacturing.sumJobEvents(unknown).gasNm3,null)
+  assert.equal(manufacturing.sumJobEvents(panel.events.filter(e=>e.gasState==='off')).gasNm3,0)
 })
 test('T09 · weld reference heat and gas',()=>{
   close(manufacturing.weldHeat(20,100,.8,5),320);close(manufacturing.weldGasLiters(12,30),6)
@@ -97,7 +100,7 @@ test('T12 · unknown fixture friction and stale approval; fixture interference r
   assert.equal(unknown.job.productionExport,false)
   assert.equal(unknown.job.checks.find(g=>g.id==='CONTROLLER').status,'unknown')
   const old=packet()
-  assert.ok(manufacturing.runManufacturingJob({...old,plan:{snapshotId:'older'}},inputs).reasons.includes('STALE_APPROVAL'))
+  assert.ok(manufacturing.runManufacturingJob({...old,plan:{...old.plan,snapshotId:'older'}},inputs).reasons.includes('STALE_APPROVAL'))
   const obstructed=manufacturing.runManufacturingJob(packet(),{...inputs,scenario:'interference'})
   assert.ok(obstructed.job.rejectedAlternatives.length>0)
   assert.equal(obstructed.job.checks.find(g=>g.id==='MOTION_ENVELOPE').status,'fail')
@@ -111,6 +114,18 @@ test('T13 · paired plate and pocket keep approved constraints and equivalent fi
         .map(s=>[s.segment_id,s.motion_type,s.collision_check_status,s.start_position,s.end_position])))
     assert.deepEqual(out.job.requirements,original.snapshot.requirements)
     assert.deepEqual(out.result.baseline.finalHeights,out.result.optimized.finalHeights)
+    assert.equal(out.job.checks.find(g=>g.id==='CAPP_HANDOFF').status,'pass')
+    assert.deepEqual(out.job.reviewPlan.operations,original.plan.operations)
+    for(const job of [out.job.baseline,out.job.candidate]){
+      const last=new Set()
+      assert.deepEqual(job.operations.map(op=>op.planOperationId).sort(),original.plan.operations.map(op=>op.id).sort())
+      for(const op of job.operations){
+        const approved=original.plan.operations.find(p=>p.id===op.planOperationId)
+        assert.deepEqual([op.featureIds,op.toolId,op.requirementIds],[[approved.featureId],approved.toolId,approved.requirementIds])
+        assert.ok(approved.requires.every(parent=>last.has(parent)))
+        last.add(op.planOperationId)
+      }
+    }
     assert.equal(out.job.checks.find(g=>g.id==='EVENT_RECONCILIATION').status,'pass')
     assert.equal(out.job.checks.find(g=>g.id==='QUALITY').status,'unknown')
     assert.ok(out.job.candidate.summary.removed>0)
@@ -122,6 +137,33 @@ test('T13 · paired plate and pocket keep approved constraints and equivalent fi
   assert.ok(manufacturing.runManufacturingJob(changed,inputs).reasons.includes('REQUIREMENT_SET_CHANGED'))
   assert.ok(manufacturing.runManufacturingJob(packet('DI-22'),inputs).reasons.includes('UNSUPPORTED_GEOMETRY'))
 })
+test('CAPP handoff rejects a blocked plan, impossible dependencies and recipe identity changes',()=>{
+  const incompatible=packet('DI-12')
+  incompatible.plan=design.buildPlan(incompatible.snapshot,incompatible.snapshot.version,
+    {...incompatible.plan.inputs,capabilityMm:.08})
+  assert.equal(incompatible.plan.state,'blocked')
+  const blocked=manufacturing.runManufacturingJob(incompatible,inputs)
+  assert.equal(blocked.result,null)
+  assert.ok(blocked.reasons.some(reason=>reason.includes('Requirement tighter than entered capability')))
+  const tamperedState=manufacturing.runManufacturingJob({...incompatible,plan:{...incompatible.plan,state:'review-only'}},inputs)
+  assert.ok(tamperedState.reasons.includes('CAPP_PLAN_BLOCKED'))
+
+  const cycle=packet()
+  cycle.plan.operations[0].requires.push(cycle.plan.operations[1].id)
+  assert.ok(manufacturing.runManufacturingJob(cycle,inputs).reasons.includes('CAPP_INVALID_DEPENDENCIES'))
+  const missingEdge=packet()
+  missingEdge.plan.operations[1].requires=[]
+  assert.ok(manufacturing.runManufacturingJob(missingEdge,inputs).reasons.includes('CAPP_PLAN_MISMATCH'))
+  const wrongTool=packet()
+  wrongTool.plan.operations[1].toolId='T06'
+  assert.ok(manufacturing.runManufacturingJob(wrongTool,inputs).reasons.includes('CAPP_PLAN_MISMATCH'))
+  const wrongMachine=packet()
+  wrongMachine.plan.inputs.machineProfile='Unverified profile'
+  assert.ok(manufacturing.runManufacturingJob(wrongMachine,inputs).reasons.includes('CAPP_PROFILE_MISMATCH'))
+  const duplicateHash=packet()
+  duplicateHash.snapshot.sources[1].sha256=duplicateHash.snapshot.sources[0].sha256
+  assert.ok(manufacturing.runManufacturingJob(duplicateHash,inputs).reasons.includes('SOURCE_REVISION_OR_HASH_MISMATCH'))
+})
 test('T14 · model manifests disclose untrained status and synthetic scenario evidence',async()=>{
   const manifest=JSON.parse(await readFile(new URL('./manufacturing-datasets.json',import.meta.url),'utf8'))
   assert.equal(manifest.model.trainingRun,null)
@@ -130,4 +172,46 @@ test('T14 · model manifests disclose untrained status and synthetic scenario ev
   assert.equal(job.metrics[1].energy.origin,'estimated')
   assert.equal(job.metrics[1].energy.uncertainty,null)
   assert.ok(manufacturing.manufacturingMemory.every(c=>c.measuredEnergyKWh===null&&c.executable===false))
+})
+
+test('Integrated DI-01 verifies setup lineage, the motion frame, and independent setup plus replay totals',()=>{
+  const approved=packet()
+  const bound=manufacturing.createManufacturingSetup(approved)
+  assert.ok(bound)
+  const result=manufacturing.runManufacturingJob(approved,inputs,bound)
+  assert.ok(result.job,JSON.stringify(result.reasons))
+  const {job}=result
+  assert.deepEqual(job.checks.filter(g=>g.status==='fail'),[],
+    JSON.stringify(result.result.optimized.segments.filter(s=>s.collision_check_status!=='unverified').slice(0,5)
+      .map(s=>[s.collision_check_status,s.motion_type,s.start_position,s.end_position])))
+  assert.equal(job.linkedSetup.setup.jobId,job.audit.approvedDesign)
+  assert.equal(job.checks.find(g=>g.id==='WORKHOLDING').status,'unknown')
+  assert.equal(job.productionExport,false)
+  const setupTime=job.linkedSetup.setupEvents.reduce((sum,e)=>sum+e.endS-e.startS,0)
+  const setupEnergy=job.linkedSetup.setupEvents.reduce((sum,e)=>sum+e.machinePowerKw*(e.endS-e.startS)/3600,0)
+  for(const run of [job.baseline,job.candidate]){
+    assert.ok(run.operations.every(op=>op.setupId===bound.id&&op.setupRevision===bound.revision))
+    const totals=job.totals.find(row=>row.id===run.id)
+    close(totals.durationS,setupTime+run.events.at(-1).t1_s)
+    close(totals.energyKWh,setupEnergy+run.events.reduce((sum,e)=>sum+e.powerKw*(e.t1_s-e.t0_s)/3600,0))
+    close(totals.removedMm3,run.events.reduce((sum,e)=>sum+e.removedMm3,0))
+  }
+  const revised={...bound,revision:2,eventSeconds:{...bound.eventSeconds,loading:bound.eventSeconds.loading+30}}
+  const updated=manufacturing.runManufacturingJob(approved,inputs,revised).job
+  close(updated.totals[1].durationS-job.totals[1].durationS,30)
+  close(updated.totals[1].energyKWh-job.totals[1].energyKWh,30*bound.setupPowerKw/3600)
+  assert.equal(updated.candidate.operations[0].setupRevision,2)
+  assert.deepEqual(updated.candidate.events,job.candidate.events)
+  const unknown=manufacturing.runManufacturingJob(approved,inputs,{...bound,setupPowerKw:null}).job
+  assert.equal(unknown.totals[1].energyKWh,null)
+  assert.equal(unknown.candidate.summary.kwh,job.candidate.summary.kwh)
+  const invalid={...bound,fixtures:[]}
+  assert.deepEqual(manufacturing.runManufacturingJob(approved,inputs,invalid).reasons,['SETUP_CONSTRAINT_FAILED'])
+  const mismatched={...bound,jobId:'old-approval'}
+  assert.deepEqual(manufacturing.runManufacturingJob(approved,inputs,mismatched).reasons,['SETUP_HANDOFF_MISMATCH'])
+  const tooLow=structuredClone(bound)
+  tooLow.workpiecePose.translationMm[1]-=25
+  tooLow.fixtures.forEach(f=>{f.pose.translationMm[1]-=25})
+  const out=manufacturing.runManufacturingJob(approved,inputs,tooLow)
+  assert.equal(out.job?.checks.find(g=>g.id==='MOTION_ENVELOPE')?.status,'fail',JSON.stringify(out.reasons))
 })

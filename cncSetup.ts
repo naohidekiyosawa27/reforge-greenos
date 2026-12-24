@@ -2,7 +2,7 @@ import {transformPoint,type Vec3} from './setupMath'
 import type {SetupTransfer} from './setupTransfer'
 import type {MachineProfile} from './cncCatalog'
 
-export function fixtureBoxesAtStock(setup:SetupTransfer):NonNullable<MachineProfile['fixture_envelope']>[] {
+export function fixtureBoxesAtStock(setup:Pick<SetupTransfer,'transform'|'keepOutVolumes'>):NonNullable<MachineProfile['fixture_envelope']>[] {
   const [x,y,z,w]=setup.transform.quaternionXYZW
   const inverse={translationMm:[0,0,0] as Vec3,quaternionXYZW:[-x,-y,-z,w] as [number,number,number,number]}
   return setup.keepOutVolumes.map(box=>{

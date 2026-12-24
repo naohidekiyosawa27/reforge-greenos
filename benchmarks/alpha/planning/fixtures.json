@@ -1,0 +1,667 @@
+{
+  "version": 1,
+  "provenance": "REFORGE synthetic fixtures, dimensions in mm and scheduling values in seconds and Wh",
+  "nesting": [
+    {
+      "id": "clearance-and-margin",
+      "sheet_mm": [
+        12,
+        6
+      ],
+      "margin_mm": 1,
+      "kerf_mm": 0.4,
+      "web_mm": 0.6,
+      "step_mm": 1,
+      "parts": [
+        {
+          "id": "A",
+          "shell": [
+            [
+              0,
+              0
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              0,
+              4
+            ]
+          ],
+          "angles": [
+            0
+          ]
+        },
+        {
+          "id": "B",
+          "shell": [
+            [
+              0,
+              0
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              0,
+              4
+            ]
+          ],
+          "angles": [
+            0
+          ]
+        }
+      ],
+      "expected_area_mm2": 32,
+      "controls": [
+        {
+          "error": "spacing",
+          "placements": [
+            [
+              "A",
+              1,
+              1,
+              0
+            ],
+            [
+              "B",
+              5,
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "error": "sheet_margin",
+          "placements": [
+            [
+              "A",
+              0,
+              1,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rotation-required",
+      "sheet_mm": [
+        10,
+        8
+      ],
+      "margin_mm": 1,
+      "kerf_mm": 0,
+      "web_mm": 0,
+      "step_mm": 1,
+      "parts": [
+        {
+          "id": "A",
+          "shell": [
+            [
+              0,
+              0
+            ],
+            [
+              5,
+              0
+            ],
+            [
+              5,
+              8
+            ],
+            [
+              0,
+              8
+            ]
+          ],
+          "angles": [
+            0,
+            90
+          ]
+        }
+      ],
+      "expected_area_mm2": 40,
+      "controls": [
+        {
+          "error": "sheet_margin",
+          "placements": [
+            [
+              "A",
+              1,
+              1,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "concave-notch",
+      "sheet_mm": [
+        11,
+        11
+      ],
+      "margin_mm": 1,
+      "kerf_mm": 0.2,
+      "web_mm": 0.8,
+      "step_mm": 1,
+      "parts": [
+        {
+          "id": "A",
+          "shell": [
+            [
+              0,
+              0
+            ],
+            [
+              5,
+              0
+            ],
+            [
+              5,
+              5
+            ],
+            [
+              0,
+              5
+            ]
+          ],
+          "angles": [
+            0
+          ]
+        },
+        {
+          "id": "B",
+          "shell": [
+            [
+              0,
+              0
+            ],
+            [
+              9,
+              0
+            ],
+            [
+              9,
+              3
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              3,
+              9
+            ],
+            [
+              0,
+              9
+            ]
+          ],
+          "angles": [
+            0
+          ]
+        }
+      ],
+      "expected_area_mm2": 70,
+      "controls": [
+        {
+          "error": "rotation",
+          "placements": [
+            [
+              "B",
+              1,
+              1,
+              90
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hole-clearance",
+      "sheet_mm": [
+        10,
+        10
+      ],
+      "margin_mm": 1,
+      "kerf_mm": 0.3,
+      "web_mm": 0.7,
+      "step_mm": 1,
+      "parts": [
+        {
+          "id": "A",
+          "shell": [
+            [
+              0,
+              0
+            ],
+            [
+              8,
+              0
+            ],
+            [
+              8,
+              8
+            ],
+            [
+              0,
+              8
+            ]
+          ],
+          "angles": [
+            0
+          ],
+          "holes": [
+            [
+              [
+                2,
+                2
+              ],
+              [
+                6,
+                2
+              ],
+              [
+                6,
+                6
+              ],
+              [
+                2,
+                6
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "B",
+          "shell": [
+            [
+              0,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          "angles": [
+            0
+          ]
+        }
+      ],
+      "expected_area_mm2": 52,
+      "controls": [
+        {
+          "error": "spacing",
+          "placements": [
+            [
+              "A",
+              1,
+              1,
+              0
+            ],
+            [
+              "B",
+              3,
+              3,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "diagonal-contact",
+      "sheet_mm": [
+        4,
+        4
+      ],
+      "margin_mm": 0,
+      "kerf_mm": 0,
+      "web_mm": 0,
+      "step_mm": 1,
+      "parts": [
+        {
+          "id": "A",
+          "shell": [
+            [
+              0,
+              0
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              0,
+              4
+            ]
+          ],
+          "angles": [
+            0,
+            180
+          ]
+        },
+        {
+          "id": "B",
+          "shell": [
+            [
+              0,
+              0
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              0,
+              4
+            ]
+          ],
+          "angles": [
+            0,
+            180
+          ]
+        }
+      ],
+      "expected_area_mm2": 16,
+      "controls": [
+        {
+          "error": "interior_overlap",
+          "placements": [
+            [
+              "A",
+              0,
+              0,
+              0
+            ],
+            [
+              "B",
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "oversize",
+      "sheet_mm": [
+        7,
+        7
+      ],
+      "margin_mm": 1,
+      "kerf_mm": 0.2,
+      "web_mm": 0.8,
+      "step_mm": 1,
+      "parts": [
+        {
+          "id": "A",
+          "shell": [
+            [
+              0,
+              0
+            ],
+            [
+              8,
+              0
+            ],
+            [
+              8,
+              3
+            ],
+            [
+              0,
+              3
+            ]
+          ],
+          "angles": [
+            0,
+            90
+          ]
+        }
+      ],
+      "expected_area_mm2": 0
+    }
+  ],
+  "capp": [
+    {
+      "id": "capacity-tradeoff",
+      "horizon_s": 10,
+      "operations": [
+        {
+          "id": "A",
+          "after": [],
+          "alternatives": {
+            "M1": [
+              2,
+              8
+            ],
+            "M2": [
+              3,
+              5
+            ]
+          }
+        },
+        {
+          "id": "B",
+          "after": [],
+          "alternatives": {
+            "M1": [
+              4,
+              10
+            ]
+          }
+        }
+      ],
+      "expected": [
+        4,
+        15
+      ],
+      "controls": [
+        {
+          "error": "machine_overlap",
+          "assignments": [
+            [
+              "A",
+              "M1",
+              0,
+              2
+            ],
+            [
+              "B",
+              "M1",
+              0,
+              4
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "energy-tie",
+      "horizon_s": 10,
+      "operations": [
+        {
+          "id": "A",
+          "after": [],
+          "alternatives": {
+            "M1": [
+              4,
+              10
+            ],
+            "M2": [
+              4,
+              4
+            ]
+          }
+        }
+      ],
+      "expected": [
+        4,
+        4
+      ]
+    },
+    {
+      "id": "precedence-chain",
+      "horizon_s": 15,
+      "operations": [
+        {
+          "id": "A",
+          "after": [],
+          "alternatives": {
+            "M1": [
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "id": "B",
+          "after": [
+            "A"
+          ],
+          "alternatives": {
+            "M2": [
+              3,
+              5
+            ]
+          }
+        },
+        {
+          "id": "C",
+          "after": [
+            "B"
+          ],
+          "alternatives": {
+            "M1": [
+              2,
+              3
+            ]
+          }
+        }
+      ],
+      "expected": [
+        7,
+        11
+      ],
+      "controls": [
+        {
+          "error": "precedence",
+          "assignments": [
+            [
+              "A",
+              "M1",
+              0,
+              2
+            ],
+            [
+              "B",
+              "M2",
+              1,
+              4
+            ],
+            [
+              "C",
+              "M1",
+              4,
+              6
+            ]
+          ]
+        },
+        {
+          "error": "ineligible_machine",
+          "assignments": [
+            [
+              "A",
+              "M1",
+              0,
+              2
+            ],
+            [
+              "B",
+              "M1",
+              2,
+              5
+            ],
+            [
+              "C",
+              "M1",
+              5,
+              7
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cycle",
+      "horizon_s": 10,
+      "operations": [
+        {
+          "id": "A",
+          "after": [
+            "B"
+          ],
+          "alternatives": {
+            "M1": [
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "id": "B",
+          "after": [
+            "A"
+          ],
+          "alternatives": {
+            "M2": [
+              3,
+              5
+            ]
+          }
+        }
+      ],
+      "expected": null
+    },
+    {
+      "id": "insufficient-horizon",
+      "horizon_s": 3,
+      "operations": [
+        {
+          "id": "A",
+          "after": [],
+          "alternatives": {
+            "M1": [
+              4,
+              8
+            ]
+          }
+        }
+      ],
+      "expected": null
+    }
+  ]
+}

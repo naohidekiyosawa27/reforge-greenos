@@ -202,11 +202,13 @@ def main():
     expected = json.loads((HERE / "expected.json").read_text(encoding="utf-8"))
     base = (HERE / expected["basePdf"]).read_bytes()
     step = (HERE / expected["step"]).read_bytes()
-    for kind, content in (("pdf", base), ("step", step)):
+    for kind, content in (("basePdf", base), ("step", step)):
         if hashlib.sha256(content).hexdigest() != expected["sourceSha256"][kind]:
             parser.exit(1, f"DI-51 {kind.upper()} checksum differs from the fixture manifest.\n")
     output = HERE / expected["pdf"]
     generated = append_page(base, sheet(expected))
+    if hashlib.sha256(generated).hexdigest() != expected["sourceSha256"]["pdf"]:
+        parser.exit(1, f"{output.name} checksum differs from the released fixture manifest.\n")
     if args.check:
         if not output.is_file() or output.read_bytes() != generated:
             parser.exit(1, f"{output.name} does not match the generated PDF.\n")

@@ -1,23 +1,26 @@
 import {optimizeSetupAsync} from './setupSearch'
 import {useEffect, useMemo, useRef, useState} from 'react'
 import {createPortal} from 'react-dom'
-import {Download, Printer, Redo2, Save, Undo2, Upload} from 'lucide-react'
+import {CalendarDays, Download, Printer, Redo2, Save, Undo2, Upload} from 'lucide-react'
 import {bilingualText,translateInterface,type Language} from './locale'
 import {configureFixture, fixtureCatalog, resolveFixturePreset} from './fixtureCatalog'
 import {SetupViewer} from './SetupViewer'
 import {SetupBench} from './SetupBench'
+import {withLocalWrite} from './localWrite'
+import {readSetupLibrary, readSetupPair, saveSetupSnapshot, setupStorageKey, type SetupPair} from './setupLibrary'
 import {
-  comparableSetups, createDemoSetup, createPathRequest, createSetupSheet, evaluateSetup, geometryChoices, makePose,
-  parseSetupJSON, setupWatermark,
+  createDemoSetup, createPathRequest, createSetupSheet, evaluateSetup, geometryChoices, makePose, setupWatermark,
   type Pose, type Setup, type SetupProcess,
 } from './setupEngine'
 import './setup.css'
 
-type StudioProps = {language: Language; onPath: (request: ReturnType<typeof createPathRequest>) => void; onInvalidate?: () => void}
-type Pair = {baseline: Setup; candidate: Setup}
-type History = {past: Pair[]; present: Pair; future: Pair[]}
+type StudioProps = {
+  language: Language; onPath: (request: ReturnType<typeof createPathRequest>) => void; onInvalidate?: () => void
+  onSchedule: (key: string) => void; requestedSetup: {key: string} | null
+  designSetup: Setup|null; onManufacturing: (setup:Setup)=>void
+}
+type History = {past: SetupPair[]; present: SetupPair; future: SetupPair[]}
 type Run = Awaited<ReturnType<typeof optimizeSetupAsync>>
-const storageKey = 'reforge.setup-studio.v1'
 const descriptionsJa:Record<string,string>={
   'Stock corners':'素材の頂点','Machine-frame AABB':'機械座標系の軸平行境界ボックス',
   'Stock must fit the generic bed and vertical travel':'素材全体がベッドと垂直軸の可動範囲に収まること',
@@ -57,8 +60,8 @@ const fixtureNamesJa:Record<string,string[]> = {
   W:['モジュラー溶接テーブル','L形ストッパー','直線ガイド','縦型トグルクランプ','横型トグルクランプ','旋回退避クランプ','ねじ式クランプ','マグネット直角定規','高さ調整台','溶接用Vブロック','パイプサドル','管端ストッパー','フレーム角位置決め治具','長方形フレーム治具','T継手治具','突合せ継手治具','重ね継手治具','主軸回転ポジショナー','両端支持ポジショナー','傾斜回転ポジショナー'],
   L:['平行スラットベッド','高密度スラット','低密度スラット','鋸歯状スラット','交換式スラット','端面ストッパー','コーナーストッパー','長方形残材キャリア','不定形残材サポート','パレット基準治具'],
 }
-const initial = (baseline: Setup): Pair => ({baseline, candidate: structuredClone(baseline)})
-const emptyHistory = (present: Pair): History => ({past: [], present, future: []})
+const initial = (baseline: Setup): SetupPair => ({baseline, candidate: structuredClone(baseline)})
+const emptyHistory = (present: SetupPair): History => ({past: [], present, future: []})
 
 function Numeric({label,value,onChange,min,max,disabled}: {
   label: string; value: number; onChange: (value: number) => void; min?: number; max?:number; disabled?: boolean
@@ -78,20 +81,7 @@ function Numeric({label,value,onChange,min,max,disabled}: {
   </label>
 }
 
-function readPair(text:string):Pair {
-  const data=JSON.parse(text)
-  const baseline=parseSetupJSON(JSON.stringify(data.baseline))
-  const candidate=parseSetupJSON(JSON.stringify(data.candidate))
-  if (!comparableSetups(baseline,candidate)) throw Error('Incompatible setups')
-  for(const s of [baseline,candidate]){
-    if(s.revision>=Number.MAX_SAFE_INTEGER-1 || s.fixtures.some(f=>f.instanceId==='workpiece')) throw Error('Invalid identifiers')
-    s.fixtures.forEach(resolveFixturePreset)
-    evaluateSetup(s)
-  }
-  return {baseline,candidate}
-}
-
-export function SetupStudio({language,onPath,onInvalidate}: StudioProps) {
+export function SetupStudio({language,onPath,onInvalidate,onSchedule,requestedSetup,designSetup,onManufacturing}: StudioProps) {
   const t=(en:string,ja:string)=>bilingualText(language,en,ja)
   const local=(s:string)=>language==='ja'?descriptionsJa[s]??s.replace(/^Operation (\d+)$/,'工程 $1'):translateInterface(language,s)
   const [history,setHistory]=useState(()=>emptyHistory(initial(createDemoSetup('cnc'))))
@@ -115,6 +105,7 @@ export function SetupStudio({language,onPath,onInvalidate}: StudioProps) {
   const baseEval=useMemo(()=>evaluateSetup(baseline),[baseline])
   const candidateEval=useMemo(()=>evaluateSetup(candidate),[candidate])
   const evaluation=locked?baseEval:candidateEval
+  const linked=designSetup?.jobId===setup.jobId && designSetup.id===setup.id
   const presets=fixtureCatalog.filter(p=>p.process===setup.process)
   const presetLabel=(p:typeof presets[number])=>language==='ja'?
     fixtureNamesJa[p.id[0]]?.[Number(p.id.slice(1))-1]??p.name:translateInterface(language,p.name)
@@ -126,13 +117,28 @@ export function SetupStudio({language,onPath,onInvalidate}: StudioProps) {
     controller.current=null
     setProgress(null); setRun(null); setNotice(['','']); onInvalidate?.()
   }
-  function replace(next:Pair) {
+  function replace(next:SetupPair, preserveRevision = false) {
     invalidate()
-    serial.current=Math.max(serial.current,next.baseline.revision,next.candidate.revision)+1
-    setHistory(emptyHistory({...next,candidate:{...next.candidate,revision:serial.current}}))
+    serial.current=Math.max(serial.current,next.baseline.revision,next.candidate.revision)
+    const pair = preserveRevision ? next : {...next,candidate:{...next.candidate,revision:++serial.current}}
+    setHistory(emptyHistory(pair))
     select('workpiece'); setView('candidate')
   }
-  function commit(next: Pair) {
+  useEffect(() => {
+    if (!requestedSetup) return
+    try {
+      const saved = readSetupLibrary(localStorage).find(s => s.key === requestedSetup.key)
+      if (!saved) throw Error('Missing saved setup')
+      replace(readSetupPair(JSON.stringify(saved)), true)
+      setNotice(['Setup loaded.','段取りを読み込みました。'])
+    } catch {
+      setNotice(['Invalid setup file or unavailable storage.','ファイル形式またはストレージを確認してください。'])
+    }
+  }, [requestedSetup])
+  useEffect(()=>{
+    if(designSetup)replace(initial(designSetup))
+  },[designSetup])
+  function commit(next: SetupPair) {
     invalidate()
     const present={...next,candidate:{...next.candidate,revision:++serial.current}}
     setHistory(h=>({past:[...h.past.slice(-49),h.present],present,future:[]}))
@@ -171,10 +177,15 @@ export function SetupStudio({language,onPath,onInvalidate}: StudioProps) {
   function payload() {
     return {...createSetupSheet(baseline,candidate,run??undefined),baseline,candidate}
   }
-  function save(download:boolean) {
+  async function save(download:boolean) {
     try {
-      const json=JSON.stringify(payload(),null,2)
-      if(!download) {localStorage.setItem(storageKey,json); setNotice(['Saved on this device.','この端末に保存しました。']); return}
+      const sheet = payload()
+      if(!download) {
+        const key = await withLocalWrite(setupStorageKey, () => saveSetupSnapshot(localStorage, sheet))
+        setNotice(['Saved on this device.','この端末に保存しました。'])
+        return key
+      }
+      const json=JSON.stringify(sheet,null,2)
       const url=URL.createObjectURL(new Blob([json],{type:'application/json'}))
       const link=document.createElement('a'); link.href=url; link.download=candidate.id+'-r'+candidate.revision+'.json'
       link.click(); window.setTimeout(()=>URL.revokeObjectURL(url),1000)
@@ -184,10 +195,10 @@ export function SetupStudio({language,onPath,onInvalidate}: StudioProps) {
     const current=++epoch.current
     try {
       if(upload&&upload.size>8000000) throw Error()
-      const json=upload?await upload.text():localStorage.getItem(storageKey)
+      const json=upload?await upload.text():localStorage.getItem(setupStorageKey)
       if(current!==epoch.current) return
       if(!json){setNotice(['No setup saved on this device.','この端末に保存された段取りはありません。']);return}
-      replace(readPair(json));setNotice(['Setup loaded.','段取りを読み込みました。'])
+      replace(readSetupPair(json));setNotice(['Setup loaded.','段取りを読み込みました。'])
     } catch {if(current===epoch.current)setNotice(['Invalid setup file or unavailable storage.','ファイル形式またはストレージを確認してください。'])}
   }
   const statuses={pass:t('PASS','合格'),fail:t('FAIL','不合格'),unknown:t('UNKNOWN','未確認'),na:t('N/A','対象外')}
@@ -232,7 +243,10 @@ export function SetupStudio({language,onPath,onInvalidate}: StudioProps) {
       </select></label>
       <div className="su-field">{t('Machine profile','機械プロファイル')}<b>{setup.machineProfileId} / R{setup.machineProfileRevision}</b></div>
       <div className="su-field">{t('Stock · mm','素材寸法 · mm')}<b>{setup.stockDimensionsMm.join(' × ')}</b></div>
-    </div></section>
+    </div>{linked&&<div className="su-controls">
+      <button className="su-btn su-primary" disabled={locked||evaluation.constraints.some(check=>check.status==='fail')}
+        onClick={()=>onManufacturing(setup)}>{t('Send setup to Manufacturing Review','段取りを製造レビューへ送る')}</button>
+    </div>}</section>
     <div className="su-grid"><section className="su-card min-w-0"><div className="su-bar"><h2>{t('Fixture builder','治具配置')}</h2>
       <div className="su-controls">{(['baseline','candidate'] as const).map(k=><button className="su-btn" aria-pressed={view===k} key={k} onClick={()=>setView(k)}>{k==='baseline'?t('Baseline','基準'):t('Candidate','候補')}</button>)}</div></div>
       <div className="su-stage"><SetupViewer setup={setup} evaluation={evaluation} baseline={locked?undefined:baseline}
@@ -308,6 +322,8 @@ export function SetupStudio({language,onPath,onInvalidate}: StudioProps) {
     <SetupBench language={language} baseline={baseEval.metrics} candidate={candidateEval.metrics}/>
     <section className="su-card su-pad"><h2>{t('Setup sheet','段取り表')}</h2><div className="su-controls">
       <button className="su-btn" onClick={()=>save(false)}><Save size={14}/>{t('Save setup','段取りを保存')}</button>
+      <button className="su-btn" onClick={async ()=>{const key=await save(false); if(key) onSchedule(key)}}>
+        <CalendarDays size={14}/>{t('Save candidate and schedule','候補を保存して日程を設定')}</button>
       <button className="su-btn" onClick={()=>load()}>{t('Load saved setup','保存済み段取りを開く')}</button>
       <button className="su-btn" onClick={()=>file.current?.click()}><Upload size={14}/>{t('Import JSON','JSONを読み込む')}</button>
       <input hidden ref={file} type="file" accept=".json,application/json" aria-label={t('Import setup file','段取りファイルの読込')} onChange={e=>{

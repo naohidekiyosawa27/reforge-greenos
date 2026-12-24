@@ -1,0 +1,85 @@
+{
+  "modelId": "reforge-mfcad-planar-alpha-1",
+  "sourceSha256": "8f4746b8a5b1b7b06f2ff4735e379723654ef5087654da0e347f10f16b1c17a9",
+  "evidence": "offline synthetic benchmark model",
+  "faces": [
+    {
+      "stepEntity": 17,
+      "label": "stock face",
+      "score": 0.9999920129776001,
+      "reviewRequired": false
+    },
+    {
+      "stepEntity": 249,
+      "label": "rectangular through slot",
+      "score": 0.9999715089797974,
+      "reviewRequired": false
+    },
+    {
+      "stepEntity": 325,
+      "label": "stock face",
+      "score": 0.9999943971633911,
+      "reviewRequired": false
+    },
+    {
+      "stepEntity": 453,
+      "label": "chamfer",
+      "score": 0.9999591112136841,
+      "reviewRequired": false
+    },
+    {
+      "stepEntity": 502,
+      "label": "chamfer",
+      "score": 0.9999957084655762,
+      "reviewRequired": false
+    },
+    {
+      "stepEntity": 551,
+      "label": "stock face",
+      "score": 0.999990701675415,
+      "reviewRequired": false
+    },
+    {
+      "stepEntity": 622,
+      "label": "rectangular through slot",
+      "score": 0.999869704246521,
+      "reviewRequired": false
+    },
+    {
+      "stepEntity": 722,
+      "label": "rectangular through slot",
+      "score": 0.9999198913574219,
+      "reviewRequired": false
+    },
+    {
+      "stepEntity": 771,
+      "label": "stock face",
+      "score": 0.9999948740005493,
+      "reviewRequired": false
+    },
+    {
+      "stepEntity": 821,
+      "label": "stock face",
+      "score": 0.9999901056289673,
+      "reviewRequired": false
+    },
+    {
+      "stepEntity": 870,
+      "label": "rectangular through slot",
+      "score": 0.9998421669006348,
+      "reviewRequired": false
+    },
+    {
+      "stepEntity": 877,
+      "label": "chamfer",
+      "score": 0.9999942779541016,
+      "reviewRequired": false
+    },
+    {
+      "stepEntity": 884,
+      "label": "stock face",
+      "score": 0.9999772310256958,
+      "reviewRequired": false
+    }
+  ]
+}

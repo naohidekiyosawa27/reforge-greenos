@@ -16,6 +16,7 @@ export function parseCncRmir(source:string) {
     const line=i+1,fail=(message:string):never=>{throw Error('Line '+line+' · '+message)}
     const block=text.split(';')[0].toUpperCase().replace(/\([^()]*\)/g,'').replace(/\s/g,'')
     if(!block)continue
+    const feedUnit=unit
     const matched=[...block.matchAll(/([A-Z])([+-]?(?:\d+(?:\.\d*)?|\.\d+))/g)]
     if(matched.map(m=>m[0]).join('')!==block)fail('Unsupported token, macro, or malformed number')
     const values=new Map<string,number>(), groups=new Set<string>()
@@ -48,8 +49,10 @@ export function parseCncRmir(source:string) {
       if(spindle<0)fail('Spindle setting must be nonnegative')
     }
     if(values.has('F')){
-      if(unit===null||values.get('F')!<=0)fail('Declare units before positive feed per minute')
-      feed=values.get('F')!*unit!
+      // RS274 evaluates F before G20/G21 in the same block.
+      if(feedUnit===null)fail('Declare units in an earlier block before setting feed')
+      if(values.get('F')!<=0)fail('Feed per minute must be positive')
+      feed=values.get('F')!*feedUnit!
     }
     const axes=[...'XYZ'].some(key=>values.has(key)),offsets=[...'IJK'].some(key=>values.has(key))
     if(change){

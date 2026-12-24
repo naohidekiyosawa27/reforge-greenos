@@ -29,11 +29,48 @@ export function route(ops:Op[],mode:Mode,origin=home(mode)){
  const rapid=moves.reduce((s,m)=>s+(m.work?0:m.mm),0), air=rapid/p.rapid
  return {moves,time,rapid,air,kwh:((time-air)*p.active+air*p.idle)/3600}
 }
+export const exactPathLimit=13
+export function pathOptimizer(operationCount:number){
+ return operationCount<=exactPathLimit?'exact-fixed-direction-tour':'nearest-neighbor-2opt'
+}
+function exactOperationOrder(ops:Op[],entryCost:number[],exitCost:number[],transfer:number[][]){
+ const n=ops.length,complete=(1<<n)-1
+ const scores=new Float64Array((complete+1)*n).fill(NaN)
+ const successors=new Int8Array(scores.length).fill(-1)
+ function tail(current:number,visited:number):number{
+  if(visited===complete)return exitCost[current]
+  const state=visited*n+current
+  if(!Number.isNaN(scores[state]))return scores[state]
+  let best=Infinity
+  for(let next=0;next<n;next++){
+   const bit=1<<next
+   if(visited&bit)continue
+   const cost=transfer[current][next]+tail(next,visited|bit)
+   if(cost<best){best=cost;successors[state]=next}
+  }
+  return scores[state]=best
+ }
+ const totals=entryCost.map((cost,i)=>cost+tail(i,1<<i))
+ const first=totals.indexOf(Math.min(...totals))
+ const ordered:Op[]=[]
+ for(let index=first,visited=0;index!==-1;index=successors[visited*n+index]){
+  ordered.push(ops[index]);visited|=1<<index
+ }
+ return ordered
+}
 export function optimize(ops:Op[],mode:Mode,origin=home(mode)){
+ if(ops.length<2)return [...ops]
+ // With fixed lifts and operation interiors, only the XY transfers depend on order.
+ const xy=(a:P,b:P)=>Math.hypot(a[0]-b[0],a[1]-b[1])
+ if(ops.length<=exactPathLimit){
+  const entrances=ops.map(op=>op.points[0]),exits=ops.map(op=>op.points.at(-1)!)
+  const entry=entrances.map(p=>xy(origin,p)),exit=exits.map(p=>xy(p,origin))
+  const matrix=exits.map(p=>entrances.map(next=>xy(p,next)))
+  const exact=exactOperationOrder(ops,entry,exit,matrix)
+  return route(exact,mode,origin).rapid<route(ops,mode,origin).rapid-1e-7?exact:[...ops]
+ }
  const pending=[...ops], greedy:Op[]=[];let last:P=origin
  while(pending.length){pending.sort((a,b)=>dist(last,a.points[0])-dist(last,b.points[0])||a.id-b.id);const op=pending.shift()!;greedy.push(op);last=op.points.at(-1)!}
- // Fixed lifts, process passes and retracts have identical cost under reordering.
- const xy=(a:P,b:P)=>Math.hypot(a[0]-b[0],a[1]-b[1])
  const transfers=new Map(ops.map(op=>[op.id,new Map(ops.map(next=>[next.id,xy(op.points.at(-1)!,next.points[0])]))]))
  function cost(order:Op[]){
   let length=xy(origin,order[0].points[0])+xy(order.at(-1)!.points.at(-1)!,origin)

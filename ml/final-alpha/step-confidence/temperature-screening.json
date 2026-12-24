@@ -1,0 +1,689 @@
+{
+  "policy": {
+    "schemaVersion": 1,
+    "policyId": "step-alpha-temperature-v1",
+    "modelId": "reforge-mfcad-planar-alpha-2",
+    "modelSha256": "7461c510fd8e080f31dfa31551e5d8e9e29bece4f69968589de990813ba7675b",
+    "forestSha256": "7b7cf747f9d42757602112985585556e5cbb4c9d831d29c2e2b9d0e83e950e79",
+    "temperature": 0.9947072139973926,
+    "threshold": 0.832,
+    "minimumValidationAccuracy": 0.995,
+    "minimumCoverage": 0.9
+  },
+  "corpusSha256": "f118db8c1c57c8795d254e5a69e057e595afafe434d4a550bcfe35df05d55219",
+  "partitions": {
+    "train": {
+      "models": 9277,
+      "faces": 209847,
+      "byClass": [
+        2927,
+        9605,
+        13077,
+        19859,
+        5778,
+        8508,
+        5630,
+        8010,
+        5318,
+        11356,
+        14025,
+        19705,
+        11556,
+        5244,
+        7860,
+        61389
+      ]
+    },
+    "validation": {
+      "models": 3090,
+      "faces": 70255,
+      "byClass": [
+        924,
+        2985,
+        4390,
+        6804,
+        1892,
+        2883,
+        1804,
+        2730,
+        1660,
+        3828,
+        4645,
+        6804,
+        3816,
+        1878,
+        2763,
+        20449
+      ]
+    },
+    "test": {
+      "models": 3094,
+      "faces": 69411,
+      "byClass": [
+        994,
+        3280,
+        4325,
+        6278,
+        1976,
+        3015,
+        1814,
+        2808,
+        1698,
+        3572,
+        4670,
+        6216,
+        3788,
+        1800,
+        2619,
+        20558
+      ]
+    }
+  },
+  "fitPartition": "validation only",
+  "scope": "Synthetic MFCAD planar benchmark. Two orientations of the same parts are dependent.",
+  "validation": {
+    "canonical": {
+      "baseline": {
+        "negativeLogLikelihood": 0.04180693569242471,
+        "topLabelECE15": 0.0005535019940035022,
+        "topLabelBrier": 0.012559689208835103,
+        "reliability": [
+          {
+            "count": 0,
+            "scoreMinusAccuracy": null
+          },
+          {
+            "count": 0,
+            "scoreMinusAccuracy": null
+          },
+          {
+            "count": 0,
+            "scoreMinusAccuracy": null
+          },
+          {
+            "count": 0,
+            "scoreMinusAccuracy": null
+          },
+          {
+            "count": 0,
+            "scoreMinusAccuracy": null
+          },
+          {
+            "count": 2,
+            "scoreMinusAccuracy": 0.38532048475624125
+          },
+          {
+            "count": 6,
+            "scoreMinusAccuracy": 0.095218869550167
+          },
+          {
+            "count": 220,
+            "scoreMinusAccuracy": 0.01501408341331196
+          },
+          {
+            "count": 446,
+            "scoreMinusAccuracy": -0.0025894302923797053
+          },
+          {
+            "count": 477,
+            "scoreMinusAccuracy": 0.009537629077640468
+          },
+          {
+            "count": 577,
+            "scoreMinusAccuracy": 0.01702749061094875
+          },
+          {
+            "count": 654,
+            "scoreMinusAccuracy": -0.005343060982979141
+          },
+          {
+            "count": 866,
+            "scoreMinusAccuracy": 0.001368737111995951
+          },
+          {
+            "count": 1388,
+            "scoreMinusAccuracy": -0.0017503045402532454
+          },
+          {
+            "count": 65619,
+            "scoreMinusAccuracy": 0.00017682259809342262
+          }
+        ],
+        "macroF1": 0.9742185959001701,
+        "faces": 70255,
+        "accepted": 68379,
+        "review": 1876,
+        "wrongAccepted": 513,
+        "coverage": 0.9732972742153584,
+        "accuracyAccepted": 0.9924976966612556
+      },
+      "candidate": {
+        "negativeLogLikelihood": 0.041806233419546764,
+        "topLabelECE15": 0.000532446534689775,
+        "topLabelBrier": 0.012560170601247691,
+        "reliability": [
+          {
+            "count": 0,
+            "scoreMinusAccuracy": null
+          },
+          {
+            "count": 0,
+            "scoreMinusAccuracy": null
+          },
+          {
+            "count": 0,
+            "scoreMinusAccuracy": null
+          },
+          {
+            "count": 0,
+            "scoreMinusAccuracy": null
+          },
+          {
+            "count": 0,
+            "scoreMinusAccuracy": null
+          },
+          {
+            "count": 2,
+            "scoreMinusAccuracy": 0.38685901774185505
+          },
+          {
+            "count": 6,
+            "scoreMinusAccuracy": 0.0956978448869985
+          },
+          {
+            "count": 219,
+            "scoreMinusAccuracy": 0.017359066682756982
+          },
+          {
+            "count": 443,
+            "scoreMinusAccuracy": 0.0003323629070358655
+          },
+          {
+            "count": 472,
+            "scoreMinusAccuracy": 0.006992956315635986
+          },
+          {
+            "count": 574,
+            "scoreMinusAccuracy": 0.016718088365085423
+          },
+          {
+            "count": 656,
+            "scoreMinusAccuracy": -0.004469027706252569
+          },
+          {
+            "count": 853,
+            "scoreMinusAccuracy": 0.0038691151948376627
+          },
+          {
+            "count": 1373,
+            "scoreMinusAccuracy": 0.0003486120734163922
+          },
+          {
+            "count": 65657,
+            "scoreMinusAccuracy": 0.0001904246904769582
+          }
+        ],
+        "macroF1": 0.9742185959001701,
+        "faces": 70255,
+        "accepted": 67506,
+        "review": 2749,
+        "wrongAccepted": 337,
+        "coverage": 0.9608711123763434,
+        "accuracyAccepted": 0.9950078511539715
+      }
+    },
+    "rotated": {
+      "baseline": {
+        "negativeLogLikelihood": 0.04180651315614515,
+        "topLabelECE15": 0.0005539097386489992,
+        "topLabelBrier": 0.012559660715509173,
+        "reliability": [
+          {
+            "count": 0,
+            "scoreMinusAccuracy": null
+          },
+          {
+            "count": 0,
+            "scoreMinusAccuracy": null
+          },
+          {
+            "count": 0,
+            "scoreMinusAccuracy": null
+          },
+          {
+            "count": 0,
+            "scoreMinusAccuracy": null
+          },
+          {
+            "count": 0,
+            "scoreMinusAccuracy": null
+          },
+          {
+            "count": 2,
+            "scoreMinusAccuracy": 0.38532048475624125
+          },
+          {
+            "count": 6,
+            "scoreMinusAccuracy": 0.095218869550167
+          },
+          {
+            "count": 220,
+            "scoreMinusAccuracy": 0.01501408341331196
+          },
+          {
+            "count": 446,
+            "scoreMinusAccuracy": -0.0025894302923797053
+          },
+          {
+            "count": 477,
+            "scoreMinusAccuracy": 0.009537629077640468
+          },
+          {
+            "count": 577,
+            "scoreMinusAccuracy": 0.01702749061094875
+          },
+          {
+            "count": 654,
+            "scoreMinusAccuracy": -0.005343060982979141
+          },
+          {
+            "count": 866,
+            "scoreMinusAccuracy": 0.001368737111995951
+          },
+          {
+            "count": 1388,
+            "scoreMinusAccuracy": -0.0017503045402532454
+          },
+          {
+            "count": 65619,
+            "scoreMinusAccuracy": 0.00017725915000779785
+          }
+        ],
+        "macroF1": 0.9742185959001701,
+        "faces": 70255,
+        "accepted": 68379,
+        "review": 1876,
+        "wrongAccepted": 513,
+        "coverage": 0.9732972742153584,
+        "accuracyAccepted": 0.9924976966612556
+      },
+      "candidate": {
+        "negativeLogLikelihood": 0.041805816461894685,
+        "topLabelECE15": 0.0005328491785607936,
+        "topLabelBrier": 0.012560143008903867,
+        "reliability": [
+          {
+            "count": 0,
+            "scoreMinusAccuracy": null
+          },
+          {
+            "count": 0,
+            "scoreMinusAccuracy": null
+          },
+          {
+            "count": 0,
+            "scoreMinusAccuracy": null
+          },
+          {
+            "count": 0,
+            "scoreMinusAccuracy": null
+          },
+          {
+            "count": 0,
+            "scoreMinusAccuracy": null
+          },
+          {
+            "count": 2,
+            "scoreMinusAccuracy": 0.38685901774185505
+          },
+          {
+            "count": 6,
+            "scoreMinusAccuracy": 0.0956978448869985
+          },
+          {
+            "count": 219,
+            "scoreMinusAccuracy": 0.017359066682756982
+          },
+          {
+            "count": 443,
+            "scoreMinusAccuracy": 0.0003323629070358655
+          },
+          {
+            "count": 472,
+            "scoreMinusAccuracy": 0.006992956315635986
+          },
+          {
+            "count": 574,
+            "scoreMinusAccuracy": 0.016718088365085423
+          },
+          {
+            "count": 656,
+            "scoreMinusAccuracy": -0.004469027706252569
+          },
+          {
+            "count": 853,
+            "scoreMinusAccuracy": 0.0038691151948376627
+          },
+          {
+            "count": 1373,
+            "scoreMinusAccuracy": 0.0003486120734163922
+          },
+          {
+            "count": 65657,
+            "scoreMinusAccuracy": 0.00019085553174534394
+          }
+        ],
+        "macroF1": 0.9742185959001701,
+        "faces": 70255,
+        "accepted": 67506,
+        "review": 2749,
+        "wrongAccepted": 337,
+        "coverage": 0.9608711123763434,
+        "accuracyAccepted": 0.9950078511539715
+      }
+    }
+  },
+  "test": {
+    "canonical": {
+      "baseline": {
+        "negativeLogLikelihood": 0.043918107163838156,
+        "topLabelECE15": 0.0010771235252268288,
+        "topLabelBrier": 0.013397478517987208,
+        "reliability": [
+          {
+            "count": 0,
+            "scoreMinusAccuracy": null
+          },
+          {
+            "count": 0,
+            "scoreMinusAccuracy": null
+          },
+          {
+            "count": 0,
+            "scoreMinusAccuracy": null
+          },
+          {
+            "count": 0,
+            "scoreMinusAccuracy": null
+          },
+          {
+            "count": 0,
+            "scoreMinusAccuracy": null
+          },
+          {
+            "count": 1,
+            "scoreMinusAccuracy": -0.6142518944707156
+          },
+          {
+            "count": 4,
+            "scoreMinusAccuracy": 0.4364959707963054
+          },
+          {
+            "count": 223,
+            "scoreMinusAccuracy": -0.0303173552977908
+          },
+          {
+            "count": 462,
+            "scoreMinusAccuracy": 0.012889527978647536
+          },
+          {
+            "count": 519,
+            "scoreMinusAccuracy": 0.0017134898629864639
+          },
+          {
+            "count": 565,
+            "scoreMinusAccuracy": 5.057624520054523e-05
+          },
+          {
+            "count": 622,
+            "scoreMinusAccuracy": 0.013585773675944764
+          },
+          {
+            "count": 889,
+            "scoreMinusAccuracy": 0.016688968632270283
+          },
+          {
+            "count": 1472,
+            "scoreMinusAccuracy": 0.023009967110470035
+          },
+          {
+            "count": 64654,
+            "scoreMinusAccuracy": 2.4946025454803414e-05
+          }
+        ],
+        "macroF1": 0.9728448705498649,
+        "faces": 69411,
+        "accepted": 67499,
+        "review": 1912,
+        "wrongAccepted": 574,
+        "coverage": 0.972453933814525,
+        "accuracyAccepted": 0.9914961703136342
+      },
+      "candidate": {
+        "negativeLogLikelihood": 0.043922697336272326,
+        "topLabelECE15": 0.0011927685528152446,
+        "topLabelBrier": 0.013399625110020684,
+        "reliability": [
+          {
+            "count": 0,
+            "scoreMinusAccuracy": null
+          },
+          {
+            "count": 0,
+            "scoreMinusAccuracy": null
+          },
+          {
+            "count": 0,
+            "scoreMinusAccuracy": null
+          },
+          {
+            "count": 0,
+            "scoreMinusAccuracy": null
+          },
+          {
+            "count": 0,
+            "scoreMinusAccuracy": null
+          },
+          {
+            "count": 1,
+            "scoreMinusAccuracy": -0.6139615943118195
+          },
+          {
+            "count": 4,
+            "scoreMinusAccuracy": 0.43757200870652185
+          },
+          {
+            "count": 220,
+            "scoreMinusAccuracy": -0.033321526487384796
+          },
+          {
+            "count": 458,
+            "scoreMinusAccuracy": 0.01208856325479282
+          },
+          {
+            "count": 518,
+            "scoreMinusAccuracy": 0.0021792394107488047
+          },
+          {
+            "count": 567,
+            "scoreMinusAccuracy": 0.0026859403854239254
+          },
+          {
+            "count": 615,
+            "scoreMinusAccuracy": 0.014916725509748716
+          },
+          {
+            "count": 887,
+            "scoreMinusAccuracy": 0.02064712567002016
+          },
+          {
+            "count": 1458,
+            "scoreMinusAccuracy": 0.02286480968839917
+          },
+          {
+            "count": 64683,
+            "scoreMinusAccuracy": 6.312720800842107e-05
+          }
+        ],
+        "macroF1": 0.9728448705498649,
+        "faces": 69411,
+        "accepted": 66636,
+        "review": 2775,
+        "wrongAccepted": 392,
+        "coverage": 0.9600207459912694,
+        "accuracyAccepted": 0.9941172939552194
+      }
+    },
+    "rotated": {
+      "baseline": {
+        "negativeLogLikelihood": 0.043916381552418435,
+        "topLabelECE15": 0.0010779607488435546,
+        "topLabelBrier": 0.013396969391806993,
+        "reliability": [
+          {
+            "count": 0,
+            "scoreMinusAccuracy": null
+          },
+          {
+            "count": 0,
+            "scoreMinusAccuracy": null
+          },
+          {
+            "count": 0,
+            "scoreMinusAccuracy": null
+          },
+          {
+            "count": 0,
+            "scoreMinusAccuracy": null
+          },
+          {
+            "count": 0,
+            "scoreMinusAccuracy": null
+          },
+          {
+            "count": 1,
+            "scoreMinusAccuracy": -0.6142518944707156
+          },
+          {
+            "count": 4,
+            "scoreMinusAccuracy": 0.4364959707963054
+          },
+          {
+            "count": 223,
+            "scoreMinusAccuracy": -0.030240823656160952
+          },
+          {
+            "count": 462,
+            "scoreMinusAccuracy": 0.012889527978647536
+          },
+          {
+            "count": 519,
+            "scoreMinusAccuracy": 0.0017134898629864639
+          },
+          {
+            "count": 565,
+            "scoreMinusAccuracy": 5.057624520054523e-05
+          },
+          {
+            "count": 622,
+            "scoreMinusAccuracy": 0.013585773675944764
+          },
+          {
+            "count": 888,
+            "scoreMinusAccuracy": 0.01688700101790147
+          },
+          {
+            "count": 1473,
+            "scoreMinusAccuracy": 0.022937264947908747
+          },
+          {
+            "count": 64654,
+            "scoreMinusAccuracy": 2.494750429722784e-05
+          }
+        ],
+        "macroF1": 0.9728448705498649,
+        "faces": 69411,
+        "accepted": 67499,
+        "review": 1912,
+        "wrongAccepted": 574,
+        "coverage": 0.972453933814525,
+        "accuracyAccepted": 0.9914961703136342
+      },
+      "candidate": {
+        "negativeLogLikelihood": 0.04392098169779024,
+        "topLabelECE15": 0.0011936050479649206,
+        "topLabelBrier": 0.01339912200194734,
+        "reliability": [
+          {
+            "count": 0,
+            "scoreMinusAccuracy": null
+          },
+          {
+            "count": 0,
+            "scoreMinusAccuracy": null
+          },
+          {
+            "count": 0,
+            "scoreMinusAccuracy": null
+          },
+          {
+            "count": 0,
+            "scoreMinusAccuracy": null
+          },
+          {
+            "count": 0,
+            "scoreMinusAccuracy": null
+          },
+          {
+            "count": 1,
+            "scoreMinusAccuracy": -0.6139615943118195
+          },
+          {
+            "count": 4,
+            "scoreMinusAccuracy": 0.43757200870652185
+          },
+          {
+            "count": 220,
+            "scoreMinusAccuracy": -0.03324464312045286
+          },
+          {
+            "count": 458,
+            "scoreMinusAccuracy": 0.01208856325479282
+          },
+          {
+            "count": 518,
+            "scoreMinusAccuracy": 0.0021792394107488047
+          },
+          {
+            "count": 567,
+            "scoreMinusAccuracy": 0.0026859403854239254
+          },
+          {
+            "count": 615,
+            "scoreMinusAccuracy": 0.014916725509748716
+          },
+          {
+            "count": 886,
+            "scoreMinusAccuracy": 0.020848418910131273
+          },
+          {
+            "count": 1459,
+            "scoreMinusAccuracy": 0.022792375889847283
+          },
+          {
+            "count": 64683,
+            "scoreMinusAccuracy": 6.312865696548169e-05
+          }
+        ],
+        "macroF1": 0.9728448705498649,
+        "faces": 69411,
+        "accepted": 66636,
+        "review": 2775,
+        "wrongAccepted": 392,
+        "coverage": 0.9600207459912694,
+        "accuracyAccepted": 0.9941172939552194
+      }
+    }
+  },
+  "promotionGatePassed": false
+}

@@ -21,8 +21,22 @@ export interface StepDatumBinding {
   status:'matched'|'ambiguous'|'unsupported'
   viewDirection?:Vec3
 }
+export type StepToleranceSegment={
+  entity:string;kind:'position'|'flatness'|'perpendicularity'|'parallelism';
+  mm:number;zone:'diameter'|'plain';datums:string[];modifier:'MMC'|null
+}
+export type StepToleranceControl={
+  id:string;segments:StepToleranceSegment[];stepFaces:string[];faceIds:string[]
+}
 export interface CADModel {kind:'tessellated B-rep'|'triangle mesh';meshes:CADMesh[];bounds:Box;hierarchy:Component|null;
-  pmi:{graphic:'unavailable';semantic:'unsupported'|'datum-face-subset';detectedTokens:number;datums?:StepDatumBinding[]};topologyValidation:'unavailable'|'tested fixture'}
+  pmi:{graphic:'unavailable';semantic:'unsupported'|'datum-face-subset'|'tolerance-face-subset';detectedTokens:number;
+    datums?:StepDatumBinding[];tolerances?:StepToleranceControl[]};
+  stepAlpha?:StepAlphaReview;topologyValidation:'unavailable'|'tested fixture'}
+export type StepAlphaReview={
+  modelId:string;modelSha256:string;threshold:number;scorePolicyId:string;inputFrame:string;
+  status:'scored'|'unsupported'|'unavailable';detail?:string;
+  faces:{stepEntity:number;faceId:string;label:string|null;score:number;rawScore:number}[]
+}
 export type FeatureType='through-hole'|'blind-hole'|'bore-wall'|'pocket'|'slot'|'datum-candidate'|'chamfer'|'shaft-od'|'tapered-cavity'|'weld-seam'|'unknown'
 export interface Feature {
   id:string;label:string;type:FeatureType;faceIds:string[];instanceId:string|null;

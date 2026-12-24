@@ -1,0 +1,174 @@
+{
+  "modelId": "reforge-mfcad-planar-alpha-2",
+  "modelSha256": "7461c510fd8e080f31dfa31551e5d8e9e29bece4f69968589de990813ba7675b",
+  "sourceModel": "0-0-0-0-14-23",
+  "sourcePartition": "test",
+  "rotationSeed": 341801,
+  "threshold": 0.75,
+  "original": {
+    "sha256": "8f4746b8a5b1b7b06f2ff4735e379723654ef5087654da0e347f10f16b1c17a9",
+    "faces": [
+      {
+        "stepEntity": 17,
+        "label": "stock face",
+        "score": 0.9999959468841553,
+        "publishedLabel": "stock face"
+      },
+      {
+        "stepEntity": 249,
+        "label": "rectangular through slot",
+        "score": 0.9999431371688843,
+        "publishedLabel": "rectangular through slot"
+      },
+      {
+        "stepEntity": 325,
+        "label": "stock face",
+        "score": 0.9999978542327881,
+        "publishedLabel": "stock face"
+      },
+      {
+        "stepEntity": 453,
+        "label": "chamfer",
+        "score": 0.9999582767486572,
+        "publishedLabel": "chamfer"
+      },
+      {
+        "stepEntity": 502,
+        "label": "chamfer",
+        "score": 0.9999920129776001,
+        "publishedLabel": "chamfer"
+      },
+      {
+        "stepEntity": 551,
+        "label": "stock face",
+        "score": 0.9999901056289673,
+        "publishedLabel": "stock face"
+      },
+      {
+        "stepEntity": 622,
+        "label": "rectangular through slot",
+        "score": 0.9998382329940796,
+        "publishedLabel": "rectangular through slot"
+      },
+      {
+        "stepEntity": 722,
+        "label": "rectangular through slot",
+        "score": 0.9998482465744019,
+        "publishedLabel": "rectangular through slot"
+      },
+      {
+        "stepEntity": 771,
+        "label": "stock face",
+        "score": 0.9999974966049194,
+        "publishedLabel": "stock face"
+      },
+      {
+        "stepEntity": 821,
+        "label": "stock face",
+        "score": 0.9999955892562866,
+        "publishedLabel": "stock face"
+      },
+      {
+        "stepEntity": 870,
+        "label": "rectangular through slot",
+        "score": 0.9999231100082397,
+        "publishedLabel": "rectangular through slot"
+      },
+      {
+        "stepEntity": 877,
+        "label": "chamfer",
+        "score": 0.9999866485595703,
+        "publishedLabel": "chamfer"
+      },
+      {
+        "stepEntity": 884,
+        "label": "stock face",
+        "score": 0.9993830919265747,
+        "publishedLabel": "stock face"
+      }
+    ]
+  },
+  "rotated": {
+    "sha256": "9319971982c52cc2c3570132597a3b6dc488c0a67468f6e4a910d9675be5a670",
+    "faces": [
+      {
+        "stepEntity": 17,
+        "label": "stock face",
+        "score": 0.9999959468841553,
+        "publishedLabel": "stock face"
+      },
+      {
+        "stepEntity": 249,
+        "label": "rectangular through slot",
+        "score": 0.9999431371688843,
+        "publishedLabel": "rectangular through slot"
+      },
+      {
+        "stepEntity": 325,
+        "label": "stock face",
+        "score": 0.9999978542327881,
+        "publishedLabel": "stock face"
+      },
+      {
+        "stepEntity": 453,
+        "label": "chamfer",
+        "score": 0.9999582767486572,
+        "publishedLabel": "chamfer"
+      },
+      {
+        "stepEntity": 502,
+        "label": "chamfer",
+        "score": 0.9999920129776001,
+        "publishedLabel": "chamfer"
+      },
+      {
+        "stepEntity": 551,
+        "label": "stock face",
+        "score": 0.9999901056289673,
+        "publishedLabel": "stock face"
+      },
+      {
+        "stepEntity": 622,
+        "label": "rectangular through slot",
+        "score": 0.9998382329940796,
+        "publishedLabel": "rectangular through slot"
+      },
+      {
+        "stepEntity": 722,
+        "label": "rectangular through slot",
+        "score": 0.9998482465744019,
+        "publishedLabel": "rectangular through slot"
+      },
+      {
+        "stepEntity": 771,
+        "label": "stock face",
+        "score": 0.9999974966049194,
+        "publishedLabel": "stock face"
+      },
+      {
+        "stepEntity": 821,
+        "label": "stock face",
+        "score": 0.9999955892562866,
+        "publishedLabel": "stock face"
+      },
+      {
+        "stepEntity": 870,
+        "label": "rectangular through slot",
+        "score": 0.9999231100082397,
+        "publishedLabel": "rectangular through slot"
+      },
+      {
+        "stepEntity": 877,
+        "label": "chamfer",
+        "score": 0.9999866485595703,
+        "publishedLabel": "chamfer"
+      },
+      {
+        "stepEntity": 884,
+        "label": "stock face",
+        "score": 0.9993830919265747,
+        "publishedLabel": "stock face"
+      }
+    ]
+  }
+}

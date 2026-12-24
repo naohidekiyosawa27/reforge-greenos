@@ -1,0 +1,769 @@
+{
+  "evidence": "Synthetic application catalog only, with fixed operation interiors and return to origin",
+  "scope": "Independent operations. Cycle uses the application constant-speed profile.",
+  "exactLimit": 13,
+  "targets": {
+    "nonCuttingPercent": 15,
+    "cyclePercent": 5
+  },
+  "summary": {
+    "jobs": 37,
+    "exactCases": 35,
+    "onExactMinimum": 30,
+    "meetsNonCuttingTarget": 23,
+    "meetsCycleTarget": 22,
+    "meetsBothTargets": 22,
+    "sameDistance": 9,
+    "travelRegressions": 0
+  },
+  "sourceSha256": {
+    "path-catalog.mjs": "2b33a01641ea33a20fef5ca5d3d2e82de1cf497137838e661a408e3c94002579",
+    "../../engine.ts": "68a73b1fc8dffeeecc545a032cd001432c5df6e849654da3619b355392691284",
+    "../../audit.ts": "6e9402964495d2696940bcf3573c5fea9fbe032579bb6ecd8262e2f6ff004cd3",
+    "../../library.ts": "e2b85fe6df1e6744b06855e13d809f855f54f14863640b87b040eb98fab397ef",
+    "../../lathe.ts": "e321d4eef2312e4162563b99057042521e72e351bb235aa9a7df176daf188ca9",
+    "../../parts.ts": "6e3b01b62b95cfda91db8c6b3ac073a76efc7bcf1fe71b2627d34bcb194b937f"
+  },
+  "rows": [
+    {
+      "id": "default",
+      "process": "Lathe",
+      "name": "Default synthetic job",
+      "operations": 3,
+      "original": {
+        "cycleSeconds": 49.07916666666668,
+        "nonCuttingMm": 397.9,
+        "energyKWh": 0.036257407407407426
+      },
+      "candidate": {
+        "cycleSeconds": 41.91250000000001,
+        "nonCuttingMm": 225.90000000000003,
+        "energyKWh": 0.03307222222222223
+      },
+      "nonCuttingSavingsPercent": 43.2269414425735,
+      "cycleSavingsPercent": 14.6022582562187,
+      "exactMinMm": 225.9,
+      "gapMm": 2.842170943040401e-14
+    },
+    {
+      "id": "LAT-01",
+      "process": "Lathe",
+      "name": "Straight pin",
+      "operations": 3,
+      "original": {
+        "cycleSeconds": 49.07916666666668,
+        "nonCuttingMm": 397.9,
+        "energyKWh": 0.036257407407407426
+      },
+      "candidate": {
+        "cycleSeconds": 41.91250000000001,
+        "nonCuttingMm": 225.90000000000003,
+        "energyKWh": 0.03307222222222223
+      },
+      "nonCuttingSavingsPercent": 43.2269414425735,
+      "cycleSavingsPercent": 14.6022582562187,
+      "exactMinMm": 225.9,
+      "gapMm": 2.842170943040401e-14
+    },
+    {
+      "id": "LAT-02",
+      "process": "Lathe",
+      "name": "Chamfered collar",
+      "operations": 3,
+      "original": {
+        "cycleSeconds": 39.815149371884914,
+        "nonCuttingMm": 402.9,
+        "energyKWh": 0.027930132775008814
+      },
+      "candidate": {
+        "cycleSeconds": 32.98181603855158,
+        "nonCuttingMm": 238.90000000000003,
+        "energyKWh": 0.024893095737971774
+      },
+      "nonCuttingSavingsPercent": 40.704889550757,
+      "cycleSavingsPercent": 17.16264648289535,
+      "exactMinMm": 238.9,
+      "gapMm": 2.842170943040401e-14
+    },
+    {
+      "id": "LAT-03",
+      "process": "Lathe",
+      "name": "Stepped shaft",
+      "operations": 4,
+      "original": {
+        "cycleSeconds": 56.72843381587294,
+        "nonCuttingMm": 521.1999999999998,
+        "energyKWh": 0.04077342265114632
+      },
+      "candidate": {
+        "cycleSeconds": 51.061767149206275,
+        "nonCuttingMm": 385.19999999999993,
+        "energyKWh": 0.038254904132627804
+      },
+      "nonCuttingSavingsPercent": 26.093630084420553,
+      "cycleSavingsPercent": 9.989111783095092,
+      "exactMinMm": 329.20000000000005,
+      "gapMm": 55.999999999999886
+    },
+    {
+      "id": "LAT-04",
+      "process": "Lathe",
+      "name": "Tapered spindle",
+      "operations": 4,
+      "original": {
+        "cycleSeconds": 56.3180210293663,
+        "nonCuttingMm": 547.1999999999999,
+        "energyKWh": 0.03992712980388116
+      },
+      "candidate": {
+        "cycleSeconds": 48.98468769603297,
+        "nonCuttingMm": 371.19999999999993,
+        "energyKWh": 0.03666787054462191
+      },
+      "nonCuttingSavingsPercent": 32.163742690058484,
+      "cycleSavingsPercent": 13.021290875099211,
+      "exactMinMm": 331.20000000000005,
+      "gapMm": 39.999999999999886
+    },
+    {
+      "id": "LAT-05",
+      "process": "Lathe",
+      "name": "Grooved hydraulic spool",
+      "operations": 5,
+      "original": {
+        "cycleSeconds": 75.09949376590995,
+        "nonCuttingMm": 708.4999999999998,
+        "energyKWh": 0.05363473519932737
+      },
+      "candidate": {
+        "cycleSeconds": 59.18282709924329,
+        "nonCuttingMm": 326.49999999999994,
+        "energyKWh": 0.0465606611252533
+      },
+      "nonCuttingSavingsPercent": 53.91672547635849,
+      "cycleSavingsPercent": 21.194106469319166,
+      "exactMinMm": 326.5,
+      "gapMm": 0
+    },
+    {
+      "id": "LAT-06",
+      "process": "Lathe",
+      "name": "Radiused shoulder mandrel",
+      "operations": 4,
+      "original": {
+        "cycleSeconds": 60.66459466964013,
+        "nonCuttingMm": 548.1999999999998,
+        "energyKWh": 0.04377223229893938
+      },
+      "candidate": {
+        "cycleSeconds": 55.58126133630679,
+        "nonCuttingMm": 426.1999999999999,
+        "energyKWh": 0.04151297303968011
+      },
+      "nonCuttingSavingsPercent": 22.254651587012038,
+      "cycleSavingsPercent": 8.379407067690044,
+      "exactMinMm": 334.20000000000005,
+      "gapMm": 91.99999999999983
+    },
+    {
+      "id": "default",
+      "process": "Milling",
+      "name": "Default synthetic job",
+      "operations": 8,
+      "original": {
+        "cycleSeconds": 143.69701832941095,
+        "nonCuttingMm": 985.9142346591882,
+        "energyKWh": 0.12581515208041805
+      },
+      "candidate": {
+        "cycleSeconds": 122.53662404966389,
+        "nonCuttingMm": 605.0271376237262,
+        "energyKWh": 0.11347158875056597
+      },
+      "nonCuttingSavingsPercent": 38.632883434036984,
+      "cycleSavingsPercent": 14.725701706098725,
+      "exactMinMm": 605.0271376237258,
+      "gapMm": 3.410605131648481e-13
+    },
+    {
+      "id": "CNC-02",
+      "process": "Milling",
+      "name": "Circular flange",
+      "operations": 7,
+      "original": {
+        "cycleSeconds": 104.33781752823651,
+        "nonCuttingMm": 841.7714337131897,
+        "energyKWh": 0.08805085311140363
+      },
+      "candidate": {
+        "cycleSeconds": 87.51140391348582,
+        "nonCuttingMm": 538.8959886476782,
+        "energyKWh": 0.07823544516946569
+      },
+      "nonCuttingSavingsPercent": 35.98072266832328,
+      "cycleSavingsPercent": 16.126859860948336,
+      "exactMinMm": 538.8959886476782,
+      "gapMm": 0
+    },
+    {
+      "id": "CNC-05",
+      "process": "Milling",
+      "name": "Four-hole mounting block",
+      "operations": 4,
+      "original": {
+        "cycleSeconds": 51.0010770877733,
+        "nonCuttingMm": 465.8117009784359,
+        "energyKWh": 0.04161410156080791
+      },
+      "candidate": {
+        "cycleSeconds": 51.0010770877733,
+        "nonCuttingMm": 465.8117009784359,
+        "energyKWh": 0.04161410156080791
+      },
+      "nonCuttingSavingsPercent": 0,
+      "cycleSavingsPercent": 0,
+      "exactMinMm": 465.81170097843597,
+      "gapMm": 0
+    },
+    {
+      "id": "CNC-10",
+      "process": "Milling",
+      "name": "Swept six-vane impeller",
+      "operations": 6,
+      "original": {
+        "cycleSeconds": 172.8015086339763,
+        "nonCuttingMm": 487.551993219154,
+        "energyKWh": 0.16961087657548482
+      },
+      "candidate": {
+        "cycleSeconds": 170.72967827695854,
+        "nonCuttingMm": 450.2590467928361,
+        "energyKWh": 0.1684023088672244
+      },
+      "nonCuttingSavingsPercent": 7.6490193753663425,
+      "cycleSavingsPercent": 1.1989654334594215,
+      "exactMinMm": 450.2590467928361,
+      "gapMm": 0
+    },
+    {
+      "id": "CNC-11",
+      "process": "Milling",
+      "name": "28-tooth gear blank",
+      "operations": 6,
+      "original": {
+        "cycleSeconds": 64.54048652517928,
+        "nonCuttingMm": 502.2592144927298,
+        "energyKWh": 0.0549495156432812
+      },
+      "candidate": {
+        "cycleSeconds": 57.2489791323074,
+        "nonCuttingMm": 371.0120814210367,
+        "energyKWh": 0.05069613633077259
+      },
+      "nonCuttingSavingsPercent": 26.131353947234132,
+      "cycleSavingsPercent": 11.297571161052886,
+      "exactMinMm": 371.0120814210368,
+      "gapMm": 0
+    },
+    {
+      "id": "CNC-12",
+      "process": "Milling",
+      "name": "Eccentric cam plate",
+      "operations": 4,
+      "original": {
+        "cycleSeconds": 43.824071693526406,
+        "nonCuttingMm": 374.30957776544864,
+        "energyKWh": 0.036438892309196655
+      },
+      "candidate": {
+        "cycleSeconds": 40.181158709720144,
+        "nonCuttingMm": 308.73714405693613,
+        "energyKWh": 0.03431385973530967
+      },
+      "nonCuttingSavingsPercent": 17.518235600586678,
+      "cycleSavingsPercent": 8.312584483893096,
+      "exactMinMm": 308.73714405693613,
+      "gapMm": 0
+    },
+    {
+      "id": "CNC-14",
+      "process": "Milling",
+      "name": "Twelve-fin heat sink",
+      "operations": 12,
+      "original": {
+        "cycleSeconds": 640.6834283505032,
+        "nonCuttingMm": 480.30171030905285,
+        "energyKWh": 0.6636764443155714
+      },
+      "candidate": {
+        "cycleSeconds": 640.6834283505032,
+        "nonCuttingMm": 480.30171030905285,
+        "energyKWh": 0.6636764443155714
+      },
+      "nonCuttingSavingsPercent": 0,
+      "cycleSavingsPercent": 0,
+      "exactMinMm": 480.30171030905274,
+      "gapMm": 1.1368683772161603e-13
+    },
+    {
+      "id": "CNC-13",
+      "process": "Milling",
+      "name": "Eight-port manifold",
+      "operations": 8,
+      "original": {
+        "cycleSeconds": 128.6271254444405,
+        "nonCuttingMm": 883.2972504285648,
+        "energyKWh": 0.11260015516467857
+      },
+      "candidate": {
+        "cycleSeconds": 113.18332784050102,
+        "nonCuttingMm": 605.3088935576538,
+        "energyKWh": 0.1035912732290472
+      },
+      "nonCuttingSavingsPercent": 31.47166559570229,
+      "cycleSavingsPercent": 12.006641329017583,
+      "exactMinMm": 605.3088935576538,
+      "gapMm": 0
+    },
+    {
+      "id": "CNC-19",
+      "process": "Milling",
+      "name": "Triangular lattice pocket panel",
+      "operations": 8,
+      "original": {
+        "cycleSeconds": 172.86361740941402,
+        "nonCuttingMm": 824.3616525072579,
+        "energyKWh": 0.16084037996206144
+      },
+      "candidate": {
+        "cycleSeconds": 163.4104386985772,
+        "nonCuttingMm": 654.2044357121953,
+        "energyKWh": 0.15532602571407328
+      },
+      "nonCuttingSavingsPercent": 20.641088323011786,
+      "cycleSavingsPercent": 5.468576240914655,
+      "exactMinMm": 601.7190513898126,
+      "gapMm": 52.48538432238263
+    },
+    {
+      "id": "CNC-03",
+      "process": "Milling",
+      "name": "Stepped shaft boss",
+      "operations": 3,
+      "original": {
+        "cycleSeconds": 133.88674226034894,
+        "nonCuttingMm": 412.7107448630595,
+        "energyKWh": 0.13049760654846707
+      },
+      "candidate": {
+        "cycleSeconds": 133.88674226034894,
+        "nonCuttingMm": 412.7107448630595,
+        "energyKWh": 0.13049760654846707
+      },
+      "nonCuttingSavingsPercent": 0,
+      "cycleSavingsPercent": 0,
+      "exactMinMm": 412.7107448630596,
+      "gapMm": 0
+    },
+    {
+      "id": "default",
+      "process": "Laser",
+      "name": "Default synthetic job",
+      "operations": 8,
+      "original": {
+        "cycleSeconds": 75.27844238063358,
+        "nonCuttingMm": 700.7555845899411,
+        "energyKWh": 0.0953878024623766
+      },
+      "candidate": {
+        "cycleSeconds": 69.0596475883274,
+        "nonCuttingMm": 483.0977668592252,
+        "energyKWh": 0.09055096206836069
+      },
+      "nonCuttingSavingsPercent": 31.06044711125378,
+      "cycleSavingsPercent": 8.261056679230727,
+      "exactMinMm": 483.0977668592252,
+      "gapMm": 0
+    },
+    {
+      "id": "LAS-03",
+      "process": "Laser",
+      "name": "Bolt-circle gasket",
+      "operations": 9,
+      "original": {
+        "cycleSeconds": 73.6219189684976,
+        "nonCuttingMm": 1016.022578890931,
+        "energyKWh": 0.08698996081689149
+      },
+      "candidate": {
+        "cycleSeconds": 62.17107375486696,
+        "nonCuttingMm": 615.2429964138489,
+        "energyKWh": 0.07808374787295674
+      },
+      "nonCuttingSavingsPercent": 39.44593267942575,
+      "cycleSavingsPercent": 15.553581561125007,
+      "exactMinMm": 615.2429964138488,
+      "gapMm": 1.1368683772161603e-13
+    },
+    {
+      "id": "LAS-06",
+      "process": "Laser",
+      "name": "Ventilation grille",
+      "operations": 12,
+      "original": {
+        "cycleSeconds": 241.7485097827808,
+        "nonCuttingMm": 733.197842397328,
+        "energyKWh": 0.3352266187199406
+      },
+      "candidate": {
+        "cycleSeconds": 241.181651117931,
+        "nonCuttingMm": 713.3577891275872,
+        "energyKWh": 0.3347857286472797
+      },
+      "nonCuttingSavingsPercent": 2.70596176399947,
+      "cycleSavingsPercent": 0.23448279592669122,
+      "exactMinMm": 713.3577891275868,
+      "gapMm": 4.547473508864641e-13
+    },
+    {
+      "id": "LAS-09",
+      "process": "Laser",
+      "name": "24-tooth sprocket disk",
+      "operations": 7,
+      "original": {
+        "cycleSeconds": 114.61243336200161,
+        "nonCuttingMm": 920.8845567491527,
+        "energyKWh": 0.14801063441020895
+      },
+      "candidate": {
+        "cycleSeconds": 104.95129270454566,
+        "nonCuttingMm": 582.7446337381847,
+        "energyKWh": 0.14049641389885453
+      },
+      "nonCuttingSavingsPercent": 36.719035033516874,
+      "cycleSavingsPercent": 8.429400174186497,
+      "exactMinMm": 582.7446337381847,
+      "gapMm": 0
+    },
+    {
+      "id": "LAS-11",
+      "process": "Laser",
+      "name": "Living-hinge strip",
+      "operations": 60,
+      "original": {
+        "cycleSeconds": 408.0011138279009,
+        "nonCuttingMm": 2688.0389839764443,
+        "energyKWh": 0.5381341996439246
+      },
+      "candidate": {
+        "cycleSeconds": 387.9766065694161,
+        "nonCuttingMm": 1987.1812299294922,
+        "energyKWh": 0.5225595828873251
+      },
+      "nonCuttingSavingsPercent": 26.073199020728705,
+      "cycleSavingsPercent": 4.907954066745841,
+      "exactMinMm": null,
+      "gapMm": null
+    },
+    {
+      "id": "LAS-07",
+      "process": "Laser",
+      "name": "Instrument enclosure face",
+      "operations": 9,
+      "original": {
+        "cycleSeconds": 146.58738699664926,
+        "nonCuttingMm": 1145.4780037512141,
+        "energyKWh": 0.18991870813005754
+      },
+      "candidate": {
+        "cycleSeconds": 138.28946170563967,
+        "nonCuttingMm": 855.0506185658544,
+        "energyKWh": 0.18346476623705057
+      },
+      "nonCuttingSavingsPercent": 25.354252480996358,
+      "cycleSavingsPercent": 5.660736207269503,
+      "exactMinMm": 855.0506185658542,
+      "gapMm": 2.2737367544323206e-13
+    },
+    {
+      "id": "LAS-14",
+      "process": "Laser",
+      "name": "Twelve-bolt pipe flange",
+      "operations": 13,
+      "original": {
+        "cycleSeconds": 141.6859258901693,
+        "nonCuttingMm": 1639.6773732548618,
+        "energyKWh": 0.17342549854126305
+      },
+      "candidate": {
+        "cycleSeconds": 121.64326244802592,
+        "nonCuttingMm": 938.1841527798224,
+        "energyKWh": 0.15783676030848526
+      },
+      "nonCuttingSavingsPercent": 42.78239316570745,
+      "cycleSavingsPercent": 14.145839338820323,
+      "exactMinMm": 938.1841527798219,
+      "gapMm": 4.547473508864641e-13
+    },
+    {
+      "id": "LAS-08",
+      "process": "Laser",
+      "name": "Triangular gusset",
+      "operations": 3,
+      "original": {
+        "cycleSeconds": 48.334727088115166,
+        "nonCuttingMm": 515.9124696327323,
+        "energyKWh": 0.059989923832685726
+      },
+      "candidate": {
+        "cycleSeconds": 48.334727088115166,
+        "nonCuttingMm": 515.9124696327323,
+        "energyKWh": 0.059989923832685726
+      },
+      "nonCuttingSavingsPercent": 0,
+      "cycleSavingsPercent": 0,
+      "exactMinMm": 515.9124696327324,
+      "gapMm": 0
+    },
+    {
+      "id": "LAS-04",
+      "process": "Laser",
+      "name": "Slotted linkage",
+      "operations": 3,
+      "original": {
+        "cycleSeconds": 46.907971451653495,
+        "nonCuttingMm": 448.0972750315808,
+        "energyKWh": 0.059220772572421754
+      },
+      "candidate": {
+        "cycleSeconds": 46.700956704356884,
+        "nonCuttingMm": 440.8517588761977,
+        "energyKWh": 0.05905976110230221
+      },
+      "nonCuttingSavingsPercent": 1.6169516216925088,
+      "cycleSavingsPercent": 0.44132103966587977,
+      "exactMinMm": 440.8517588761977,
+      "gapMm": 0
+    },
+    {
+      "id": "LAS-20",
+      "process": "Laser",
+      "name": "Scalloped manifold cover",
+      "operations": 11,
+      "original": {
+        "cycleSeconds": 143.10107192366578,
+        "nonCuttingMm": 1843.083711117856,
+        "energyKWh": 0.17159519193193903
+      },
+      "candidate": {
+        "cycleSeconds": 119.89181396591415,
+        "nonCuttingMm": 1030.75968259654,
+        "energyKWh": 0.15354354685368796
+      },
+      "nonCuttingSavingsPercent": 44.07417979016429,
+      "cycleSavingsPercent": 16.218786935524925,
+      "exactMinMm": 1022.7596825965393,
+      "gapMm": 8.000000000000682
+    },
+    {
+      "id": "default",
+      "process": "Welding",
+      "name": "Default synthetic job",
+      "operations": 8,
+      "original": {
+        "cycleSeconds": 248.8299476061202,
+        "nonCuttingMm": 22258.505902693512,
+        "energyKWh": 0.2515982689092393
+      },
+      "candidate": {
+        "cycleSeconds": 186.36386744118758,
+        "nonCuttingMm": 12263.933076304302,
+        "energyKWh": 0.2221003977202433
+      },
+      "nonCuttingSavingsPercent": 44.902262847659344,
+      "cycleSavingsPercent": 25.103923690010134,
+      "exactMinMm": 12263.933076304302,
+      "gapMm": 0
+    },
+    {
+      "id": "WELD-04",
+      "process": "Welding",
+      "name": "Square frame",
+      "operations": 4,
+      "original": {
+        "cycleSeconds": 32.497725982068225,
+        "nonCuttingMm": 1320.6503860504276,
+        "energyKWh": 0.04497728968728595
+      },
+      "candidate": {
+        "cycleSeconds": 31.757777498640536,
+        "nonCuttingMm": 1202.2586287019974,
+        "energyKWh": 0.04462786957011176
+      },
+      "nonCuttingSavingsPercent": 8.964655490882475,
+      "cycleSavingsPercent": 2.276923880261597,
+      "exactMinMm": 1202.258628701997,
+      "gapMm": 4.547473508864641e-13
+    },
+    {
+      "id": "WELD-17",
+      "process": "Welding",
+      "name": "Stitch-welded channel",
+      "operations": 12,
+      "original": {
+        "cycleSeconds": 93.40598191347334,
+        "nonCuttingMm": 3973.528534727172,
+        "energyKWh": 0.1279179041575528
+      },
+      "candidate": {
+        "cycleSeconds": 88.18117569188922,
+        "nonCuttingMm": 3137.5595392737127,
+        "energyKWh": 0.12545063455291589
+      },
+      "nonCuttingSavingsPercent": 21.038454566197245,
+      "cycleSavingsPercent": 5.593652691777405,
+      "exactMinMm": 3137.5595392737127,
+      "gapMm": 0
+    },
+    {
+      "id": "WELD-05",
+      "process": "Welding",
+      "name": "Pipe girth joint",
+      "operations": 1,
+      "original": {
+        "cycleSeconds": 75.47446795228612,
+        "nonCuttingMm": 533.8520143469411,
+        "energyKWh": 0.12380925669844565
+      },
+      "candidate": {
+        "cycleSeconds": 75.47446795228612,
+        "nonCuttingMm": 533.8520143469411,
+        "energyKWh": 0.12380925669844565
+      },
+      "nonCuttingSavingsPercent": 0,
+      "cycleSavingsPercent": 0,
+      "exactMinMm": 533.8520143469411,
+      "gapMm": 0
+    },
+    {
+      "id": "WELD-06",
+      "process": "Welding",
+      "name": "Pipe-to-plate joint",
+      "operations": 1,
+      "original": {
+        "cycleSeconds": 48.199782084028314,
+        "nonCuttingMm": 490.99794739542466,
+        "energyKWh": 0.07792117421088847
+      },
+      "candidate": {
+        "cycleSeconds": 48.199782084028314,
+        "nonCuttingMm": 490.99794739542466,
+        "energyKWh": 0.07792117421088847
+      },
+      "nonCuttingSavingsPercent": 0,
+      "cycleSavingsPercent": 0,
+      "exactMinMm": 490.99794739542466,
+      "gapMm": 0
+    },
+    {
+      "id": "WELD-08",
+      "process": "Welding",
+      "name": "Corner-welded box",
+      "operations": 4,
+      "original": {
+        "cycleSeconds": 76.91954329833247,
+        "nonCuttingMm": 1701.4126420189086,
+        "energyKWh": 0.11733899068453002
+      },
+      "candidate": {
+        "cycleSeconds": 76.23691848195993,
+        "nonCuttingMm": 1592.192671399304,
+        "energyKWh": 0.1170166400767985
+      },
+      "nonCuttingSavingsPercent": 6.419369876669279,
+      "cycleSavingsPercent": 0.8874530283220451,
+      "exactMinMm": 1592.192671399304,
+      "gapMm": 0
+    },
+    {
+      "id": "WELD-12",
+      "process": "Welding",
+      "name": "Helical tank seam",
+      "operations": 1,
+      "original": {
+        "cycleSeconds": 412.45676529981034,
+        "nonCuttingMm": 987.8347987263096,
+        "energyKWh": 0.6913391142677416
+      },
+      "candidate": {
+        "cycleSeconds": 412.45676529981034,
+        "nonCuttingMm": 987.8347987263096,
+        "energyKWh": 0.6913391142677416
+      },
+      "nonCuttingSavingsPercent": 0,
+      "cycleSavingsPercent": 0,
+      "exactMinMm": 987.8347987263096,
+      "gapMm": 0
+    },
+    {
+      "id": "WELD-18",
+      "process": "Welding",
+      "name": "Radial spoke assembly",
+      "operations": 24,
+      "original": {
+        "cycleSeconds": 104.70285728646923,
+        "nonCuttingMm": 6878.1714515493495,
+        "energyKWh": 0.1248715873694042
+      },
+      "candidate": {
+        "cycleSeconds": 84.31594327158449,
+        "nonCuttingMm": 3616.2652091677896,
+        "energyKWh": 0.11524443352904198
+      },
+      "nonCuttingSavingsPercent": 47.42403217713911,
+      "cycleSavingsPercent": 19.47121076085413,
+      "exactMinMm": null,
+      "gapMm": null
+    },
+    {
+      "id": "WELD-11",
+      "process": "Welding",
+      "name": "Curved stiffener bracket",
+      "operations": 1,
+      "original": {
+        "cycleSeconds": 58.773842582677986,
+        "nonCuttingMm": 490.46699853053144,
+        "energyKWh": 0.09584238813742946
+      },
+      "candidate": {
+        "cycleSeconds": 58.773842582677986,
+        "nonCuttingMm": 490.46699853053144,
+        "energyKWh": 0.09584238813742946
+      },
+      "nonCuttingSavingsPercent": 0,
+      "cycleSavingsPercent": 0,
+      "exactMinMm": 490.46699853053144,
+      "gapMm": 0
+    },
+    {
+      "id": "WELD-09",
+      "process": "Welding",
+      "name": "Zigzag weave coupon",
+      "operations": 1,
+      "original": {
+        "cycleSeconds": 110.49937518522319,
+        "nonCuttingMm": 332.5482938548713,
+        "energyKWh": 0.18469475293023682
+      },
+      "candidate": {
+        "cycleSeconds": 110.49937518522319,
+        "nonCuttingMm": 332.5482938548713,
+        "energyKWh": 0.18469475293023682
+      },
+      "nonCuttingSavingsPercent": 0,
+      "cycleSavingsPercent": 0,
+      "exactMinMm": 332.5482938548713,
+      "gapMm": 0
+    }
+  ]
+}

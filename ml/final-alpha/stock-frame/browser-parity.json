@@ -1,0 +1,23 @@
+{
+  "canonical": {
+    "faces": 69411,
+    "disagreements": 0,
+    "thresholdDisagreements": 0,
+    "maxScoreDelta": 8.849820198886249e-8
+  },
+  "rotated": {
+    "faces": 69411,
+    "disagreements": 0,
+    "thresholdDisagreements": 0,
+    "maxScoreDelta": 8.849820198886249e-8
+  },
+  "rawStep": {
+    "parts": 100,
+    "files": 200,
+    "comparisons": 4590,
+    "featureDifferences": 0,
+    "thresholdDisagreements": 0,
+    "maxScoreDelta": 0.0076252807368724085,
+    "conflicts": []
+  }
+}

@@ -4,7 +4,7 @@ type Entity={kind:string;args:string;refs:number[]}
 type Surface={origin:Vec3;axis:Vec3;radius:number|null;vertices:Vec3[];arcPoints:Vec3[];sameSense:boolean}
 type ModelUnit={unit:'in'|'mm'|'m';scale:number}
 
-function entities(data:string){
+export function stepEntities(data:string){
   const rows=new Map<number,Entity>()
   let start=0
   for(const token of data.matchAll(/'(?:[^']|'')*'|\/\*[\s\S]*?\*\/|;/g)){
@@ -49,6 +49,16 @@ function lengthScale(rows:Map<number,Entity>,row:Entity|undefined,depth=0):numbe
   return scale>0&&Number.isFinite(scale)?scale:undefined
 }
 
+export function stepMeasureMm(rows:ReturnType<typeof stepEntities>,id:number){
+  const measure=rows.get(id)
+  if(!measure||!['COMPLEX','LENGTH_MEASURE_WITH_UNIT'].includes(measure.kind))return
+  const value=/\b(?:POSITIVE_)?LENGTH_MEASURE\(\s*([^()]+)\s*\)\s*,\s*#(\d+)/i.exec(measure.args)
+  if(!value||!coordinate.test(value[1].trim()))return
+  const scale=lengthScale(rows,rows.get(Number(value[2])))
+  const mm=scale===undefined?NaN:Number(value[1])*scale
+  return Number.isFinite(mm)&&mm>0?mm:undefined
+}
+
 function representationScale(rows:Map<number,Entity>,id:number):number|undefined{
   const representation=rows.get(id)
   if(representation?.kind!=='ADVANCED_BREP_SHAPE_REPRESENTATION')return
@@ -60,7 +70,7 @@ function representationScale(rows:Map<number,Entity>,id:number):number|undefined
 }
 
 export function stepModelLengthUnit(data:string):ModelUnit|undefined{
-  const rows=entities(data)
+  const rows=stepEntities(data)
   const scales=new Set<number>()
   for(const [id,row] of rows){
     if(row.kind!=='ADVANCED_BREP_SHAPE_REPRESENTATION')continue
@@ -189,9 +199,55 @@ function matchingFaces(mesh:CADMesh,surface:Surface){
   })).map(face=>face.id)
 }
 
-export function stepDatumBindings(data:string,meshes:CADMesh[]):StepDatumBinding[]{
+export function matchStepPlanarFaces(rows:ReturnType<typeof stepEntities>,ids:number[],mesh:CADMesh,scale:number){
+  const surfaces=ids.map(id=>surfaceOf(rows,id,scale))
+  if(surfaces.some(surface=>!surface||surface.radius!==null))return null
+  const planar=surfaces as Surface[]
+  function mapAll(values:Surface[]){
+    const faces=new Map<number,string>(),assigned=new Set<string>()
+    for(const [index,surface] of values.entries()){
+      const matches=matchingFaces(mesh,surface)
+      if(matches.length!==1||assigned.has(matches[0]))return null
+      faces.set(ids[index],matches[0]);assigned.add(matches[0])
+    }
+    return faces
+  }
+  const direct=mapAll(planar)
+  // Single-solid representations can carry a root location which OCCT applies
+  // when tessellating. Check the declared transform against the entire face set.
+  const representations=[...rows.values()].filter(row=>row.kind==='ADVANCED_BREP_SHAPE_REPRESENTATION'&&
+    row.refs.some(ref=>rows.get(ref)?.kind==='MANIFOLD_SOLID_BREP'))
+  if(representations.length!==1)return direct
+  const placements=representations[0].refs.filter(ref=>rows.get(ref)?.kind==='AXIS2_PLACEMENT_3D')
+  if(placements.length!==1)return direct
+  const placement=axisPlacement(rows,placements[0])
+  if(!placement?.reference)return direct
+  const z=placement.axis,y=normalized(cross(z,placement.reference))
+  if(!y)return direct
+  const x=cross(y,z)
+  if(same(x,[1,0,0],1e-9)&&same(z,[0,0,1],1e-9)&&same(placement.origin,[0,0,0],1e-9))return direct
+  const rotate=(p:Vec3):Vec3=>[
+    p[0]*x[0]+p[1]*y[0]+p[2]*z[0],
+    p[0]*x[1]+p[1]*y[1]+p[2]*z[1],
+    p[0]*x[2]+p[1]*y[2]+p[2]*z[2],
+  ]
+  const move=(p:Vec3):Vec3=>rotate(p).map((value,i)=>value+scale*placement.origin[i]) as Vec3
+  const placed=mapAll(planar.map(surface=>({...surface,origin:move(surface.origin),axis:rotate(surface.axis),
+    vertices:surface.vertices.map(move),arcPoints:surface.arcPoints.map(move)})))
+  if(direct&&placed&&ids.some(id=>direct.get(id)!==placed.get(id)))return null
+  return direct??placed
+}
+
+export function stepUsageFace(rows:ReturnType<typeof stepEntities>,mesh:CADMesh,id:number,representation:number){
+  const scale=representationScale(rows,representation)
+  const surface=scale===undefined?undefined:surfaceOf(rows,id,scale)
+  const matches=surface?matchingFaces(mesh,surface):[]
+  return matches.length===1?matches[0]:undefined
+}
+
+export function stepDatumBindings(data:string,meshes:CADMesh[],parsed?:ReturnType<typeof stepEntities>):StepDatumBinding[]{
   if(meshes.length!==1||!(/AP242/i.test(data.slice(0,6000))&&/\bDATUM_FEATURE\s*\(/i.test(data)))return []
-  const rows=entities(data)
+  const rows=parsed??stepEntities(data)
   const relation=new Map<number,Set<number>>(),usages=new Map<number,Map<number,number>>(),labels=new Map<number,string>()
   const add=(map:Map<number,Set<number>>,key:number,values:number[])=>{
     const bucket=map.get(key)??new Set<number>()
