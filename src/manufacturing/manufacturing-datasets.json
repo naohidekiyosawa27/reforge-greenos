@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "model": {
+    "id": "greenos-manufacturing-review-1",
+    "kind": "deterministic rules and physics",
+    "trainingRun": null,
+    "metrics": null
+  },
+  "sources": [
+    {
+      "id": "local-paired-cad",
+      "sourceUrl": null,
+      "version": "DI benchmark Rev C",
+      "status": "bundled synthetic",
+      "licenseStatus": "project-authored",
+      "checksumManifest": ["design-fixtures/expected.json", "design-fixtures/expected-complex.json"],
+      "labels": "Reviewed requirements, linked faces, dimensions and expected conflict cases",
+      "trainValidationTest": null
+    },
+    {
+      "id": "mfcad-plus-plus",
+      "sourceUrl": "https://pure.qub.ac.uk/en/datasets/mfcad-dataset-dataset-for-paper-hierarchical-cadnet-learning-from/",
+      "version": "reference metadata",
+      "status": "reference only; bytes not acquired",
+      "licenseStatus": "terms noted in Design registry; verify selected files before use",
+      "sha256": null,
+      "labels": "Machining feature labels on B-rep faces",
+      "trainValidationTest": null,
+      "splitPolicy": "Use official split and verify holdout by part family"
+    },
+    {
+      "id": "mfinstseg",
+      "sourceUrl": "https://github.com/whjdark/AAGNet",
+      "version": null,
+      "status": "reference only; bytes not acquired",
+      "licenseStatus": "audit code, data and weights separately",
+      "sha256": null,
+      "labels": "Semantic and instance machining features",
+      "trainValidationTest": null,
+      "splitPolicy": "Hold out part families"
+    },
+    {
+      "id": "cnc-energy-reference",
+      "sourceUrl": "src/cnc/cnc-datasets.json",
+      "version": null,
+      "status": "reference only; measurements not acquired in this upgrade",
+      "licenseStatus": "dataset terms unverified for reuse",
+      "sha256": null,
+      "labels": "Machine power series and associated CNC job",
+      "trainValidationTest": null,
+      "splitPolicy": "Group by job geometry and machine"
+    },
+    {
+      "id": "kiyometa-pilot",
+      "sourceUrl": null,
+      "version": null,
+      "status": "not acquired",
+      "licenseStatus": "local approval and terms pending",
+      "sha256": null,
+      "labels": "Paired design, controller and setup metadata; energy, gas and QC observations",
+      "trainValidationTest": null
+    }
+  ]
+}

@@ -7,7 +7,7 @@ import math
 from pathlib import Path
 import random
 
-REGISTRY = Path(__file__).resolve().parents[1] / "cnc-datasets.json"
+REGISTRY = Path(__file__).resolve().parents[1] / "src" / "cnc" / "cnc-datasets.json"
 TASKS = {
     "features": ("cad_model", "feature", ("area_mm2", "curvature_mm_inv", "normal_x", "normal_y", "normal_z", "adjacency_count", "dihedral_mean_rad")),
     "energy": ("job_family", "measured_kwh", ("physics_kwh", "cut_mm", "rapid_mm", "predicted_s", "mean_rpm", "feed_mm_min", "engaged_mm3", "tool_changes")),
